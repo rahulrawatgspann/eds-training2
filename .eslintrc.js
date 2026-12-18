@@ -19,4 +19,22 @@ module.exports = {
     'linebreak-style': ['error', 'unix'], // enforce unix linebreaks
     'no-param-reassign': [2, { props: false }], // allow modifying properties of param
   },
+
+  // Allow devDependencies in build/configuration files
+  overrides: [
+    {
+      files: [
+        'tailwind.config.js',
+        'scripts/build-css.js',
+      ],
+      rules: {
+        'import/no-extraneous-dependencies': [
+          'error',
+          {
+            devDependencies: true,
+          },
+        ],
+      },
+    },
+  ],
 };
