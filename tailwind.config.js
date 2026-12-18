@@ -76,7 +76,7 @@ module.exports = {
     },
   },
   plugins: [
-    function ({ addUtilities }) {
+    function addCustomUtilities({ addUtilities }) {
       addUtilities({
         /* Hide scrollbars but preserve scroll functionality */
         '.no-scrollbar': {
