@@ -226,5 +226,38 @@
         "valueType": "string"
       }
     ]
+  },
+  {
+    "id": "quote",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "quote",
+        "value": "",
+        "label": "Quote",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "author",
+        "label": "Author",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "test",
+        "label": "Test",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "test2",
+        "label": "Test2",
+        "value": ""
+      }
+    ]
   }
 ]
