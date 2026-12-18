@@ -3,7 +3,7 @@ const { exec } = require('child_process');
 const fileMappings = [
   {
     input: './styles/tailwind.css',
-    output: './styles/tailwind-output.css',
+    output: './styles/styles.css',
   },
   {
     content: ['./blocks/quote/quote.js'],
