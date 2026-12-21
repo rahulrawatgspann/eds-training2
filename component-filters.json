@@ -21,6 +21,12 @@
     ]
   },
   {
+    "id": "article",
+    "components": [
+      "article-item"
+    ]
+  },
+  {
     "id": "cards",
     "components": [
       "card"

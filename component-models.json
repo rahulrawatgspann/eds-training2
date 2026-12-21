@@ -142,7 +142,7 @@
     ]
   },
   {
-    "id": "article",
+    "id": "article-item",
     "fields": [
       {
         "component": "reference",
@@ -161,31 +161,22 @@
         "component": "text",
         "valueType": "string",
         "name": "title",
-        "label": "Title"
+        "label": "Article Title",
+        "value": ""
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "publishDate",
-        "label": "Publication Date"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "author",
-        "label": "Author"
+        "label": "Publication Date",
+        "value": ""
       },
       {
         "component": "richtext",
-        "valueType": "string",
-        "name": "description",
-        "label": "Description"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "link",
-        "label": "Article Link"
+        "name": "details",
+        "value": "",
+        "label": "Article Details",
+        "valueType": "string"
       }
     ]
   },
