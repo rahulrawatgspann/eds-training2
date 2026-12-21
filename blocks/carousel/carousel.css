@@ -1,0 +1,105 @@
+/* stylelint-disable */
+
+.carousel-wrapper .block {
+  display: block
+}
+
+.carousel-wrapper .flex {
+  display: flex
+}
+
+.carousel-wrapper .hidden {
+  display: none
+}
+
+.carousel-wrapper .w-full {
+  width: 100%
+}
+
+.carousel-wrapper .flex-none {
+  flex: none
+}
+
+.carousel-wrapper .snap-x {
+  scroll-snap-type: x var(--tw-scroll-snap-strictness)
+}
+
+.carousel-wrapper .snap-mandatory {
+  --tw-scroll-snap-strictness: mandatory
+}
+
+.carousel-wrapper .snap-start {
+  scroll-snap-align: start
+}
+
+.carousel-wrapper .items-center {
+  align-items: center
+}
+
+.carousel-wrapper .justify-between {
+  justify-content: space-between
+}
+
+.carousel-wrapper .overflow-x-auto {
+  overflow-x: auto
+}
+
+.carousel-wrapper .scroll-smooth {
+  scroll-behavior: smooth
+}
+
+.carousel-wrapper .rounded {
+  border-radius: 0.25rem
+}
+
+.carousel-wrapper .border {
+  border-width: 1px
+}
+
+.carousel-wrapper .px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem
+}
+
+.carousel-wrapper .py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem
+}
+
+.carousel-wrapper .pt-4 {
+  padding-top: 1rem
+}
+
+.carousel-wrapper .text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem
+}
+
+.carousel-wrapper .no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none
+}
+
+.carousel-wrapper .no-scrollbar::-webkit-scrollbar {
+  display: none
+}
+
+.carousel-wrapper .focus-visible\:outline-2:focus-visible {
+  outline-width: 2px
+}
+
+.carousel-wrapper .focus-visible\:outline-offset-\[3px\]:focus-visible {
+  outline-offset: 3px
+}
+
+.carousel-wrapper .focus-visible\:outline-current:focus-visible {
+  outline-color: currentColor
+}
+
+.carousel-wrapper .disabled\:cursor-not-allowed:disabled {
+  cursor: not-allowed
+}
+
+.carousel-wrapper .disabled\:opacity-50:disabled {
+  opacity: 0.5
+}
