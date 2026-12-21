@@ -5,7 +5,7 @@ export default function decorate(block) {
   if (!rows.length) return;
 
   const accordion = document.createElement('div');
-  accordion.className = 'accordion-list';
+  accordion.className = 'accordion-list w-full';
 
   rows.forEach((row, index) => {
     const columns = [...row.children];
@@ -14,7 +14,7 @@ export default function decorate(block) {
     const itemId = `accordion-item-${index + 1}`;
 
     const item = document.createElement('section');
-    item.className = 'accordion-item border-b border-gray-200';
+    item.className = 'accordion-item border-b border-gray-300';
     moveInstrumentation(row, item);
 
     const heading = document.createElement('h2');
@@ -22,17 +22,17 @@ export default function decorate(block) {
 
     const trigger = document.createElement('button');
     trigger.type = 'button';
-    trigger.className = 'accordion-trigger flex w-full items-center justify-between gap-4 border-0 px-0 py-4 text-left';
+    trigger.className = 'accordion-trigger flex w-full items-center justify-between gap-6 border-0 bg-transparent px-0 py-5 text-left';
     trigger.id = `${itemId}-trigger`;
     trigger.setAttribute('aria-expanded', index === 0 ? 'true' : 'false');
     trigger.setAttribute('aria-controls', `${itemId}-panel`);
 
     const triggerText = document.createElement('span');
-    triggerText.className = 'accordion-title';
+    triggerText.className = 'accordion-title text-lg font-semibold leading-7 text-blue-700 md:text-xl';
     triggerText.textContent = title;
 
     const icon = document.createElement('span');
-    icon.className = 'accordion-icon flex-shrink-0';
+    icon.className = 'accordion-icon flex-shrink-0 text-2xl font-light leading-none text-gray-800';
     icon.setAttribute('aria-hidden', 'true');
     icon.textContent = index === 0 ? '−' : '+';
 
@@ -41,7 +41,7 @@ export default function decorate(block) {
 
     const panel = document.createElement('div');
     panel.id = `${itemId}-panel`;
-    panel.className = 'accordion-panel pb-4';
+    panel.className = 'accordion-panel max-w-5xl pb-6 pr-12 text-base leading-7 text-gray-700';
     panel.setAttribute('role', 'region');
     panel.setAttribute('aria-labelledby', trigger.id);
     panel.hidden = index !== 0;

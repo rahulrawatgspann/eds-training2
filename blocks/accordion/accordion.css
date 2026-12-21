@@ -8,13 +8,17 @@
   cursor: pointer;
 }
 
+.accordion-wrapper .accordion-title {
+  color: #1d4ed8;
+}
+
 .accordion-wrapper .accordion-panel[hidden] {
   display: none;
 }
 
 .accordion-wrapper .accordion-icon {
-  font-size: 1.5rem;
-  line-height: 1;
+  min-width: 1.25rem;
+  text-align: center;
 }
 
 /* tailwind-generated:start */
@@ -41,6 +45,10 @@
   width: 100%
 }
 
+.accordion-wrapper .max-w-5xl {
+  max-width: 64rem
+}
+
 .accordion-wrapper .flex-shrink-0 {
   flex-shrink: 0
 }
@@ -53,8 +61,8 @@
   justify-content: space-between
 }
 
-.accordion-wrapper .gap-4 {
-  gap: 1rem
+.accordion-wrapper .gap-6 {
+  gap: 1.5rem
 }
 
 .accordion-wrapper .border-0 {
@@ -65,9 +73,13 @@
   border-bottom-width: 1px
 }
 
-.accordion-wrapper .border-gray-200 {
+.accordion-wrapper .border-gray-300 {
   --tw-border-opacity: 1;
-  border-color: rgb(229 231 235 / var(--tw-border-opacity, 1))
+  border-color: rgb(209 213 219 / var(--tw-border-opacity, 1))
+}
+
+.accordion-wrapper .bg-transparent {
+  background-color: transparent
 }
 
 .accordion-wrapper .px-0 {
@@ -75,15 +87,72 @@
   padding-right: 0px
 }
 
-.accordion-wrapper .py-4 {
-  padding-top: 1rem;
-  padding-bottom: 1rem
+.accordion-wrapper .py-5 {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem
 }
 
-.accordion-wrapper .pb-4 {
-  padding-bottom: 1rem
+.accordion-wrapper .pb-6 {
+  padding-bottom: 1.5rem
+}
+
+.accordion-wrapper .pr-12 {
+  padding-right: 3rem
 }
 
 .accordion-wrapper .text-left {
   text-align: left
+}
+
+.accordion-wrapper .text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem
+}
+
+.accordion-wrapper .text-base {
+  font-size: 1rem;
+  line-height: 1.5rem
+}
+
+.accordion-wrapper .text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem
+}
+
+.accordion-wrapper .font-light {
+  font-weight: 300
+}
+
+.accordion-wrapper .font-semibold {
+  font-weight: 600
+}
+
+.accordion-wrapper .leading-7 {
+  line-height: 1.75rem
+}
+
+.accordion-wrapper .leading-none {
+  line-height: 1
+}
+
+.accordion-wrapper .text-blue-700 {
+  --tw-text-opacity: 1;
+  color: rgb(29 78 216 / var(--tw-text-opacity, 1))
+}
+
+.accordion-wrapper .text-gray-700 {
+  --tw-text-opacity: 1;
+  color: rgb(55 65 81 / var(--tw-text-opacity, 1))
+}
+
+.accordion-wrapper .text-gray-800 {
+  --tw-text-opacity: 1;
+  color: rgb(31 41 55 / var(--tw-text-opacity, 1))
+}
+
+@media (min-width: 768px) {
+  .accordion-wrapper .md\:text-xl {
+    font-size: 1.25rem;
+    line-height: 1.75rem
+  }
 }
