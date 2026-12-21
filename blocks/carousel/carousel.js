@@ -19,27 +19,61 @@ export default function decorate(block) {
   block.setAttribute('tabindex', '0');
 
   slides.forEach((slide, index) => {
-    slide.classList.add('carousel-slide', 'w-full', 'flex-none', 'snap-start');
+    slide.classList.add(
+      'carousel-slide',
+      'w-full',
+      'flex-none',
+      'snap-start',
+      'overflow-hidden',
+      'rounded-2xl',
+      'border',
+      'border-grey-10',
+      'bg-white',
+      'shadow-sm',
+    );
     slide.setAttribute('role', 'group');
     slide.setAttribute('aria-label', `Slide ${index + 1} of ${slides.length}`);
+
+    const [imageField, titleField, descriptionField] = slide.children;
+    if (imageField) {
+      imageField.classList.add('h-64', 'overflow-hidden', 'bg-grey-5', 'md:h-[420px]');
+      const picture = imageField.querySelector('picture');
+      picture?.classList.add('block', 'h-full', 'w-full');
+      picture?.querySelector('img')?.classList.add('h-full', 'w-full', 'object-cover');
+    }
+    titleField?.classList.add('px-6', 'pt-5', 'md:px-8', 'md:pt-6');
+    titleField?.querySelector('p')?.classList.add(
+      'm-0',
+      'text-2xl',
+      'font-semibold',
+      'text-grey-dark',
+      'md:text-3xl',
+    );
+    descriptionField?.classList.add('px-6', 'pb-6', 'pt-3', 'md:px-8', 'md:pb-8');
+    descriptionField?.querySelector('p')?.classList.add(
+      'm-0',
+      'text-base',
+      'leading-relaxed',
+      'text-grey-neutral',
+    );
   });
 
   const controls = document.createElement('div');
-  controls.className = 'carousel-controls flex items-center justify-between pt-4';
+  controls.className = 'carousel-controls mt-6 flex items-center justify-center gap-3';
 
   const previous = document.createElement('button');
   previous.type = 'button';
-  previous.className = 'carousel-button rounded border px-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-current disabled:cursor-not-allowed disabled:opacity-50';
+  previous.className = 'carousel-button rounded-full border border-grey-10 bg-white px-5 py-3 text-sm font-semibold text-grey-40 transition-colors hover:bg-grey-5 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-current disabled:cursor-not-allowed disabled:opacity-50';
   previous.textContent = 'Previous';
   previous.setAttribute('aria-label', 'Previous slide');
 
   const counter = document.createElement('span');
-  counter.className = 'carousel-counter text-sm';
+  counter.className = 'carousel-counter min-w-12 text-center text-sm font-medium text-grey-neutral';
   counter.setAttribute('aria-live', 'polite');
 
   const next = document.createElement('button');
   next.type = 'button';
-  next.className = 'carousel-button rounded border px-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-current disabled:cursor-not-allowed disabled:opacity-50';
+  next.className = 'carousel-button rounded-full border border-grey-10 bg-white px-5 py-3 text-sm font-semibold text-grey-40 transition-colors hover:bg-grey-5 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-current disabled:cursor-not-allowed disabled:opacity-50';
   next.textContent = 'Next';
   next.setAttribute('aria-label', 'Next slide');
 
