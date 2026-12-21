@@ -270,3 +270,23 @@ header nav .nav-sections ul > li > ul > li {
 header nav .nav-tools {
   grid-area: tools;
 }
+
+/* tailwind-generated:start */
+
+/* stylelint-disable */
+
+.header-wrapper .collapse {
+  visibility: collapse
+}
+
+.header-wrapper .block {
+  display: block
+}
+
+.header-wrapper .hidden {
+  display: none
+}
+
+.header-wrapper .resize {
+  resize: both
+}

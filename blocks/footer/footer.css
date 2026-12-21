@@ -18,3 +18,11 @@ footer .footer p {
     padding: 40px 32px 24px;
   }
 }
+
+/* tailwind-generated:start */
+
+/* stylelint-disable */
+
+.footer-wrapper .block {
+  display: block
+}

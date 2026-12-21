@@ -1,0 +1,110 @@
+.carousel-wrapper {
+  width: 100%;
+}
+
+.carousel-wrapper .carousel-track {
+  transition: transform 300ms ease;
+}
+
+.carousel-wrapper .carousel-slide {
+  box-sizing: border-box;
+  padding: 1rem;
+}
+
+.carousel-wrapper .carousel-slide picture,
+.carousel-wrapper .carousel-slide img {
+  display: block;
+  width: 100%;
+}
+
+.carousel-wrapper .carousel-dot[aria-current="true"] {
+  background: #131313;
+}
+
+/* tailwind-generated:start */
+
+/* stylelint-disable */
+
+.carousel-wrapper .relative {
+  position: relative
+}
+
+.carousel-wrapper .mt-4 {
+  margin-top: 1rem
+}
+
+.carousel-wrapper .block {
+  display: block
+}
+
+.carousel-wrapper .flex {
+  display: flex
+}
+
+.carousel-wrapper .h-3 {
+  height: 0.75rem
+}
+
+.carousel-wrapper .w-3 {
+  width: 0.75rem
+}
+
+.carousel-wrapper .min-w-full {
+  min-width: 100%
+}
+
+.carousel-wrapper .transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+}
+
+.carousel-wrapper .items-center {
+  align-items: center
+}
+
+.carousel-wrapper .justify-between {
+  justify-content: space-between
+}
+
+.carousel-wrapper .gap-2 {
+  gap: 0.5rem
+}
+
+.carousel-wrapper .gap-4 {
+  gap: 1rem
+}
+
+.carousel-wrapper .overflow-hidden {
+  overflow: hidden
+}
+
+.carousel-wrapper .rounded-full {
+  border-radius: 9999px
+}
+
+.carousel-wrapper .border {
+  border-width: 1px
+}
+
+.carousel-wrapper .border-0 {
+  border-width: 0px
+}
+
+.carousel-wrapper .border-gray-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(209 213 219 / var(--tw-border-opacity, 1))
+}
+
+.carousel-wrapper .bg-gray-300 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(209 213 219 / var(--tw-bg-opacity, 1))
+}
+
+.carousel-wrapper .px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem
+}
+
+.carousel-wrapper .py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem
+}
