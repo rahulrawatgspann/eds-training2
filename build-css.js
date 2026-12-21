@@ -11,9 +11,9 @@ const fileMappings = [
     wrapper: 'quote-wrapper',
   },
   {
-  content: ['./blocks/carousel/carousel.js'],
-  output: './blocks/carousel/carousel.css',
-  wrapper: 'carousel-wrapper',
+    content: ['./blocks/carousel/carousel.js'],
+    output: './blocks/carousel/carousel.css',
+    wrapper: 'carousel-wrapper',
   },
 ];
 const watch = process.argv[2];

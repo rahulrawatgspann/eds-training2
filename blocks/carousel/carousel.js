@@ -20,8 +20,7 @@ function optimizeSlideImages(slide) {
 
 function createSlide(row, index, total) {
   const slide = document.createElement('li');
-  slide.className = 'box-border flex min-w-0 shrink-0 grow-0 basis-[88%] snap-start flex-col overflow-hidden rounded-lg border border-solid border-[#dadada] bg-[var(--background-color)] min-[600px]:basis-[calc((100%-24px)/2)] min-[900px]:basis-[calc((100%-48px)/3)]';
-  slide.setAttribute('role', 'group');
+  slide.className = 'box-border flex min-w-0 shrink-0 grow-0 basis-full snap-start flex-col overflow-hidden rounded-lg border-2 border-solid border-[#b0b0b0] bg-[var(--background-color)]'; slide.setAttribute('role', 'group');
   slide.setAttribute('aria-roledescription', 'slide');
   slide.setAttribute('aria-label', `${index + 1} of ${total}`);
   moveInstrumentation(row, slide);
@@ -98,7 +97,7 @@ export default function decorate(block) {
   if (!slides.length) return;
 
   const carousel = document.createElement('div');
-  carousel.className = 'relative w-full';
+  carousel.className = 'relative mx-auto box-border w-full max-w-[800px] rounded-xl border-2 border-solid border-[var(--link-color)] bg-[var(--light-color)] p-4';
   carousel.setAttribute('role', 'region');
   carousel.setAttribute('aria-roledescription', 'carousel');
   carousel.setAttribute('aria-label', 'Content carousel');
