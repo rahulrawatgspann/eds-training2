@@ -74,7 +74,7 @@ function createSlide(row, index, total) {
   optimizeSlideImages(slide);
   slide.querySelectorAll('.carousel-slide-field picture, .carousel-slide-field img').forEach((el) => {
     el.classList.add('block', 'w-full');
-    if (el.tagName === 'IMG') el.classList.add('aspect-video', 'object-cover');
+    if (el.tagName === 'IMG') el.classList.add('h-[35vh]', 'min-h-[160px]', 'max-h-[360px]', 'object-cover');
   });
   return slide;
 }
@@ -97,8 +97,7 @@ export default function decorate(block) {
   if (!slides.length) return;
 
   const carousel = document.createElement('div');
-  carousel.className = 'relative mx-auto box-border w-full max-w-[800px] rounded-xl border-2 border-solid border-[var(--link-color)] bg-[var(--light-color)] p-4';
-  carousel.setAttribute('role', 'region');
+  carousel.className = 'relative mx-auto box-border w-full max-w-[1000px] rounded-xl border-2 border-solid border-[var(--link-color)] bg-[var(--light-color)] p-4'; carousel.setAttribute('role', 'region');
   carousel.setAttribute('aria-roledescription', 'carousel');
   carousel.setAttribute('aria-label', 'Content carousel');
 
