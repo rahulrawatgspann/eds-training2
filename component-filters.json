@@ -17,7 +17,14 @@
       "columns",
       "fragment",
       "quote",
-      "carousel"
+      "carousel",
+      "article"
+    ]
+  },
+  {
+    "id": "article",
+    "components": [
+      "article-item"
     ]
   },
   {

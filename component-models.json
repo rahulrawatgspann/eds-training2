@@ -142,6 +142,42 @@
     ]
   },
   {
+    "id": "article-item",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Image",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "label": "Image Alt Text"
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "text",
+        "label": "Title, author, date and summary"
+      },
+      {
+        "component": "aem-content",
+        "name": "link",
+        "label": "Article Link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkText",
+        "label": "Link Label",
+        "value": "Read more"
+      }
+    ]
+  },
+  {
     "id": "card",
     "fields": [
       {
