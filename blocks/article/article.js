@@ -11,10 +11,11 @@ export default function decorate(block) {
     card.className = 'article-card overflow-hidden rounded-lg border border-gray-200';
 
     const image = columns[0]?.querySelector('picture');
-    const title = columns[1]?.textContent.trim();
+    const titleColumn = columns[1];
+    const title = titleColumn?.textContent.trim();
     const date = columns[2]?.textContent.trim();
     const description = columns[3];
-    const link = columns[4]?.querySelector('a');
+    const link = titleColumn?.querySelector('a');
 
     if (image) {
       const media = document.createElement('div');

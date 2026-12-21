@@ -43,10 +43,12 @@
           "multi": false
         },
         {
-          "component": "text",
-          "valueType": "string",
+          "component": "richtext",
           "name": "title",
-          "label": "Title"
+          "value": "",
+          "label": "Title",
+          "valueType": "string",
+          "description": "Enter a linked title to set the article URL."
         },
         {
           "component": "text",
@@ -60,12 +62,6 @@
           "value": "",
           "label": "Description",
           "valueType": "string"
-        },
-        {
-          "component": "aem-content",
-          "valueType": "string",
-          "name": "link",
-          "label": "Article Link"
         }
       ]
     }
