@@ -1,5 +1,20 @@
 export default function decorate(block) {
-  const slides = [...block.children];
+  const settingsRows = [];
+  let row = block.firstElementChild;
+  while (row && row.children.length === 1 && settingsRows.length < 2) {
+    settingsRows.push(row);
+    row = row.nextElementSibling;
+  }
+
+  const autoplayValue = settingsRows[0]?.textContent.trim().toLowerCase();
+  const autoplay = autoplayValue === 'yes' || autoplayValue === 'true';
+  const intervalSeconds = Number.parseFloat(settingsRows[1]?.textContent.trim());
+  const interval = Number.isFinite(intervalSeconds) && intervalSeconds >= 1
+    ? intervalSeconds * 1000
+    : 5000;
+  settingsRows.forEach((settingRow) => settingRow.classList.add('hidden'));
+
+  const slides = [...block.children].filter((child) => !settingsRows.includes(child));
   if (slides.length === 0) return;
 
   block.classList.add(
@@ -83,12 +98,14 @@ export default function decorate(block) {
   let currentIndex = 0;
   const updateControls = () => {
     counter.textContent = `${currentIndex + 1} / ${slides.length}`;
-    previous.disabled = currentIndex === 0;
-    next.disabled = currentIndex === slides.length - 1;
+    previous.disabled = !autoplay && currentIndex === 0;
+    next.disabled = !autoplay && currentIndex === slides.length - 1;
   };
 
   const goToSlide = (index) => {
-    currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+    currentIndex = autoplay
+      ? (index + slides.length) % slides.length
+      : Math.max(0, Math.min(index, slides.length - 1));
     block.scrollTo({
       left: currentIndex * block.clientWidth,
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -98,8 +115,40 @@ export default function decorate(block) {
     updateControls();
   };
 
-  previous.addEventListener('click', () => goToSlide(currentIndex - 1));
-  next.addEventListener('click', () => goToSlide(currentIndex + 1));
+  let autoplayTimer;
+  const interactionArea = block.parentElement;
+  const stopAutoplay = () => window.clearInterval(autoplayTimer);
+  const startAutoplay = () => {
+    if (
+      !autoplay
+      || slides.length < 2
+      || document.hidden
+      || interactionArea.matches(':hover')
+      || interactionArea.contains(document.activeElement)
+    ) return;
+    stopAutoplay();
+    autoplayTimer = window.setInterval(() => goToSlide(currentIndex + 1), interval);
+  };
+
+  previous.addEventListener('click', () => {
+    goToSlide(currentIndex - 1);
+    startAutoplay();
+  });
+  next.addEventListener('click', () => {
+    goToSlide(currentIndex + 1);
+    startAutoplay();
+  });
+
+  interactionArea.addEventListener('mouseenter', stopAutoplay);
+  interactionArea.addEventListener('mouseleave', startAutoplay);
+  interactionArea.addEventListener('focusin', stopAutoplay);
+  interactionArea.addEventListener('focusout', (event) => {
+    if (!interactionArea.contains(event.relatedTarget)) startAutoplay();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAutoplay();
+    else startAutoplay();
+  });
 
   block.addEventListener('scroll', () => {
     currentIndex = Math.round(block.scrollLeft / block.clientWidth);
@@ -118,6 +167,7 @@ export default function decorate(block) {
   });
 
   updateControls();
+  startAutoplay();
   if (slides.length < 2) {
     previous.hidden = true;
     next.hidden = true;

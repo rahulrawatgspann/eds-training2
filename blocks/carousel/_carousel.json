@@ -9,6 +9,7 @@
             "resourceType": "core/franklin/components/block/v1/block",
             "template": {
               "name": "Carousel",
+              "model": "carousel",
               "filter": "carousel"
             }
           }
@@ -32,6 +33,36 @@
     }
   ],
   "models": [
+    {
+      "id": "carousel",
+      "fields": [
+        {
+          "component": "select",
+          "name": "autoplay",
+          "label": "Autoplay",
+          "valueType": "string",
+          "value": "no",
+          "options": [
+            {
+              "name": "No",
+              "value": "no"
+            },
+            {
+              "name": "Yes",
+              "value": "yes"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "name": "interval",
+          "label": "Autoplay interval (seconds)",
+          "description": "Time between slides. Minimum 1 second.",
+          "valueType": "number",
+          "value": 5
+        }
+      ]
+    },
     {
       "id": "carousel-slide",
       "fields": [
