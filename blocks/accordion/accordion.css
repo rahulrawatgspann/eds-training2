@@ -1,0 +1,89 @@
+.accordion-wrapper .accordion-heading {
+  font: inherit;
+}
+
+.accordion-wrapper .accordion-trigger {
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.accordion-wrapper .accordion-panel[hidden] {
+  display: none;
+}
+
+.accordion-wrapper .accordion-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* tailwind-generated:start */
+
+/* stylelint-disable */
+
+.accordion-wrapper .m-0 {
+  margin: 0px
+}
+
+.accordion-wrapper .block {
+  display: block
+}
+
+.accordion-wrapper .flex {
+  display: flex
+}
+
+.accordion-wrapper .hidden {
+  display: none
+}
+
+.accordion-wrapper .w-full {
+  width: 100%
+}
+
+.accordion-wrapper .flex-shrink-0 {
+  flex-shrink: 0
+}
+
+.accordion-wrapper .items-center {
+  align-items: center
+}
+
+.accordion-wrapper .justify-between {
+  justify-content: space-between
+}
+
+.accordion-wrapper .gap-4 {
+  gap: 1rem
+}
+
+.accordion-wrapper .border-0 {
+  border-width: 0px
+}
+
+.accordion-wrapper .border-b {
+  border-bottom-width: 1px
+}
+
+.accordion-wrapper .border-gray-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(229 231 235 / var(--tw-border-opacity, 1))
+}
+
+.accordion-wrapper .px-0 {
+  padding-left: 0px;
+  padding-right: 0px
+}
+
+.accordion-wrapper .py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem
+}
+
+.accordion-wrapper .pb-4 {
+  padding-bottom: 1rem
+}
+
+.accordion-wrapper .text-left {
+  text-align: left
+}

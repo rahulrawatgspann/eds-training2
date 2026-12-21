@@ -1,0 +1,59 @@
+.article-wrapper .article-list {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.article-wrapper .article-media picture,
+.article-wrapper .article-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.article-wrapper .article-summary p:first-child {
+  margin-top: 0;
+}
+
+/* tailwind-generated:start */
+
+/* stylelint-disable */
+
+.article-wrapper .mb-2 {
+  margin-bottom: 0.5rem
+}
+
+.article-wrapper .mb-3 {
+  margin-bottom: 0.75rem
+}
+
+.article-wrapper .block {
+  display: block
+}
+
+.article-wrapper .grid {
+  display: grid
+}
+
+.article-wrapper .gap-6 {
+  gap: 1.5rem
+}
+
+.article-wrapper .overflow-hidden {
+  overflow: hidden
+}
+
+.article-wrapper .rounded-lg {
+  border-radius: 0.5rem
+}
+
+.article-wrapper .border {
+  border-width: 1px
+}
+
+.article-wrapper .border-gray-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(229 231 235 / var(--tw-border-opacity, 1))
+}
+
+.article-wrapper .p-5 {
+  padding: 1.25rem
+}

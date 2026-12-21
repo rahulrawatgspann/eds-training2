@@ -16,7 +16,23 @@
       "cards",
       "columns",
       "fragment",
-      "quote"
+      "quote",
+      "carousel",
+      "tabs",
+      "accordion",
+      "article"
+    ]
+  },
+  {
+    "id": "accordion",
+    "components": [
+      "accordion-item"
+    ]
+  },
+  {
+    "id": "article",
+    "components": [
+      "article-card"
     ]
   },
   {
