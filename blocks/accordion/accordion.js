@@ -1,3 +1,5 @@
+import { moveInstrumentation } from '../../scripts/scripts.js';
+
 export default function decorate(block) {
   const rows = [...block.children];
   if (!rows.length) return;
@@ -13,6 +15,7 @@ export default function decorate(block) {
 
     const item = document.createElement('section');
     item.className = 'accordion-item border-b border-gray-200';
+    moveInstrumentation(row, item);
 
     const heading = document.createElement('h2');
     heading.className = 'accordion-heading m-0';
@@ -31,7 +34,7 @@ export default function decorate(block) {
     const icon = document.createElement('span');
     icon.className = 'accordion-icon flex-shrink-0';
     icon.setAttribute('aria-hidden', 'true');
-    icon.textContent = '+';
+    icon.textContent = index === 0 ? '−' : '+';
 
     trigger.append(triggerText, icon);
     heading.append(trigger);

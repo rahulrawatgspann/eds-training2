@@ -1,3 +1,5 @@
+import { moveInstrumentation } from '../../scripts/scripts.js';
+
 export default function decorate(block) {
   const rows = [...block.children];
   if (!rows.length) return;
@@ -11,6 +13,7 @@ export default function decorate(block) {
 
   rows.forEach((row, index) => {
     const slide = document.createElement('article');
+    moveInstrumentation(row, slide);
     slide.className = 'carousel-slide min-w-full';
     slide.setAttribute('aria-label', `Slide ${index + 1} of ${rows.length}`);
     slide.setAttribute('aria-hidden', index === 0 ? 'false' : 'true');

@@ -1,3 +1,5 @@
+import { moveInstrumentation } from '../../scripts/scripts.js';
+
 export default function decorate(block) {
   const rows = [...block.children];
   if (!rows.length) return;
@@ -8,6 +10,7 @@ export default function decorate(block) {
   rows.forEach((row) => {
     const columns = [...row.children];
     const card = document.createElement('article');
+    moveInstrumentation(row, card);
     card.className = 'article-card overflow-hidden rounded-lg border border-gray-200';
 
     const image = columns[0]?.querySelector('picture');

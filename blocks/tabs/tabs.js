@@ -1,3 +1,5 @@
+import { moveInstrumentation } from '../../scripts/scripts.js';
+
 export default function decorate(block) {
   const rows = [...block.children];
   if (!rows.length) return;
@@ -31,6 +33,7 @@ export default function decorate(block) {
     tabs.push(tab);
 
     const panel = document.createElement('section');
+    moveInstrumentation(row, panel);
     panel.id = panelId;
     panel.className = 'tabs-panel py-6';
     panel.setAttribute('role', 'tabpanel');
