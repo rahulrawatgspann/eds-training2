@@ -15,7 +15,7 @@ export default function decorate(block) {
   const rows = [...block.children];
   if (!rows.length) return;
 
-  const viewport = div({ class:'carousel-viewport' });
+  const viewport = div({ class: 'carousel-viewport' });
   viewport.tabIndex = 0;
   viewport.setAttribute('role', 'region');
   viewport.setAttribute('aria-roledescription', 'carousel');
