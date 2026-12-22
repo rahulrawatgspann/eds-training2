@@ -26,6 +26,12 @@
     ]
   },
   {
+    "id": "carousel",
+    "components": [
+      "card"
+    ]
+  },
+  {
     "id": "columns",
     "components": [
       "column"
@@ -39,5 +45,9 @@
       "button",
       "title"
     ]
+  },
+  {
+    "id": "tab",
+    "components": []
   }
 ]

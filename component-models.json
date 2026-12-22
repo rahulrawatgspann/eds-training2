@@ -259,5 +259,61 @@
         "value": ""
       }
     ]
+  },
+  {
+    "id": "tab",
+    "fields": [
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Tabs Style",
+        "valueType": "array",
+        "value": [],
+        "options": [
+          {
+            "name": "Content Tabs",
+            "value": "content-tabs"
+          },
+          {
+            "name": "White Hover",
+            "value": "white-hover"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "tab-options_Layout",
+        "label": "Tab Layout",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Horizontal",
+            "value": "horizontal"
+          },
+          {
+            "name": "Vertical",
+            "value": "vertical"
+          }
+        ],
+        "value": "horizontal"
+      },
+      {
+        "component": "select",
+        "name": "tab-options_ScrollBehavior",
+        "label": "Tab Scroll Behavior",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Show Hide",
+            "value": "showhide"
+          },
+          {
+            "name": "Scroll",
+            "value": "scroll"
+          }
+        ],
+        "value": "showhide"
+      }
+    ]
   }
 ]

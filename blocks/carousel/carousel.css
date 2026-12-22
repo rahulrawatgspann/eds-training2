@@ -1,0 +1,50 @@
+.carousel > ul {
+  display: grid;
+  grid-auto-columns: 80%;
+  grid-auto-flow: column;
+  gap: 24px;
+  margin: 0;
+  padding: 0 0 1rem;
+  overflow-x: auto;
+  list-style: none;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.carousel > ul:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 4px;
+}
+
+.carousel > ul > li {
+  min-width: 0;
+  border: 1px solid #dadada;
+  background-color: var(--background-color);
+  scroll-snap-align: start;
+}
+
+.carousel .carousel-card-body {
+  margin: 16px;
+}
+
+.carousel .carousel-card-image {
+  line-height: 0;
+}
+
+.carousel > ul > li img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+@media (width >= 600px) {
+  .carousel > ul {
+    grid-auto-columns: calc((100% - 24px) / 2);
+  }
+}
+
+@media (width >= 900px) {
+  .carousel > ul {
+    grid-auto-columns: calc((100% - 48px) / 3);
+  }
+}
