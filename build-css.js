@@ -25,6 +25,11 @@ const fileMappings = [
     output: './blocks/media-spotlight/media-spotlight.css',
     wrapper: 'media-spotlight-wrapper',
   },
+  {
+    content: ['./blocks/faq/faq.js'],
+    output: './blocks/faq/faq.css',
+    wrapper: 'faq-wrapper',
+  },
 ];
 const watch = process.argv[2];
 // Loop through each file mapping and run Tailwind CSS CLI

@@ -273,6 +273,46 @@
     ]
   },
   {
+    "id": "faq",
+    "fields": [
+      {
+        "component": "text",
+        "name": "heading",
+        "label": "FAQ Heading",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "richtext",
+        "name": "description",
+        "label": "FAQ Description",
+        "valueType": "string"
+      },
+      {
+        "component": "container",
+        "name": "questions",
+        "label": "FAQ Questions",
+        "multi": true,
+        "fields": [
+          {
+            "component": "text",
+            "name": "question",
+            "label": "Question",
+            "valueType": "string",
+            "required": true
+          },
+          {
+            "component": "richtext",
+            "name": "answer",
+            "label": "Answer",
+            "valueType": "string",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "fragment",
     "fields": [
       {
