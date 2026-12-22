@@ -91,7 +91,13 @@ export default function decorate(block) {
 
   while (section) {
     const nextSection = section.nextElementSibling;
-    const label = section.dataset.tabname?.trim();
+    // Read Tab Name from EDS or AEM Universal Editor
+    const label = (
+    section.dataset.tabname ||
+    section.getAttribute('data-tabname') ||
+    section.getAttribute('data-aue-label') ||
+    ''
+  ).trim();
     if (!label) break;
 
     const target = getExternalTarget(section);
