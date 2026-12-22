@@ -76,7 +76,6 @@ function getTabName(section) {
     ?.textContent.trim() || '';
 }
 
-
 function getExternalTarget(section) {
   const first = section.firstElementChild;
 
@@ -95,7 +94,6 @@ function getExternalTarget(section) {
     ? target
     : '';
 }
-
 
 function createTabElement(tab) {
   const element = tab.type === 'external'
@@ -127,7 +125,6 @@ function createTabElement(tab) {
   return element;
 }
 
-
 function reportLoadError(error) {
   // eslint-disable-next-line no-console
   console.error('Failed to load tab content:', error);
@@ -153,7 +150,6 @@ export default function decorate(block) {
     ? parentSection.nextElementSibling
     : block.nextElementSibling;
 
-
   while (section && section.classList.contains('section')) {
     const nextSection = section.nextElementSibling;
 
@@ -178,7 +174,6 @@ export default function decorate(block) {
     section = nextSection;
   }
 
-
   const root = document.createElement('div');
 
   root.className = 'tab-navigation-wrapper';
@@ -195,7 +190,6 @@ export default function decorate(block) {
     root.classList.add('tab-scroll');
   }
 
-
   const tabList = document.createElement('div');
 
   tabList.className = 'tab-list';
@@ -207,7 +201,6 @@ export default function decorate(block) {
   );
   tabList.setAttribute('aria-orientation', layout);
 
-
   const content = document.createElement('div');
 
   content.className = 'tab-content-wrapper';
@@ -215,7 +208,6 @@ export default function decorate(block) {
   if (authoring) {
     content.hidden = true;
   }
-
 
   const setActiveTab = (
     activeTab,
@@ -267,7 +259,6 @@ export default function decorate(block) {
     });
   };
 
-
   tabs.forEach((tab) => {
     tab.element = createTabElement(tab);
 
@@ -293,7 +284,6 @@ export default function decorate(block) {
       content.append(tab.panel);
     }
 
-  
     tab.element.addEventListener('click', (event) => {
       if (tab.type === 'external') return;
 
@@ -361,12 +351,10 @@ export default function decorate(block) {
 
   block.replaceChildren(root);
 
-
   if (tabs.length) {
     setActiveTab(tabs[0]);
   }
 
-  
   if (!authoring && content.childElementCount) {
     window.setTimeout(() => {
       Promise.resolve(loadSection(root))
