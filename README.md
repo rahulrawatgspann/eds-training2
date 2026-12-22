@@ -29,3 +29,14 @@ npm i
 ```sh
 npm run lint
 ```
+
+## Carousel
+
+Add a Carousel block to a section, then add Carousel Slide items. Each slide can
+contain an image and rich text (including links). Previous and Next buttons appear
+when there is more than one slide; slides do not advance automatically.
+
+The carousel's Tailwind classes live in `blocks/carousel/carousel.js`. Run
+`npm run build:css` after changing them to regenerate its scoped stylesheet.
+Run `npm run build:json` after changing the component models. A local example is
+available at `/drafts/carousel-demo`.
