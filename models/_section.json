@@ -49,9 +49,11 @@
         "title",
         "hero",
         "cards",
+        "carousel",
         "columns",
         "fragment",
-        "quote"
+        "quote",
+        "tab"
       ]
     }
   ]
