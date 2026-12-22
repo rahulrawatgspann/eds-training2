@@ -1,24 +1,160 @@
 .carousel-wrapper {
+  position: relative;
   width: 100%;
 }
 
+.carousel-wrapper .carousel-viewport {
+  min-height: 420px;
+  border-radius: 1.25rem;
+  background: #111827;
+  box-shadow: 0 20px 50px rgb(17 24 39 / 18%);
+}
+
 .carousel-wrapper .carousel-track {
-  transition: transform 300ms ease;
+  height: 100%;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .carousel-wrapper .carousel-slide {
   box-sizing: border-box;
-  padding: 1rem;
+  min-height: 420px;
 }
 
-.carousel-wrapper .carousel-slide picture,
-.carousel-wrapper .carousel-slide img {
+.carousel-wrapper .carousel-slide-media,
+.carousel-wrapper .carousel-slide-media picture,
+.carousel-wrapper .carousel-slide-media img {
   display: block;
   width: 100%;
+  height: 100%;
+}
+
+.carousel-wrapper .carousel-slide-media {
+  position: absolute;
+  inset: 0;
+}
+
+.carousel-wrapper .carousel-slide-media picture {
+  position: relative;
+}
+
+.carousel-wrapper .carousel-slide-media img {
+  object-fit: cover;
+}
+
+.carousel-wrapper .carousel-slide-media::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(17 24 39 / 78%) 0%, rgb(17 24 39 / 42%) 52%, rgb(17 24 39 / 8%) 100%);
+  content: "";
+}
+
+.carousel-wrapper .carousel-slide-content {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: clamp(1.5rem, 7vw, 5.5rem);
+  width: min(560px, calc(100% - 3rem));
+  color: white;
+  transform: translateY(-50%);
+}
+
+.carousel-wrapper .carousel-slide-content > * {
+  color: inherit;
+}
+
+.carousel-wrapper .carousel-slide-content h1,
+.carousel-wrapper .carousel-slide-content h2,
+.carousel-wrapper .carousel-slide-content h3 {
+  margin: 0 0 1rem;
+  color: white;
+  font-size: clamp(2rem, 5vw, 4.25rem);
+  line-height: 0.95;
+}
+
+.carousel-wrapper .carousel-slide-content p {
+  max-width: 520px;
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.carousel-wrapper .carousel-controls {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.carousel-wrapper .carousel-control {
+  position: absolute;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 9999px;
+  background: rgb(17 24 39 / 35%);
+  color: white;
+  font-size: 2.25rem;
+  line-height: 1;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translateY(-50%);
+}
+
+.carousel-wrapper .carousel-control-prev {
+  left: 1rem;
+}
+
+.carousel-wrapper .carousel-control-next {
+  right: 1rem;
+}
+
+.carousel-wrapper .carousel-dots {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  display: flex;
+  gap: 0.5rem;
+  pointer-events: auto;
+  transform: translateX(-50%);
+}
+
+.carousel-wrapper .carousel-dot {
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 35%);
+  cursor: pointer;
+  transition: width 200ms ease, background 200ms ease;
 }
 
 .carousel-wrapper .carousel-dot[aria-current="true"] {
-  background: #131313;
+  width: 28px;
+  background: white;
+}
+
+.carousel-wrapper .carousel-control:focus-visible,
+.carousel-wrapper .carousel-dot:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+@media (width >= 900px) {
+  .carousel-wrapper .carousel-viewport,
+  .carousel-wrapper .carousel-slide {
+    min-height: 560px;
+  }
+
+  .carousel-wrapper .carousel-control-prev {
+    left: 1.5rem;
+  }
+
+  .carousel-wrapper .carousel-control-next {
+    right: 1.5rem;
+  }
 }
 
 /* tailwind-generated:start */
@@ -29,24 +165,12 @@
   position: relative
 }
 
-.carousel-wrapper .mt-4 {
-  margin-top: 1rem
-}
-
 .carousel-wrapper .block {
   display: block
 }
 
 .carousel-wrapper .flex {
   display: flex
-}
-
-.carousel-wrapper .h-3 {
-  height: 0.75rem
-}
-
-.carousel-wrapper .w-3 {
-  width: 0.75rem
 }
 
 .carousel-wrapper .min-w-full {
@@ -57,54 +181,6 @@
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
 }
 
-.carousel-wrapper .items-center {
-  align-items: center
-}
-
-.carousel-wrapper .justify-between {
-  justify-content: space-between
-}
-
-.carousel-wrapper .gap-2 {
-  gap: 0.5rem
-}
-
-.carousel-wrapper .gap-4 {
-  gap: 1rem
-}
-
 .carousel-wrapper .overflow-hidden {
   overflow: hidden
-}
-
-.carousel-wrapper .rounded-full {
-  border-radius: 9999px
-}
-
-.carousel-wrapper .border {
-  border-width: 1px
-}
-
-.carousel-wrapper .border-0 {
-  border-width: 0px
-}
-
-.carousel-wrapper .border-gray-300 {
-  --tw-border-opacity: 1;
-  border-color: rgb(209 213 219 / var(--tw-border-opacity, 1))
-}
-
-.carousel-wrapper .bg-gray-300 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(209 213 219 / var(--tw-bg-opacity, 1))
-}
-
-.carousel-wrapper .px-4 {
-  padding-left: 1rem;
-  padding-right: 1rem
-}
-
-.carousel-wrapper .py-2 {
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem
 }

@@ -14,14 +14,22 @@ export default function decorate(block) {
   rows.forEach((row, index) => {
     const slide = document.createElement('article');
     moveInstrumentation(row, slide);
-    slide.className = 'carousel-slide min-w-full';
+    slide.className = 'carousel-slide relative min-w-full overflow-hidden';
     slide.setAttribute('aria-label', `Slide ${index + 1} of ${rows.length}`);
     slide.setAttribute('aria-hidden', index === 0 ? 'false' : 'true');
 
     while (row.firstElementChild) slide.append(row.firstElementChild);
-    [...slide.children].forEach((child) => {
-      child.classList.add('carousel-slide-content');
-    });
+    const picture = slide.querySelector('picture');
+    const media = picture?.closest('div') || picture?.closest('p');
+    const content = [...slide.children].find((child) => child !== media);
+
+    if (media) {
+      media.className = 'carousel-slide-media';
+    }
+    if (content) {
+      content.className = 'carousel-slide-content';
+    }
+    if (media && content) slide.append(media, content);
     track.append(slide);
   });
 
@@ -29,21 +37,21 @@ export default function decorate(block) {
   block.replaceChildren(viewport);
 
   const controls = document.createElement('div');
-  controls.className = 'carousel-controls flex items-center justify-between gap-4 mt-4';
+  controls.className = 'carousel-controls';
 
   const previous = document.createElement('button');
   previous.type = 'button';
-  previous.className = 'carousel-control rounded-full border border-gray-300 px-4 py-2';
-  previous.textContent = 'Previous';
+  previous.className = 'carousel-control carousel-control-prev';
+  previous.textContent = '‹';
   previous.setAttribute('aria-label', 'Previous slide');
 
   const dots = document.createElement('div');
-  dots.className = 'carousel-dots flex items-center gap-2';
+  dots.className = 'carousel-dots';
 
   const next = document.createElement('button');
   next.type = 'button';
-  next.className = 'carousel-control rounded-full border border-gray-300 px-4 py-2';
-  next.textContent = 'Next';
+  next.className = 'carousel-control carousel-control-next';
+  next.textContent = '›';
   next.setAttribute('aria-label', 'Next slide');
 
   let activeIndex = 0;
@@ -62,7 +70,7 @@ export default function decorate(block) {
   rows.forEach((row, index) => {
     const dot = document.createElement('button');
     dot.type = 'button';
-    dot.className = 'carousel-dot h-3 w-3 rounded-full border-0 bg-gray-300';
+    dot.className = 'carousel-dot';
     dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
     dot.setAttribute('aria-current', index === 0 ? 'true' : 'false');
     dot.addEventListener('click', () => update(index));
