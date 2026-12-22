@@ -25,7 +25,7 @@ module.exports = {
     {
       files: [
         'tailwind.config.js',
-        'scripts/build-css.js',
+        'build-css.js',
       ],
       rules: {
         'import/no-extraneous-dependencies': [
