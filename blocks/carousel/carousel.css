@@ -1,127 +1,145 @@
-/* stylelint-disable */
-
-.carousel .mt-4 {
-  margin-top: 1rem
+.carousel .carousel-slide {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #f2f2f2;
+  color: #071112;
 }
 
-.carousel .block {
-  display: block
+.carousel .carousel-slide[hidden] {
+  display: none;
 }
 
-.carousel .flex {
-  display: flex
+.carousel .carousel-slide-image picture,
+.carousel .carousel-slide-image img {
+  display: block;
+  width: 100%;
 }
 
-.carousel .hidden {
-  display: none
+.carousel .carousel-slide-image img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
 }
 
-.carousel .h-64 {
-  height: 16rem
+.carousel .carousel-slide-content {
+  padding: 1.5rem;
 }
 
-.carousel .w-full {
-  width: 100%
+.carousel .carousel-slide-content > :first-child {
+  margin-top: 0;
 }
 
-.carousel .items-center {
-  align-items: center
+.carousel .carousel-slide-content > :last-child {
+  margin-bottom: 0;
 }
 
-.carousel .justify-center {
-  justify-content: center
+.carousel .carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1rem;
 }
 
-.carousel .gap-4 {
-  gap: 1rem
+.carousel .carousel-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #071112;
+  border-radius: 999px;
+  background: transparent;
+  color: #071112;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.carousel .overflow-hidden {
-  overflow: hidden
+.carousel .carousel-arrow:hover {
+  background: #071112;
+  color: #fff;
 }
 
-.carousel .rounded-2xl {
-  border-radius: 1rem
+.carousel .carousel-arrow-icon {
+  font-size: 1.25rem;
+  line-height: 1;
 }
 
-.carousel .rounded-full {
-  border-radius: 9999px
+.carousel .carousel-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  min-width: 0;
 }
 
-.carousel .border {
-  border-width: 1px
+.carousel .carousel-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-.carousel .border-solid {
-  border-style: solid
+.carousel .carousel-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
-.carousel .border-grey-dark {
-  --tw-border-opacity: 1;
-  border-color: rgb(7 17 18 / var(--tw-border-opacity, 1))
+.carousel .carousel-indicator {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
-.carousel .bg-grey-5 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(242 242 242 / var(--tw-bg-opacity, 1))
+.carousel .carousel-indicator::after {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #65797c;
+  content: '';
 }
 
-.carousel .object-cover {
-  -o-object-fit: cover;
-     object-fit: cover
+.carousel .carousel-indicator[aria-current='true']::after {
+  width: 12px;
+  height: 12px;
+  background: #071112;
 }
 
-.carousel .p-6 {
-  padding: 1.5rem
+.carousel .carousel-arrow:focus-visible,
+.carousel .carousel-indicator:focus-visible {
+  outline: 2px solid #2c656b;
+  outline-offset: 3px;
 }
 
-.carousel .px-5 {
-  padding-left: 1.25rem;
-  padding-right: 1.25rem
-}
-
-.carousel .py-2 {
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem
-}
-
-.carousel .font-semibold {
-  font-weight: 600
-}
-
-.carousel .text-grey-dark {
-  --tw-text-opacity: 1;
-  color: rgb(7 17 18 / var(--tw-text-opacity, 1))
-}
-
-.carousel .hover\:bg-grey-dark:hover {
-  --tw-bg-opacity: 1;
-  background-color: rgb(7 17 18 / var(--tw-bg-opacity, 1))
-}
-
-.carousel .hover\:text-white:hover {
-  --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
-}
-
-.carousel .focus-visible\:outline:focus-visible {
-  outline-style: solid
-}
-
-.carousel .focus-visible\:outline-2:focus-visible {
-  outline-width: 2px
-}
-
-.carousel .focus-visible\:outline-offset-2:focus-visible {
-  outline-offset: 2px
-}
-
-@media (min-width: 900px) {
-  .carousel .min-\[900px\]\:h-96 {
-    height: 24rem
+@media (width >= 900px) {
+  .carousel .carousel-slide-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
   }
 
-  .carousel .min-\[900px\]\:p-10 {
-    padding: 2.5rem
+  .carousel .carousel-slide-split .carousel-slide-image,
+  .carousel .carousel-slide-split .carousel-slide-image picture,
+  .carousel .carousel-slide-split .carousel-slide-image img {
+    height: 100%;
+  }
+
+  .carousel .carousel-slide-split .carousel-slide-image img {
+    min-height: 24rem;
+  }
+
+  .carousel .carousel-slide-content {
+    padding: 2.5rem;
+  }
+
+  .carousel .carousel-arrow {
+    padding-inline: 1.25rem;
   }
 }
