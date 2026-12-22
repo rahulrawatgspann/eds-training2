@@ -68,9 +68,12 @@ function getTabName(section) {
   const tabName = section.dataset.tabname
     || section.getAttribute('data-tabname')
     || section.getAttribute('data-aue-label')
-    || section.querySelector('.section-metadata [data-tabname]')?.dataset.tabname
-    || '';
-    return tabName.trim();
+    || section.querySelector('.section-metadata [data-tabname]')?.dataset.tabname;
+
+  if (tabName?.trim()) return tabName.trim();
+
+  return section.querySelector('h1, h2, h3, h4, h5, h6')
+    ?.textContent.trim() || '';
 }
 
 
