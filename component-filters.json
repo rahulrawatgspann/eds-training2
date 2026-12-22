@@ -18,7 +18,8 @@
       "fragment",
       "quote",
       "carousel",
-      "article"
+      "article",
+      "media-spotlight"
     ]
   },
   {
@@ -52,6 +53,12 @@
       "image",
       "button",
       "title"
+    ]
+  },
+  {
+    "id": "media-spotlight",
+    "components": [
+      "media-spotlight"
     ]
   }
 ]

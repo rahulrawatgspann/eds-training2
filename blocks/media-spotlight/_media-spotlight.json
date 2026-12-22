@@ -1,0 +1,309 @@
+
+{
+  "definitions": [
+    {
+      "title": "Media Spotlight",
+      "id": "media-spotlight",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Media Spotlight",
+              "model": "media-spotlight",
+              "variant": "image",
+              "imageHeading": "<h2>Discover Our Solutions</h2>",
+              "imageDescription": "<p>Explore our latest products and innovations.</p>",
+              "imageAlt": "Featured product image",
+              "imageCtaLabel": "Learn More",
+              "imageCtaUrl": "/services",
+              "backgroundColor": "white"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "media-spotlight",
+      "fields": [
+        {
+          "component": "select",
+          "name": "variant",
+          "label": "Select Showcase Variant",
+          "valueType": "string",
+          "value": "image",
+          "options": [
+            {
+              "name": "Image Showcase",
+              "value": "image"
+            },
+            {
+              "name": "Video Showcase",
+              "value": "video"
+            },
+            {
+              "name": "Text Banner",
+              "value": "banner"
+            }
+          ]
+        },
+        {
+          "component": "reference",
+          "name": "image",
+          "label": "Product Image",
+          "valueType": "string",
+          "multi": false,
+          "required": true,
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "image"
+            ]
+          }
+        },
+        {
+          "component": "text",
+          "name": "imageAlt",
+          "label": "Image Alt Text",
+          "valueType": "string",
+          "required": true,
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "image"
+            ]
+          }
+        },
+        {
+          "component": "richtext",
+          "name": "imageHeading",
+          "label": "Heading",
+          "valueType": "string",
+          "required": true,
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "image"
+            ]
+          }
+        },
+        {
+          "component": "richtext",
+          "name": "imageDescription",
+          "label": "Description",
+          "valueType": "string",
+          "required": true,
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "image"
+            ]
+          }
+        },
+        {
+          "component": "text",
+          "name": "imageCtaLabel",
+          "label": "CTA Label",
+          "valueType": "string",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "image"
+            ]
+          }
+        },
+        {
+          "component": "aem-content",
+          "name": "imageCtaUrl",
+          "label": "CTA URL",
+          "valueType": "string",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "image"
+            ]
+          }
+        },
+        {
+          "component": "text",
+          "name": "videoUrl",
+          "label": "Video URL",
+          "valueType": "string",
+          "required": true,
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "video"
+            ]
+          }
+        },
+        {
+          "component": "reference",
+          "name": "posterImage",
+          "label": "Video Poster Image",
+          "valueType": "string",
+          "multi": false,
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "video"
+            ]
+          }
+        },
+        {
+          "component": "richtext",
+          "name": "videoHeading",
+          "label": "Heading",
+          "valueType": "string",
+          "required": true,
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "video"
+            ]
+          }
+        },
+        {
+          "component": "richtext",
+          "name": "videoDescription",
+          "label": "Description",
+          "valueType": "string",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "video"
+            ]
+          }
+        },
+        {
+          "component": "text",
+          "name": "playButtonLabel",
+          "label": "Play Button Label",
+          "valueType": "string",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "video"
+            ]
+          }
+        },
+        {
+          "component": "richtext",
+          "name": "bannerHeading",
+          "label": "Heading",
+          "valueType": "string",
+          "required": true,
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "banner"
+            ]
+          }
+        },
+        {
+          "component": "richtext",
+          "name": "bannerDescription",
+          "label": "Description",
+          "valueType": "string",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "banner"
+            ]
+          }
+        },
+        {
+          "component": "text",
+          "name": "bannerCtaLabel",
+          "label": "CTA Label",
+          "valueType": "string",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "banner"
+            ]
+          }
+        },
+        {
+          "component": "aem-content",
+          "name": "bannerCtaUrl",
+          "label": "CTA URL",
+          "valueType": "string",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "banner"
+            ]
+          }
+        },
+        {
+          "component": "select",
+          "name": "backgroundColor",
+          "label": "Background Color",
+          "valueType": "string",
+          "value": "white",
+          "options": [
+            {
+              "name": "White",
+              "value": "white"
+            },
+            {
+              "name": "Light Gray",
+              "value": "light-gray"
+            },
+            {
+              "name": "Dark Blue",
+              "value": "dark-blue"
+            },
+            {
+              "name": "Light Blue",
+              "value": "light-blue"
+            },
+            {
+              "name": "Black",
+              "value": "black"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": [{
+    "id": "media-spotlight",
+    "components": [
+      "media-spotlight"
+    ]
+  }]
+}

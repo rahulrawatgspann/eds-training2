@@ -218,6 +218,28 @@
           }
         },
         {
+          "title": "Media Spotlight",
+          "id": "media-spotlight",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Media Spotlight",
+                  "model": "media-spotlight",
+                  "variant": "image",
+                  "imageHeading": "<h2>Discover Our Solutions</h2>",
+                  "imageDescription": "<p>Explore our latest products and innovations.</p>",
+                  "imageAlt": "Featured product image",
+                  "imageCtaLabel": "Learn More",
+                  "imageCtaUrl": "/services",
+                  "backgroundColor": "white"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Quote",
           "id": "quote",
           "plugins": {
