@@ -13,16 +13,10 @@ function normalizeId(value) {
     .replace(/^-+|-+$/g, '');
 }
 
-/**
- * Detect AEM Universal Editor authoring mode.
- */
 function isAuthoringMode() {
   return Boolean(document.querySelector('[data-aue-resource]'));
 }
 
-/**
- * Generate unique tab IDs.
- */
 function getUniqueId(label, usedIds) {
   const baseId = normalizeId(label) || `tab-${usedIds.size + 1}`;
   const count = usedIds.get(baseId) || 0;
@@ -32,14 +26,6 @@ function getUniqueId(label, usedIds) {
   return count ? `${baseId}-${count + 1}` : baseId;
 }
 
-/**
- * Read Tab Block authoring configuration.
- *
- * Supported fields:
- * - classes
- * - tab-options_Layout
- * - tab-options_ScrollBehavior
- */
 function getTabConfig(block) {
   const configRow = block.firstElementChild;
   const configCell = configRow?.firstElementChild;
@@ -78,24 +64,16 @@ function getTabConfig(block) {
   };
 }
 
-/**
- * Get the tab name from the following Section.
- *
- * Supports:
- * - data-tabname
- * - data-aue-label
- */
 function getTabName(section) {
-  return (
-    section.dataset.tabname
+  const tabName = section.dataset.tabname
+    || section.getAttribute('data-tabname')
     || section.getAttribute('data-aue-label')
-    || ''
-  ).trim();
+    || section.querySelector('.section-metadata [data-tabname]')?.dataset.tabname
+    || '';
+    return tabName.trim();
 }
 
-/**
- * Detect external tab links.
- */
+
 function getExternalTarget(section) {
   const first = section.firstElementChild;
 
@@ -115,9 +93,7 @@ function getExternalTarget(section) {
     : '';
 }
 
-/**
- * Create a tab button or external link.
- */
+
 function createTabElement(tab) {
   const element = tab.type === 'external'
     ? document.createElement('a')
@@ -148,20 +124,12 @@ function createTabElement(tab) {
   return element;
 }
 
-/**
- * Report errors while loading tab content.
- */
+
 function reportLoadError(error) {
   // eslint-disable-next-line no-console
   console.error('Failed to load tab content:', error);
 }
 
-/**
- * Decorate the Tab Block.
- *
- * Content comes from consecutive Sections after
- * the Section containing the Tab Block.
- */
 export default function decorate(block) {
   if (!block) return;
 
@@ -182,9 +150,7 @@ export default function decorate(block) {
     ? parentSection.nextElementSibling
     : block.nextElementSibling;
 
-  /**
-   * Collect following Sections as tabs.
-   */
+
   while (section && section.classList.contains('section')) {
     const nextSection = section.nextElementSibling;
 
@@ -209,9 +175,7 @@ export default function decorate(block) {
     section = nextSection;
   }
 
-  /**
-   * Create main wrapper.
-   */
+
   const root = document.createElement('div');
 
   root.className = 'tab-navigation-wrapper';
@@ -228,9 +192,7 @@ export default function decorate(block) {
     root.classList.add('tab-scroll');
   }
 
-  /**
-   * Create tab navigation.
-   */
+
   const tabList = document.createElement('div');
 
   tabList.className = 'tab-list';
@@ -242,22 +204,16 @@ export default function decorate(block) {
   );
   tabList.setAttribute('aria-orientation', layout);
 
-  /**
-   * Create content wrapper.
-   */
+
   const content = document.createElement('div');
 
   content.className = 'tab-content-wrapper';
 
-  // Keep content Sections in their original position
-  // in Universal Editor so authors can edit them.
   if (authoring) {
     content.hidden = true;
   }
 
-  /**
-   * Activate selected tab.
-   */
+
   const setActiveTab = (
     activeTab,
     scrollToPanel = false,
@@ -281,10 +237,6 @@ export default function decorate(block) {
 
       if (!tab.panel) return;
 
-      /**
-       * Scroll behavior:
-       * All panels remain visible.
-       */
       if (scrollBehavior === 'scroll') {
         tab.panel.hidden = false;
 
@@ -303,10 +255,6 @@ export default function decorate(block) {
         return;
       }
 
-      /**
-       * Show/Hide behavior:
-       * Only selected tab content is visible.
-       */
       tab.panel.hidden = !isActive;
 
       tab.panel.setAttribute(
@@ -316,20 +264,12 @@ export default function decorate(block) {
     });
   };
 
-  /**
-   * Create tabs and panels.
-   */
+
   tabs.forEach((tab) => {
     tab.element = createTabElement(tab);
 
     tabList.append(tab.element);
 
-    /**
-     * In preview/published mode, move the
-     * content Sections into the Tab Block.
-     *
-     * In authoring mode, leave them in place.
-     */
     if (tab.panel && !authoring) {
       tab.panel.classList.add('tab-panel');
 
@@ -350,9 +290,7 @@ export default function decorate(block) {
       content.append(tab.panel);
     }
 
-    /**
-     * Tab click handling.
-     */
+  
     tab.element.addEventListener('click', (event) => {
       if (tab.type === 'external') return;
 
@@ -365,9 +303,6 @@ export default function decorate(block) {
     });
   });
 
-  /**
-   * Keyboard accessibility.
-   */
   tabList.addEventListener('keydown', (event) => {
     const tabElements = [
       ...tabList.querySelectorAll('[role="tab"]'),
@@ -419,23 +354,16 @@ export default function decorate(block) {
     }
   });
 
-  /**
-   * Render navigation and content.
-   */
   root.append(tabList, content);
 
   block.replaceChildren(root);
 
-  /**
-   * Activate first tab by default.
-   */
+
   if (tabs.length) {
     setActiveTab(tabs[0]);
   }
 
-  /**
-   * Load nested EDS blocks in preview/published mode.
-   */
+  
   if (!authoring && content.childElementCount) {
     window.setTimeout(() => {
       Promise.resolve(loadSection(root))
