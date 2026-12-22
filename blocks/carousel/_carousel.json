@@ -61,6 +61,13 @@
           "value": "",
           "label": "Text",
           "valueType": "string"
+        },
+        {
+          "component": "richtext",
+          "name": "cta",
+          "label": "CTA",
+          "value": "",
+          "valueType": "string"
         }
       ]
     }

@@ -1,4 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { div } from '../../scripts/dom-builder.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 
 function createIconButton(label, text) {
@@ -14,8 +15,7 @@ export default function decorate(block) {
   const rows = [...block.children];
   if (!rows.length) return;
 
-  const viewport = document.createElement('div');
-  viewport.className = 'carousel-viewport';
+  const viewport = div({class:"carousel-viewport"});
   viewport.tabIndex = 0;
   viewport.setAttribute('role', 'region');
   viewport.setAttribute('aria-roledescription', 'carousel');
