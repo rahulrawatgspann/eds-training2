@@ -226,6 +226,11 @@
         "valueType": "string",
         "name": "description",
         "label": "Card Description"
+      },
+      {
+        "component": "aem-content",
+        "name": "cta",
+        "label": "CTA Link"
       }
     ]
   },

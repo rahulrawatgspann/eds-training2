@@ -28,9 +28,7 @@ export default function decorate(block) {
 
   // Slider track
   const track = document.createElement('div');
-  track.className = 'flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4';
-
-  // Hide scrollbar
+  track.className = 'carousel-track flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4';
   track.style.scrollbarWidth = 'none';
   track.style.msOverflowStyle = 'none';
 
@@ -40,6 +38,7 @@ export default function decorate(block) {
     const imageColumn = columns[0];
     const titleColumn = columns[1];
     const descriptionColumn = columns[2];
+    const ctaColumn = columns[3];
 
     const card = document.createElement('article');
 
@@ -47,7 +46,7 @@ export default function decorate(block) {
 
     moveInstrumentation(row, card);
 
-    // Image
+    // Card image
     if (imageColumn) {
       const image = imageColumn.querySelector('picture, img');
 
@@ -55,18 +54,18 @@ export default function decorate(block) {
         const imageWrapper = document.createElement('div');
         imageWrapper.className = 'w-full aspect-video overflow-hidden';
 
-        image.className += ' w-full h-full object-cover';
+        image.classList.add('w-full', 'h-full', 'object-cover');
 
         imageWrapper.append(image);
         card.append(imageWrapper);
       }
     }
 
-    // Content
+    // Card content
     const content = document.createElement('div');
     content.className = 'flex flex-col flex-1 p-5';
 
-    // Title
+    // Card title
     const title = titleColumn?.textContent.trim();
 
     if (title) {
@@ -76,7 +75,7 @@ export default function decorate(block) {
       content.append(heading);
     }
 
-    // Description
+    // Card description
     if (descriptionColumn) {
       const description = document.createElement('div');
       description.className = 'text-sm leading-relaxed text-gray-600';
@@ -88,10 +87,23 @@ export default function decorate(block) {
       content.append(description);
     }
 
+    // CTA link
+    const ctaLink = ctaColumn?.querySelector('a');
+
+    if (ctaLink?.getAttribute('href')) {
+      const cta = ctaLink.cloneNode(true);
+
+      cta.className = 'inline-flex items-center justify-center mt-5 px-5 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition w-fit';
+      cta.setAttribute('aria-label', cta.textContent.trim() || `Learn more about ${title || 'this item'}`);
+
+      content.append(cta);
+    }
+
     card.append(content);
     track.append(card);
   });
 
+  // Update navigation button states
   const updateButtons = () => {
     const maxScroll = track.scrollWidth - track.clientWidth;
 
@@ -99,12 +111,13 @@ export default function decorate(block) {
     next.disabled = track.scrollLeft >= maxScroll - 2;
   };
 
+  // Scroll one card at a time
   const scrollCards = (direction) => {
     const card = track.querySelector('.carousel-card');
     if (!card) return;
 
     const gap = 24;
-    const amount = (card.getBoundingClientRect().width + gap) * 1;
+    const amount = card.getBoundingClientRect().width + gap;
 
     track.scrollBy({
       left: direction * amount,
@@ -116,10 +129,10 @@ export default function decorate(block) {
   next.addEventListener('click', () => scrollCards(1));
 
   track.addEventListener('scroll', updateButtons);
-  window.addEventListener('resize', updateButtons);
 
   container.append(controls, track);
   block.replaceChildren(container);
 
+  window.addEventListener('resize', updateButtons);
   requestAnimationFrame(updateButtons);
 }

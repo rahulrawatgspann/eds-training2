@@ -12,12 +12,20 @@
   margin-bottom: 1.25rem
 }
 
+.carousel-wrapper .mt-5 {
+  margin-top: 1.25rem
+}
+
 .carousel-wrapper .block {
   display: block
 }
 
 .carousel-wrapper .flex {
   display: flex
+}
+
+.carousel-wrapper .inline-flex {
+  display: inline-flex
 }
 
 .carousel-wrapper .aspect-video {
@@ -38,6 +46,11 @@
 
 .carousel-wrapper .w-\[85\%\] {
   width: 85%
+}
+
+.carousel-wrapper .w-fit {
+  width: -moz-fit-content;
+  width: fit-content
 }
 
 .carousel-wrapper .w-full {
@@ -108,6 +121,10 @@
   border-radius: 9999px
 }
 
+.carousel-wrapper .rounded-lg {
+  border-radius: 0.5rem
+}
+
 .carousel-wrapper .rounded-xl {
   border-radius: 0.75rem
 }
@@ -126,6 +143,11 @@
   border-color: rgb(209 213 219 / var(--tw-border-opacity, 1))
 }
 
+.carousel-wrapper .bg-blue-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(37 99 235 / var(--tw-bg-opacity, 1))
+}
+
 .carousel-wrapper .bg-white {
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1))
@@ -138,6 +160,16 @@
 
 .carousel-wrapper .p-5 {
   padding: 1.25rem
+}
+
+.carousel-wrapper .px-5 {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem
+}
+
+.carousel-wrapper .py-2\.5 {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem
 }
 
 .carousel-wrapper .pb-4 {
@@ -181,6 +213,11 @@
   color: rgb(17 24 39 / var(--tw-text-opacity, 1))
 }
 
+.carousel-wrapper .text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+
 .carousel-wrapper .shadow-sm {
   --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
@@ -193,6 +230,11 @@
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms
+}
+
+.carousel-wrapper .hover\:bg-blue-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(29 78 216 / var(--tw-bg-opacity, 1))
 }
 
 .carousel-wrapper .hover\:bg-gray-900:hover {
