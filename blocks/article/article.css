@@ -8,16 +8,8 @@
   margin-bottom: 0.75rem
 }
 
-.article-wrapper .mb-4 {
-  margin-bottom: 1rem
-}
-
 .article-wrapper .block {
   display: block
-}
-
-.article-wrapper .inline-block {
-  display: inline-block
 }
 
 .article-wrapper .grid {
@@ -68,27 +60,13 @@
   line-height: 1.75rem
 }
 
-.article-wrapper .font-medium {
-  font-weight: 500
-}
-
 .article-wrapper .font-semibold {
   font-weight: 600
-}
-
-.article-wrapper .text-blue-600 {
-  --tw-text-opacity: 1;
-  color: rgb(37 99 235 / var(--tw-text-opacity, 1))
 }
 
 .article-wrapper .text-gray-500 {
   --tw-text-opacity: 1;
   color: rgb(107 114 128 / var(--tw-text-opacity, 1))
-}
-
-.article-wrapper .text-gray-600 {
-  --tw-text-opacity: 1;
-  color: rgb(75 85 99 / var(--tw-text-opacity, 1))
 }
 
 .article-wrapper .text-gray-700 {
@@ -100,10 +78,6 @@
   --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
-}
-
-.article-wrapper .hover\:underline:hover {
-  text-decoration-line: underline
 }
 
 @media (min-width: 768px) {

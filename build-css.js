@@ -15,6 +15,11 @@ const fileMappings = [
     output: './blocks/article/article.css',
     wrapper: 'article-wrapper',
   },
+  {
+    content: ['./blocks/carousel/carousel.js'],
+    output: './blocks/carousel/carousel.css',
+    wrapper: 'carousel-wrapper',
+  },
 ];
 const watch = process.argv[2];
 // Loop through each file mapping and run Tailwind CSS CLI
