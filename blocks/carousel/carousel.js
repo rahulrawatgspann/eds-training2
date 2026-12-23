@@ -21,6 +21,16 @@ const CTA_STYLES = {
   tertiary: 'px-2 py-2 text-blue-default underline-offset-4 hover:underline',
 };
 
+const SLIDE_OPTIONS = new Set([
+  'carousel-slide',
+  'showheading',
+  'showdescription',
+  'showcta',
+  'primary',
+  'secondary',
+  'tertiary',
+]);
+
 function getRowText(row) {
   return row?.textContent.trim() || '';
 }
@@ -32,6 +42,16 @@ function getBoolean(row, fallback = false) {
   return fallback;
 }
 
+function getSlideOptions(cells) {
+  const optionCell = cells.find((cell) => {
+    const values = getRowText(cell).toLowerCase().split(',').map((value) => value.trim());
+    return values.includes('carousel-slide')
+      || values.filter((value) => SLIDE_OPTIONS.has(value)).length > 1;
+  });
+  const values = getRowText(optionCell).toLowerCase().split(',').map((value) => value.trim());
+  return { cell: optionCell, values: new Set(values) };
+}
+
 function createIconButton(label, text, positionClass) {
   return button({
     type: 'button',
@@ -41,15 +61,23 @@ function createIconButton(label, text, positionClass) {
 }
 
 function decorateSlide(row, index, slideCount) {
-  const imageCell = row.children[0];
-  const contentCell = row.children[1];
-  const ctaCell = row.children[2];
-  const showCTA = row.classList.contains('showCTA');
+  const cells = [...row.children];
+  const { cell: optionsCell, values: options } = getSlideOptions(cells);
+  const imageCell = cells.find((cell) => cell.querySelector('picture, img'));
+  const showCTA = options.has('showcta');
+  const ctaCell = showCTA
+    ? [...cells].reverse().find((cell) => (
+      cell !== imageCell && cell !== optionsCell && cell.querySelector('a')
+    ))
+    : null;
+  const contentCell = cells.find((cell) => (
+    cell !== imageCell && cell !== optionsCell && cell !== ctaCell
+  ));
   const ctaLink = ctaCell?.querySelector('a');
   const ctaHref = ctaLink?.getAttribute('href');
   const ctaText = ctaLink?.textContent.trim();
   const ctaStyle = ['primary', 'secondary', 'tertiary']
-    .find((style) => row.classList.contains(style)) || 'primary';
+    .find((style) => options.has(style)) || 'primary';
   const slide = li({
     class: 'grid flex-[0_0_100%] grid-cols-1 snap-start snap-always items-center overflow-hidden border border-grey-10 bg-white lg:grid-cols-2',
     role: 'group',
