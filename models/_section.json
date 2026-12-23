@@ -55,7 +55,8 @@
         "carousel",
         "article",
         "media-spotlight",
-        "faq"
+        "faq",
+        "page-tabs"
       ]
     }
   ]
