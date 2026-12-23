@@ -43,6 +43,7 @@
     {
       "id": "section",
       "components": [
+        "accordion",
         "text",
         "image",
         "button",
@@ -52,7 +53,9 @@
         "columns",
         "fragment",
         "quote",
-        "carousel"
+        "carousel",
+        "tabs",
+        "teaser"
       ]
     }
   ]
