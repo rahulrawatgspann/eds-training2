@@ -1,10 +1,12 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 
+const ARROW = 'h-11 w-11 border border-solid border-slate-200 bg-white text-2xl leading-none text-slate-700 shadow-sm hover:border-teal-700 hover:bg-teal-700 hover:text-white';
+
 function createButton(className, label, text) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = className;
+  button.className = `m-0 cursor-pointer rounded-full p-0 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${className}`;
   button.setAttribute('aria-label', label);
   button.textContent = text;
   return button;
@@ -12,20 +14,20 @@ function createButton(className, label, text) {
 
 export default function decorate(block) {
   const track = document.createElement('ul');
-  track.className = 'carousel-track';
+  track.className = 'carousel-track relative m-0 flex list-none snap-x snap-mandatory overflow-x-auto rounded-3xl border border-slate-200 bg-white p-0 shadow-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
   [...block.children].forEach((row) => {
     const slide = document.createElement('li');
-    slide.className = 'carousel-slide';
+    slide.className = 'carousel-slide shrink-0 basis-full snap-start';
     moveInstrumentation(row, slide);
 
     const [media, content] = row.children;
     if (media) {
-      media.className = 'carousel-media';
+      media.className = 'carousel-media [&_img]:block [&_img]:aspect-video [&_img]:w-full [&_img]:object-cover';
       slide.append(media);
     }
     if (content) {
-      content.className = 'carousel-content';
+      content.className = 'carousel-content px-6 py-6 text-center leading-relaxed text-slate-600 md:px-12 md:py-8 [&_h2]:text-slate-900 [&_h3]:text-slate-900 [&_a]:text-teal-800 [&_a]:underline [&_a]:underline-offset-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6 [&>:first-child]:mt-0 [&>:last-child]:mb-0';
       slide.append(content);
     }
     track.append(slide);
@@ -37,6 +39,7 @@ export default function decorate(block) {
     img.closest('picture').replaceWith(picture);
   });
 
+  block.classList.add('my-8');
   block.replaceChildren(track);
   block.setAttribute('role', 'region');
   block.setAttribute('aria-roledescription', 'carousel');
@@ -51,11 +54,11 @@ export default function decorate(block) {
   };
 
   const nav = document.createElement('div');
-  nav.className = 'carousel-nav';
-  const prev = createButton('carousel-arrow', 'Previous slide', '‹');
-  const nextButton = createButton('carousel-arrow', 'Next slide', '›');
+  nav.className = 'mt-5 flex flex-wrap items-center justify-center gap-2';
+  const prev = createButton(ARROW, 'Previous slide', '‹');
+  const nextButton = createButton(ARROW, 'Next slide', '›');
   const dots = slides.map((slide, i) => {
-    const dot = createButton('carousel-dot', `Show slide ${i + 1}`, '');
+    const dot = createButton('h-2.5 w-2.5 border-0 bg-slate-300 hover:bg-slate-500 aria-[current=true]:w-8 aria-[current=true]:bg-teal-700', `Show slide ${i + 1}`, '');
     dot.addEventListener('click', () => goTo(i));
     return dot;
   });

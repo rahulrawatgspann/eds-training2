@@ -5,7 +5,7 @@ let count = 0;
 export default function decorate(block) {
   count += 1;
   const list = document.createElement('div');
-  list.className = 'flex gap-2 overflow-x-auto border-b border-gray-300';
+  list.className = 'flex gap-1 overflow-x-auto rounded-full bg-slate-100 p-1.5';
   list.setAttribute('role', 'tablist');
 
   const tabs = [];
@@ -17,7 +17,7 @@ export default function decorate(block) {
     const tab = document.createElement('button');
     tab.type = 'button';
     tab.id = `${id}-tab`;
-    tab.className = 'm-0 shrink-0 rounded-none border-0 border-b-2 border-transparent bg-transparent px-4 py-3 font-semibold text-gray-600 hover:bg-gray-100 aria-selected:border-blue-600 aria-selected:text-blue-700';
+    tab.className = 'm-0 shrink-0 grow rounded-full border-0 bg-transparent px-5 py-2.5 text-base font-semibold leading-normal text-slate-600 transition hover:bg-white/60 hover:text-slate-900 aria-selected:bg-white aria-selected:text-teal-800 aria-selected:shadow focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-700';
     tab.setAttribute('role', 'tab');
     tab.setAttribute('aria-controls', id);
     tab.textContent = label?.textContent.trim() || `Tab ${i + 1}`;
@@ -25,7 +25,7 @@ export default function decorate(block) {
 
     const panel = document.createElement('div');
     panel.id = id;
-    panel.className = 'py-4 [&_a]:underline [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6';
+    panel.className = 'mt-4 rounded-2xl border border-slate-200 bg-white p-6 leading-relaxed text-slate-600 shadow-sm md:p-8 [&_a]:text-teal-800 [&_a]:underline [&_a]:underline-offset-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6 [&>:first-child]:mt-0 [&>:last-child]:mb-0';
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', tab.id);
     moveInstrumentation(row, panel);
@@ -35,6 +35,7 @@ export default function decorate(block) {
     panels.push(panel);
     list.append(tab);
   });
+  block.classList.add('my-8');
   block.replaceChildren(list, ...panels);
 
   const select = (index) => {

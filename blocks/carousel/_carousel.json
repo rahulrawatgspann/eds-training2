@@ -7,10 +7,7 @@
         "xwalk": {
           "page": {
             "resourceType": "core/franklin/components/block/v1/block",
-            "template": {
-              "name": "Carousel",
-              "filter": "carousel"
-            }
+            "template": { "name": "Carousel", "filter": "carousel" }
           }
         }
       }
@@ -22,10 +19,7 @@
         "xwalk": {
           "page": {
             "resourceType": "core/franklin/components/block/v1/block/item",
-            "template": {
-              "name": "Carousel Item",
-              "model": "carousel-item"
-            }
+            "template": { "name": "Carousel Item", "model": "carousel-item" }
           }
         }
       }
@@ -35,34 +29,13 @@
     {
       "id": "carousel-item",
       "fields": [
-        {
-          "component": "reference",
-          "valueType": "string",
-          "name": "media_image",
-          "label": "Image",
-          "multi": false
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "media_imageAlt",
-          "label": "Alt text"
-        },
-        {
-          "component": "richtext",
-          "valueType": "string",
-          "name": "content_text",
-          "label": "Text"
-        }
+        { "component": "reference", "valueType": "string", "name": "media_image", "label": "Image", "multi": false },
+        { "component": "text", "valueType": "string", "name": "media_imageAlt", "label": "Alt text" },
+        { "component": "richtext", "valueType": "string", "name": "content_text", "label": "Text" }
       ]
     }
   ],
   "filters": [
-    {
-      "id": "carousel",
-      "components": [
-        "carousel-item"
-      ]
-    }
+    { "id": "carousel", "components": ["carousel-item"] }
   ]
 }
