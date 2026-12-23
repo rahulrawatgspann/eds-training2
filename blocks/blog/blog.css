@@ -1,0 +1,126 @@
+.blog {
+  --blog-ink: #1c302c;
+  --blog-muted: #526760;
+  --blog-border: #dce5df;
+
+  color: var(--blog-ink);
+  padding: 1rem 0 4rem;
+}
+
+.blog .blog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--blog-border);
+}
+
+.blog .blog-toolbar label {
+  display: grid;
+  gap: 0.4rem;
+  width: min(100%, 22rem);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.blog .blog-toolbar input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #aebfb5;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: var(--blog-ink);
+}
+
+.blog .blog-toolbar input:focus-visible {
+  outline: 3px solid #9dbdaa;
+  outline-offset: 2px;
+}
+
+.blog .blog-status {
+  margin: 0;
+  color: var(--blog-muted);
+  font-size: 0.9rem;
+}
+
+.blog .blog-list {
+  display: grid;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.blog .blog-list > li {
+  overflow: hidden;
+  border: 1px solid var(--blog-border);
+  border-radius: 0.8rem;
+  background: #fff;
+}
+
+.blog .blog-list > li[hidden] {
+  display: none;
+}
+
+.blog .blog-image {
+  overflow: hidden;
+  background: #e4eee6;
+}
+
+.blog .blog-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 200ms ease;
+}
+
+.blog .blog-list > li:hover .blog-image img {
+  transform: scale(1.03);
+}
+
+.blog .blog-content {
+  padding: 1.5rem;
+}
+
+.blog .blog-content p {
+  color: var(--blog-muted);
+}
+
+.blog .blog-content h2,
+.blog .blog-content h3 {
+  margin: 0.4rem 0;
+  color: var(--blog-ink);
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.blog .blog-content a:any-link {
+  color: #245c45;
+  font-weight: 700;
+}
+
+@media (width >= 600px) {
+  .blog .blog-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  .blog .blog-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog .blog-image img {
+    transition: none;
+  }
+}

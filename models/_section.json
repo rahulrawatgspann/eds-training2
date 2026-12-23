@@ -52,7 +52,9 @@
         "columns",
         "fragment",
         "quote",
-        "carousel"
+        "carousel",
+        "blog",
+        "blog-article"
       ]
     }
   ]
