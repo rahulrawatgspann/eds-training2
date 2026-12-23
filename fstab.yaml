@@ -1,5 +1,5 @@
 mountpoints:
   /:
-    url: "https://author-p24152-e1275188.adobeaemcloud.com/bin/franklin.delivery/rahulrawatgspann/eds-training2/main"
+    url: "https://author-p24152-e1275188.adobeaemcloud.com/bin/franklin.delivery/rahulrawatgspann/eds-training2/feature-blog-template"
     type: "markup"
     suffix: ".html"
