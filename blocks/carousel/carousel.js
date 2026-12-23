@@ -44,11 +44,7 @@ function decorateSlide(row, index, slideCount) {
   const imageCell = row.children[0];
   const contentCell = row.children[1];
   const ctaCell = row.children[2];
-  const showHeading = row.classList.contains('showHeading');
-  const showDescription = row.classList.contains('showDescription');
   const showCTA = row.classList.contains('showCTA');
-  const headingNode = [...(contentCell?.children || [])]
-    .find((child) => /^H[1-6]$/.test(child.tagName));
   const ctaLink = ctaCell?.querySelector('a');
   const ctaHref = ctaLink?.getAttribute('href');
   const ctaText = ctaLink?.textContent.trim();
@@ -67,6 +63,26 @@ function decorateSlide(row, index, slideCount) {
   const content = div({ class: contentClasses });
 
   moveInstrumentation(row, slide);
+
+  if (contentCell) {
+    moveInstrumentation(contentCell, content);
+    while (contentCell.firstChild) {
+      content.append(contentCell.firstChild);
+    }
+
+    content.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((heading) => {
+      heading.classList.add(
+        'm-0',
+        'text-3xl',
+        'font-semibold',
+        'leading-tight',
+        'text-grey-dark',
+      );
+    });
+    content.querySelectorAll('p').forEach((paragraph) => {
+      paragraph.classList.add('text-base', 'leading-relaxed', 'text-grey-30');
+    });
+  }
 
   if (image) {
     const imageWrapper = div({ class: 'min-w-0 leading-none' });
@@ -89,19 +105,6 @@ function decorateSlide(row, index, slideCount) {
     moveInstrumentation(image, optimizedImage);
     imageWrapper.append(optimizedPicture);
     slide.append(imageWrapper);
-  }
-
-  if (showHeading && headingNode) {
-    headingNode.classList.add('m-0', 'text-3xl', 'font-semibold', 'leading-tight', 'text-grey-dark');
-    content.append(headingNode);
-  }
-
-  const descriptionNodes = [...(contentCell?.childNodes || [])]
-    .filter((node) => node !== headingNode);
-  if (showDescription && descriptionNodes.some((node) => node.textContent.trim())) {
-    const description = div({ class: 'text-base leading-relaxed text-grey-30' });
-    descriptionNodes.forEach((node) => description.append(node));
-    content.append(description);
   }
 
   if (showCTA && ctaLink && ctaHref && ctaText) {

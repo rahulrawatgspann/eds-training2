@@ -91,13 +91,6 @@
           "value": ""
         },
         {
-          "component": "boolean",
-          "valueType": "boolean",
-          "name": "classes_showHeading",
-          "label": "Show Heading",
-          "value": false
-        },
-        {
           "component": "text",
           "valueType": "string",
           "name": "content_heading",
@@ -118,13 +111,6 @@
             { "name": "Heading 5", "value": "h5" },
             { "name": "Heading 6", "value": "h6" }
           ]
-        },
-        {
-          "component": "boolean",
-          "valueType": "boolean",
-          "name": "classes_showDescription",
-          "label": "Show Description",
-          "value": false
         },
         {
           "component": "richtext",
