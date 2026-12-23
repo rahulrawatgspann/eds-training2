@@ -1,0 +1,280 @@
+/* stylelint-disable */
+
+.carousel-wrapper .absolute {
+  position: absolute
+}
+
+.carousel-wrapper .relative {
+  position: relative
+}
+
+.carousel-wrapper .left-0 {
+  left: 0px
+}
+
+.carousel-wrapper .right-0 {
+  right: 0px
+}
+
+.carousel-wrapper .top-1\/2 {
+  top: 50%
+}
+
+.carousel-wrapper .z-10 {
+  z-index: 10
+}
+
+.carousel-wrapper .mb-3 {
+  margin-bottom: 0.75rem
+}
+
+.carousel-wrapper .mt-auto {
+  margin-top: auto
+}
+
+.carousel-wrapper .block {
+  display: block
+}
+
+.carousel-wrapper .flex {
+  display: flex
+}
+
+.carousel-wrapper .inline-flex {
+  display: inline-flex
+}
+
+.carousel-wrapper .hidden {
+  display: none
+}
+
+.carousel-wrapper .h-10 {
+  height: 2.5rem
+}
+
+.carousel-wrapper .h-52 {
+  height: 13rem
+}
+
+.carousel-wrapper .w-10 {
+  width: 2.5rem
+}
+
+.carousel-wrapper .w-\[85\%\] {
+  width: 85%
+}
+
+.carousel-wrapper .w-full {
+  width: 100%
+}
+
+.carousel-wrapper .flex-1 {
+  flex: 1 1 0%
+}
+
+.carousel-wrapper .flex-none {
+  flex: none
+}
+
+.carousel-wrapper .-translate-y-1\/2 {
+  --tw-translate-y: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+}
+
+.carousel-wrapper .resize {
+  resize: both
+}
+
+.carousel-wrapper .snap-x {
+  scroll-snap-type: x var(--tw-scroll-snap-strictness)
+}
+
+.carousel-wrapper .snap-mandatory {
+  --tw-scroll-snap-strictness: mandatory
+}
+
+.carousel-wrapper .snap-start {
+  scroll-snap-align: start
+}
+
+.carousel-wrapper .flex-col {
+  flex-direction: column
+}
+
+.carousel-wrapper .items-center {
+  align-items: center
+}
+
+.carousel-wrapper .justify-center {
+  justify-content: center
+}
+
+.carousel-wrapper .gap-6 {
+  gap: 1.5rem
+}
+
+.carousel-wrapper .overflow-hidden {
+  overflow: hidden
+}
+
+.carousel-wrapper .overflow-x-auto {
+  overflow-x: auto
+}
+
+.carousel-wrapper .scroll-smooth {
+  scroll-behavior: smooth
+}
+
+.carousel-wrapper .rounded-full {
+  border-radius: 9999px
+}
+
+.carousel-wrapper .rounded-lg {
+  border-radius: 0.5rem
+}
+
+.carousel-wrapper .rounded-xl {
+  border-radius: 0.75rem
+}
+
+.carousel-wrapper .border {
+  border-width: 1px
+}
+
+.carousel-wrapper .border-gray-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(229 231 235 / var(--tw-border-opacity, 1))
+}
+
+.carousel-wrapper .bg-blue-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(37 99 235 / var(--tw-bg-opacity, 1))
+}
+
+.carousel-wrapper .bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1))
+}
+
+.carousel-wrapper .object-cover {
+  -o-object-fit: cover;
+     object-fit: cover
+}
+
+.carousel-wrapper .p-5 {
+  padding: 1.25rem
+}
+
+.carousel-wrapper .px-12 {
+  padding-left: 3rem;
+  padding-right: 3rem
+}
+
+.carousel-wrapper .px-5 {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem
+}
+
+.carousel-wrapper .py-2\.5 {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem
+}
+
+.carousel-wrapper .pb-4 {
+  padding-bottom: 1rem
+}
+
+.carousel-wrapper .pt-5 {
+  padding-top: 1.25rem
+}
+
+.carousel-wrapper .text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem
+}
+
+.carousel-wrapper .text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem
+}
+
+.carousel-wrapper .font-semibold {
+  font-weight: 600
+}
+
+.carousel-wrapper .leading-6 {
+  line-height: 1.5rem
+}
+
+.carousel-wrapper .text-blue-600 {
+  --tw-text-opacity: 1;
+  color: rgb(37 99 235 / var(--tw-text-opacity, 1))
+}
+
+.carousel-wrapper .text-gray-600 {
+  --tw-text-opacity: 1;
+  color: rgb(75 85 99 / var(--tw-text-opacity, 1))
+}
+
+.carousel-wrapper .text-gray-800 {
+  --tw-text-opacity: 1;
+  color: rgb(31 41 55 / var(--tw-text-opacity, 1))
+}
+
+.carousel-wrapper .text-gray-900 {
+  --tw-text-opacity: 1;
+  color: rgb(17 24 39 / var(--tw-text-opacity, 1))
+}
+
+.carousel-wrapper .text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+
+.carousel-wrapper .shadow-md {
+  --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+}
+
+.carousel-wrapper .shadow-sm {
+  --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+}
+
+.carousel-wrapper .transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms
+}
+
+.carousel-wrapper .hover\:bg-blue-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(29 78 216 / var(--tw-bg-opacity, 1))
+}
+
+.carousel-wrapper .hover\:bg-gray-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1))
+}
+
+.carousel-wrapper .disabled\:cursor-not-allowed:disabled {
+  cursor: not-allowed
+}
+
+.carousel-wrapper .disabled\:opacity-30:disabled {
+  opacity: 0.3
+}
+
+@media (min-width: 640px) {
+  .carousel-wrapper .sm\:w-\[48\%\] {
+    width: 48%
+  }
+}
+
+@media (min-width: 1024px) {
+  .carousel-wrapper .lg\:w-\[calc\(\(100\%-3rem\)\/3\)\] {
+    width: calc((100% - 3rem) / 3)
+  }
+}
