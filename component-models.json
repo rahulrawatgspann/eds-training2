@@ -216,21 +216,31 @@
         "multi": false
       },
       {
+        "component": "hidden",
+        "valueType": "string",
+        "name": "imageMimeType",
+        "value": ""
+      },
+      {
         "component": "text",
         "valueType": "string",
         "name": "title",
-        "label": "Card Title"
+        "label": "Card Title",
+        "value": ""
       },
       {
         "component": "richtext",
-        "valueType": "string",
         "name": "description",
-        "label": "Card Description"
+        "value": "",
+        "label": "Card Description",
+        "valueType": "string"
       },
       {
-        "component": "aem-content",
+        "component": "richtext",
         "name": "cta",
-        "label": "CTA Link"
+        "value": "",
+        "label": "CTA (Text and Link)",
+        "valueType": "string"
       }
     ]
   },
