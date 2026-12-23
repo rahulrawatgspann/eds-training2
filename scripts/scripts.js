@@ -136,19 +136,21 @@ async function loadEager(doc) {
     const templateName = toClassName(template);
     await loadCSS(`${window.hlx.codeBasePath}/templates/${templateName}/${templateName}.css`);
   }
+  let templateModule;
+  if (template) {
+    const templateName = toClassName(template);
+    try {
+      templateModule = await import(`${window.hlx.codeBasePath}/templates/${templateName}/${templateName}.js`);
+      templateModule.default?.(doc);
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error(`Unable to load template "${templateName}".`, error);
+    }
+  }
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
-    if (template) {
-      const templateName = toClassName(template);
-      try {
-        const templateModule = await import(`${window.hlx.codeBasePath}/templates/${templateName}/${templateName}.js`);
-        templateModule.default?.(doc);
-      } catch (error) {
-        // eslint-disable-next-line no-console
-        console.error(`Unable to load template "${templateName}".`, error);
-      }
-    }
+    templateModule?.default?.(doc);
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
