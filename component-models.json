@@ -149,14 +149,23 @@
         "valueType": "string",
         "name": "heading",
         "label": "Heading",
-        "value": ""
+        "value": "",
+        "required": true
       },
       {
         "component": "richtext",
         "valueType": "string",
         "name": "panel",
         "label": "Panel",
-        "value": ""
+        "value": "",
+        "required": true
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "openByDefault",
+        "label": "Open by Default",
+        "value": false
       }
     ]
   },
