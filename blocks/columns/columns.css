@@ -31,11 +31,3 @@
     order: unset;
   }
 }
-
-/* tailwind-generated:start */
-
-/* stylelint-disable */
-
-.columns-wrapper .block {
-  display: block
-}
