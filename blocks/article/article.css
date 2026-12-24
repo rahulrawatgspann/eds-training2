@@ -13,6 +13,14 @@
   margin-top: 0;
 }
 
+.article-wrapper .article-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--link-color);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 /* tailwind-generated:start */
 
 /* stylelint-disable */

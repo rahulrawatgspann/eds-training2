@@ -189,6 +189,18 @@
         "value": "",
         "label": "Description",
         "valueType": "string"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkLabel",
+        "label": "Link Label"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkPath",
+        "label": "Link Path"
       }
     ]
   },

@@ -18,7 +18,8 @@ export default function decorate(block) {
     const title = titleColumn?.textContent.trim();
     const date = columns[2]?.textContent.trim();
     const description = columns[3];
-    const link = titleColumn?.querySelector('a');
+    const linkLabel = columns[4]?.textContent.trim();
+    const linkPath = columns[5]?.textContent.trim();
 
     if (image) {
       const media = document.createElement('div');
@@ -34,12 +35,6 @@ export default function decorate(block) {
       const heading = document.createElement('h2');
       heading.className = 'article-title mb-2';
       heading.textContent = title;
-
-      if (link) {
-        const titleLink = link.cloneNode(true);
-        titleLink.textContent = title;
-        heading.replaceChildren(titleLink);
-      }
       body.append(heading);
     }
 
@@ -55,6 +50,14 @@ export default function decorate(block) {
       summary.className = 'article-summary';
       while (description.firstElementChild) summary.append(description.firstElementChild);
       body.append(summary);
+    }
+
+    if (linkLabel && linkPath) {
+      const link = document.createElement('a');
+      link.className = 'article-link';
+      link.href = linkPath;
+      link.textContent = linkLabel;
+      body.append(link);
     }
 
     card.append(body);
