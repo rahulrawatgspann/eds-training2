@@ -5,7 +5,7 @@ export default function decorate(block) {
   if (!rows.length) return;
 
   const accordion = document.createElement('div');
-  accordion.className = 'accordion-list w-full';
+  accordion.className = 'accordion-list w-full px-4 py-10 sm:px-8 lg:px-16';
 
   rows.forEach((row, index) => {
     const columns = [...row.children];
@@ -14,7 +14,7 @@ export default function decorate(block) {
     const itemId = `accordion-item-${index + 1}`;
 
     const item = document.createElement('section');
-    item.className = 'accordion-item border-b border-gray-300';
+    item.className = 'accordion-item mb-4 overflow-hidden rounded-lg bg-white';
     moveInstrumentation(row, item);
 
     const heading = document.createElement('h2');
@@ -22,29 +22,29 @@ export default function decorate(block) {
 
     const trigger = document.createElement('button');
     trigger.type = 'button';
-    trigger.className = 'accordion-trigger flex w-full items-center justify-between gap-6 border-0 bg-transparent px-0 py-5 text-left';
+    trigger.className = 'accordion-trigger flex w-full items-center justify-between gap-6 border-0 bg-white px-6 py-5 text-left';
     trigger.id = `${itemId}-trigger`;
-    trigger.setAttribute('aria-expanded', index === 0 ? 'true' : 'false');
+    trigger.setAttribute('aria-expanded', 'false');
     trigger.setAttribute('aria-controls', `${itemId}-panel`);
 
     const triggerText = document.createElement('span');
-    triggerText.className = 'accordion-title text-lg font-semibold leading-7 text-blue-700 md:text-xl';
+    triggerText.className = 'accordion-title text-lg font-bold leading-7 text-gray-900 md:text-xl';
     triggerText.textContent = title;
 
     const icon = document.createElement('span');
-    icon.className = 'accordion-icon flex-shrink-0 text-2xl font-light leading-none text-gray-800';
+    icon.className = 'accordion-icon flex-shrink-0 text-3xl font-light leading-none text-blue-700';
     icon.setAttribute('aria-hidden', 'true');
-    icon.textContent = index === 0 ? '−' : '+';
+    icon.textContent = '+';
 
     trigger.append(triggerText, icon);
     heading.append(trigger);
 
     const panel = document.createElement('div');
     panel.id = `${itemId}-panel`;
-    panel.className = 'accordion-panel max-w-5xl pb-6 pr-12 text-base leading-7 text-gray-700';
+    panel.className = 'accordion-panel bg-white px-6 pb-6 text-base leading-7 text-gray-700';
     panel.setAttribute('role', 'region');
     panel.setAttribute('aria-labelledby', trigger.id);
-    panel.hidden = index !== 0;
+    panel.hidden = true;
 
     if (columns.length > 1) {
       while (content.firstElementChild) panel.append(content.firstElementChild);

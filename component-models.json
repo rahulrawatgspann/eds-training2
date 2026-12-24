@@ -198,7 +198,7 @@
       },
       {
         "component": "text",
-        "valueType": "string",
+        "valueType": "link",
         "name": "linkPath",
         "label": "Link Path"
       }
