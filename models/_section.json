@@ -51,7 +51,12 @@
         "cards",
         "columns",
         "fragment",
-        "quote"
+        "quote",
+        "carousel",
+        "article",
+        "media-spotlight",
+        "faq",
+        "page-tabs"
       ]
     }
   ]

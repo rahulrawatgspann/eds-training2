@@ -142,6 +142,42 @@
     ]
   },
   {
+    "id": "article-item",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Image",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "label": "Image Alt Text"
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "text",
+        "label": "Title, author, date and summary"
+      },
+      {
+        "component": "aem-content",
+        "name": "link",
+        "label": "Article Link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkText",
+        "label": "Link Label",
+        "value": "Read more"
+      }
+    ]
+  },
+  {
     "id": "card",
     "fields": [
       {
@@ -167,6 +203,57 @@
     ]
   },
   {
+    "id": "carousel-slide",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Image",
+        "multi": false
+      },
+      {
+        "component": "hidden",
+        "valueType": "string",
+        "name": "imageMimeType",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "label": "Image Alt Text",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Title",
+        "value": ""
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "description",
+        "label": "Description",
+        "value": ""
+      },
+      {
+        "component": "aem-content",
+        "name": "link",
+        "label": "CTA Link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkText",
+        "label": "CTA Label",
+        "value": "Learn more"
+      }
+    ]
+  },
+  {
     "id": "columns",
     "fields": [
       {
@@ -182,6 +269,46 @@
         "name": "rows",
         "value": "",
         "label": "Rows"
+      }
+    ]
+  },
+  {
+    "id": "faq",
+    "fields": [
+      {
+        "component": "text",
+        "name": "heading",
+        "label": "FAQ Heading",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "richtext",
+        "name": "description",
+        "label": "FAQ Description",
+        "valueType": "string"
+      },
+      {
+        "component": "container",
+        "name": "questions",
+        "label": "FAQ Questions",
+        "multi": true,
+        "fields": [
+          {
+            "component": "text",
+            "name": "question",
+            "label": "Question",
+            "valueType": "string",
+            "required": true
+          },
+          {
+            "component": "richtext",
+            "name": "answer",
+            "label": "Answer",
+            "valueType": "string",
+            "required": true
+          }
+        ]
       }
     ]
   },
@@ -224,6 +351,369 @@
         "value": "",
         "label": "Text",
         "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "media-spotlight",
+    "fields": [
+      {
+        "component": "select",
+        "name": "variant",
+        "label": "Select Showcase Variant",
+        "valueType": "string",
+        "value": "image",
+        "options": [
+          {
+            "name": "Image Showcase",
+            "value": "image"
+          },
+          {
+            "name": "Video Showcase",
+            "value": "video"
+          },
+          {
+            "name": "Text Banner",
+            "value": "banner"
+          }
+        ]
+      },
+      {
+        "component": "reference",
+        "name": "image",
+        "label": "Product Image",
+        "valueType": "string",
+        "multi": false,
+        "required": true,
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "image"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "name": "imageAlt",
+        "label": "Image Alt Text",
+        "valueType": "string",
+        "required": true,
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "image"
+          ]
+        }
+      },
+      {
+        "component": "richtext",
+        "name": "imageHeading",
+        "label": "Heading",
+        "valueType": "string",
+        "required": true,
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "image"
+          ]
+        }
+      },
+      {
+        "component": "richtext",
+        "name": "imageDescription",
+        "label": "Description",
+        "valueType": "string",
+        "required": true,
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "image"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "name": "imageCtaLabel",
+        "label": "CTA Label",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "image"
+          ]
+        }
+      },
+      {
+        "component": "aem-content",
+        "name": "imageCtaUrl",
+        "label": "CTA URL",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "image"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "name": "videoUrl",
+        "label": "Video URL",
+        "valueType": "string",
+        "required": true,
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "video"
+          ]
+        }
+      },
+      {
+        "component": "reference",
+        "name": "posterImage",
+        "label": "Video Poster Image",
+        "valueType": "string",
+        "multi": false,
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "video"
+          ]
+        }
+      },
+      {
+        "component": "richtext",
+        "name": "videoHeading",
+        "label": "Heading",
+        "valueType": "string",
+        "required": true,
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "video"
+          ]
+        }
+      },
+      {
+        "component": "richtext",
+        "name": "videoDescription",
+        "label": "Description",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "video"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "name": "playButtonLabel",
+        "label": "Play Button Label",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "video"
+          ]
+        }
+      },
+      {
+        "component": "richtext",
+        "name": "bannerHeading",
+        "label": "Heading",
+        "valueType": "string",
+        "required": true,
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "banner"
+          ]
+        }
+      },
+      {
+        "component": "richtext",
+        "name": "bannerDescription",
+        "label": "Description",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "banner"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "name": "bannerCtaLabel",
+        "label": "CTA Label",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "banner"
+          ]
+        }
+      },
+      {
+        "component": "aem-content",
+        "name": "bannerCtaUrl",
+        "label": "CTA URL",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "banner"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "name": "backgroundColor",
+        "label": "Background Color",
+        "valueType": "string",
+        "value": "white",
+        "options": [
+          {
+            "name": "White",
+            "value": "white"
+          },
+          {
+            "name": "Light Gray",
+            "value": "light-gray"
+          },
+          {
+            "name": "Dark Blue",
+            "value": "dark-blue"
+          },
+          {
+            "name": "Light Blue",
+            "value": "light-blue"
+          },
+          {
+            "name": "Black",
+            "value": "black"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "page-tabs",
+    "fields": [
+      {
+        "component": "container",
+        "name": "tabs",
+        "label": "Tab Configuration",
+        "multi": true,
+        "fields": [
+          {
+            "component": "text",
+            "name": "tabLabel",
+            "label": "Tab Label",
+            "valueType": "string",
+            "required": true
+          },
+          {
+            "component": "text",
+            "name": "tabUrl",
+            "label": "Tab Page URL",
+            "valueType": "string",
+            "required": true
+          }
+        ]
+      },
+      {
+        "component": "richtext",
+        "name": "heading",
+        "label": "Page Heading",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "richtext",
+        "name": "description",
+        "label": "Page Description",
+        "valueType": "string"
+      },
+      {
+        "component": "reference",
+        "name": "image",
+        "label": "Right Side Image",
+        "valueType": "string",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "name": "imageAlt",
+        "label": "Image Alt Text",
+        "valueType": "string"
+      },
+      {
+        "component": "select",
+        "name": "activeTabPosition",
+        "label": "Active Tab Position",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Auto (match current page)",
+            "value": ""
+          },
+          {
+            "name": "Tab 1",
+            "value": "1"
+          },
+          {
+            "name": "Tab 2",
+            "value": "2"
+          },
+          {
+            "name": "Tab 3",
+            "value": "3"
+          },
+          {
+            "name": "Tab 4",
+            "value": "4"
+          },
+          {
+            "name": "Tab 5",
+            "value": "5"
+          },
+          {
+            "name": "Tab 6",
+            "value": "6"
+          }
+        ]
       }
     ]
   },

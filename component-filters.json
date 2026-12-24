@@ -16,13 +16,30 @@
       "cards",
       "columns",
       "fragment",
-      "quote"
+      "quote",
+      "carousel",
+      "article",
+      "media-spotlight",
+      "faq",
+      "page-tabs"
+    ]
+  },
+  {
+    "id": "article",
+    "components": [
+      "article-item"
     ]
   },
   {
     "id": "cards",
     "components": [
       "card"
+    ]
+  },
+  {
+    "id": "carousel",
+    "components": [
+      "carousel-slide"
     ]
   },
   {
@@ -38,6 +55,12 @@
       "image",
       "button",
       "title"
+    ]
+  },
+  {
+    "id": "media-spotlight",
+    "components": [
+      "media-spotlight"
     ]
   }
 ]

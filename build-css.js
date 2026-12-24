@@ -10,6 +10,31 @@ const fileMappings = [
     output: './blocks/quote/quote.css',
     wrapper: 'quote-wrapper',
   },
+  {
+    content: ['./blocks/carousel/carousel.js'],
+    output: './blocks/carousel/carousel.css',
+    wrapper: 'carousel-wrapper',
+  },
+  {
+    content: ['./blocks/article/article.js'],
+    output: './blocks/article/article.css',
+    wrapper: 'article-wrapper',
+  },
+  {
+    content: ['./blocks/media-spotlight/media-spotlight.js'],
+    output: './blocks/media-spotlight/media-spotlight.css',
+    wrapper: 'media-spotlight-wrapper',
+  },
+  {
+    content: ['./blocks/faq/faq.js'],
+    output: './blocks/faq/faq.css',
+    wrapper: 'faq-wrapper',
+  },
+  {
+    content: ['./blocks/page-tabs/page-tabs.js'],
+    output: './blocks/page-tabs/page-tabs.css',
+    wrapper: 'page-tabs-wrapper',
+  },
 ];
 const watch = process.argv[2];
 // Loop through each file mapping and run Tailwind CSS CLI
