@@ -4,6 +4,15 @@
   gap: 0.5rem;
 }
 
+/* block heading: level (h1-h6) is chosen by the author and keeps the global font sizes */
+.accordion .accordion-heading {
+  margin-bottom: 0.5rem;
+}
+
+.accordion .accordion-heading :is(h1, h2, h3, h4, h5, h6, p) {
+  margin: 0;
+}
+
 .accordion .accordion-item {
   border: 1px solid #d9d9d9;
   border-radius: 6px;

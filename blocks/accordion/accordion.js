@@ -64,6 +64,21 @@ function isOpenByDefault(cell) {
 export default function decorate(block) {
   [...block.children].forEach((row) => {
     const [labelCell, bodyCell, openCell] = [...row.children];
+
+    // a single-cell row is the block's own heading (h1-h6 chosen by the author)
+    if (labelCell && !bodyCell) {
+      if (!labelCell.textContent.trim()) {
+        row.remove();
+        return;
+      }
+      const heading = document.createElement('div');
+      heading.className = 'accordion-heading';
+      heading.append(...labelCell.childNodes);
+      moveInstrumentation(row, heading);
+      row.replaceWith(heading);
+      return;
+    }
+
     if (!labelCell || !bodyCell) return;
 
     const details = document.createElement('details');
