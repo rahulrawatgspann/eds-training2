@@ -41,6 +41,10 @@
   height: auto
 }
 
+.page-tabs-wrapper .max-h-\[260px\] {
+  max-height: 260px
+}
+
 .page-tabs-wrapper .w-full {
   width: 100%
 }
@@ -82,6 +86,10 @@
   row-gap: 0.5rem
 }
 
+.page-tabs-wrapper .rounded-xl {
+  border-radius: 0.75rem
+}
+
 .page-tabs-wrapper .border-0 {
   border-width: 0px
 }
@@ -103,9 +111,9 @@
   border-color: transparent
 }
 
-.page-tabs-wrapper .object-contain {
-  -o-object-fit: contain;
-     object-fit: contain
+.page-tabs-wrapper .object-cover {
+  -o-object-fit: cover;
+     object-fit: cover
 }
 
 .page-tabs-wrapper .p-0 {
@@ -219,6 +227,10 @@
 }
 
 @media (min-width: 769px) {
+  .page-tabs-wrapper .min-\[769px\]\:max-h-\[420px\] {
+    max-height: 420px
+  }
+
   .page-tabs-wrapper .min-\[769px\]\:grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr))
   }

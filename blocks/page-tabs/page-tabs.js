@@ -136,8 +136,7 @@ export default function decorate(block) {
     media.className = 'min-w-0';
     moveInstrumentation(imageRow.firstElementChild, media);
     picture.classList.add('block', 'w-full');
-    picture.querySelector('img')?.classList.add('block', 'h-auto', 'w-full', 'object-contain');
-    media.append(picture);
+    picture.querySelector('img')?.classList.add('block', 'h-auto', 'max-h-[260px]', 'w-full', 'rounded-xl', 'object-cover', 'min-[769px]:max-h-[420px]'); media.append(picture);
     layout.append(media);
   }
 
