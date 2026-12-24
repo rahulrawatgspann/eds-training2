@@ -1,4 +1,3 @@
-/* Smooth intrinsic height animation for <details> */
 @supports (interpolate-size: allow-keywords) {
   .accordion-item {
     interpolate-size: allow-keywords;
@@ -56,11 +55,16 @@
   justify-content: space-between;
   gap: 1rem;
   padding: var(--accordion-pad-y) var(--accordion-pad-x);
-  font-weight: 600;
-  line-height: 1.4;
   cursor: pointer;
   list-style: none;
   user-select: none;
+}
+
+.accordion-item-heading {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .accordion-label::-webkit-details-marker {
