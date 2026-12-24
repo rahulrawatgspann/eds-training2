@@ -4,53 +4,79 @@
   gap: 0.5rem;
 }
 
-.accordion-item {
+.accordion .accordion-item {
   border: 1px solid #d9d9d9;
   border-radius: 6px;
   background-color: #fff;
 }
 
-.accordion-label {
+.accordion .accordion-label {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem 1.25rem;
   font-weight: 600;
+  position: relative;
   cursor: pointer;
   list-style: none;
 }
 
-.accordion-label::-webkit-details-marker {
+.accordion .accordion-label::-webkit-details-marker {
   display: none;
 }
 
-.accordion-label::after {
-  content: "+";
-  font-size: 1.25rem;
-  font-weight: 400;
-  line-height: 1;
-  transition: transform 0.2s ease;
+/* heading level (h1-h6) is chosen by the author; keep global font sizes, drop the margins */
+.accordion .accordion-label :is(h1, h2, h3, h4, h5, h6, p) {
+  margin: 0;
 }
 
-.accordion-item[open] > .accordion-label::after {
-  content: "−";
+/* plus icon: ::after is the horizontal bar, ::before the vertical bar that rotates flat when open */
+.accordion .accordion-label::after {
+  content: "";
+  flex-shrink: 0;
+  width: 14px;
+  height: 2px;
+  background-color: currentcolor;
 }
 
-.accordion-label:focus-visible {
+.accordion .accordion-label::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(1.25rem + 6px);
+  width: 2px;
+  height: 14px;
+  background-color: currentcolor;
+  transform: translateY(-50%);
+  transition: transform 0.3s ease;
+}
+
+.accordion .accordion-item.is-open > .accordion-label::before {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.accordion .accordion-label:focus-visible {
   outline: 2px solid #000;
   outline-offset: -2px;
 }
 
-.accordion-panel {
+/* the panel's height is animated, so padding and border live on the inner content */
+.accordion .accordion-panel-content {
   padding: 0 1.25rem 1rem;
   border-top: 1px solid #eee;
 }
 
-.accordion-panel > :first-child {
+.accordion .accordion-panel-content > :first-child {
   margin-top: 0.75rem;
 }
 
-.accordion-panel > :last-child {
+.accordion .accordion-panel-content > :last-child {
   margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion .accordion-label::before {
+    transition: none;
+  }
 }
