@@ -1,3 +1,25 @@
+/* Smooth intrinsic height animation for <details> */
+@supports (interpolate-size: allow-keywords) {
+  .accordion-item {
+    interpolate-size: allow-keywords;
+  }
+
+  .accordion-item::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      block-size 0.28s ease,
+      opacity 0.22s ease,
+      content-visibility 0.28s ease allow-discrete;
+  }
+
+  .accordion-item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
 .accordion {
   --accordion-border: #d9d9d9;
   --accordion-bg: #fff;
@@ -8,10 +30,17 @@
   --accordion-pad-y: 1rem;
   --accordion-pad-x: 1.25rem;
 
+  color: var(--accordion-text);
+}
+
+.accordion-heading {
+  margin: 0 0 1rem;
+}
+
+.accordion-list {
   display: flex;
   flex-direction: column;
   gap: var(--accordion-gap);
-  color: var(--accordion-text);
 }
 
 .accordion-item {
@@ -46,7 +75,7 @@
   border-right: 2px solid currentcolor;
   border-bottom: 2px solid currentcolor;
   transform: rotate(45deg) translateY(-2px);
-  transition: transform 0.2s ease;
+  transition: transform 0.25s ease;
 }
 
 .accordion-item[open] > .accordion-label::after {
@@ -78,8 +107,8 @@
   margin-bottom: 0;
 }
 
-/* Variation: flush (FAQ / editorial list style) */
-.accordion.flush {
+/* Variation: flush */
+.accordion.flush .accordion-list {
   --accordion-gap: 0;
 
   border-top: 1px solid var(--accordion-border);
@@ -118,9 +147,9 @@
   font-size: 0.9375rem;
 }
 
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .accordion-label::after {
+  .accordion-label::after,
+  .accordion-item::details-content {
     transition: none;
   }
 }

@@ -142,6 +142,18 @@
     ]
   },
   {
+    "id": "accordion",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "heading",
+        "label": "Accordion Heading",
+        "value": ""
+      }
+    ]
+  },
+  {
     "id": "accordion-item",
     "fields": [
       {

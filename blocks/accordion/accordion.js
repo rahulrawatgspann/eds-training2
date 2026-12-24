@@ -10,6 +10,12 @@ function unwrapSingleParagraph(container) {
   return [...container.childNodes];
 }
 
+function parseBooleanCell(cell) {
+  if (!cell) return false;
+  const val = cell.textContent.trim().toLowerCase();
+  return val === 'true' || val === '1' || val === 'yes';
+}
+
 export default function decorate(block) {
   if (block.dataset.decorated === 'true') return;
   block.dataset.decorated = 'true';
@@ -21,15 +27,39 @@ export default function decorate(block) {
 
   const rows = [...block.children];
   const fragment = document.createDocumentFragment();
+  const listContainer = document.createElement('div');
+  listContainer.className = 'accordion-list';
 
-  rows.forEach((row, index) => {
+  let itemIndex = 0;
+
+  rows.forEach((row) => {
     const cells = [...row.children];
+
+    // Block-level heading row from the `accordion` model typically has 1 cell
+    // (or is instrumented as the block itself rather than accordion-item)
+    if (cells.length === 1) {
+      const headingNodes = unwrapSingleParagraph(cells[0]);
+      const text = headingNodes.map((n) => n.textContent || '').join('').trim();
+      if (text) {
+        const headingEl = document.createElement('h2');
+        headingEl.className = 'accordion-heading';
+        headingEl.append(...headingNodes);
+        moveInstrumentation(row, headingEl);
+        fragment.append(headingEl);
+      }
+      row.remove();
+      return;
+    }
+
     if (cells.length < 2) {
       row.remove();
       return;
     }
 
-    const [labelCell, bodyCell] = cells;
+    const [labelCell, bodyCell, openCell] = cells;
+    const isItemOpen = parseBooleanCell(openCell);
+    if (openCell) openCell.remove();
+
     const labelNodes = unwrapSingleParagraph(labelCell);
     const hasLabelContent = labelNodes.some(
       (node) => node.nodeType !== Node.TEXT_NODE || node.textContent.trim() !== '',
@@ -48,8 +78,7 @@ export default function decorate(block) {
       details.name = groupName;
     }
 
-    const shouldOpen = isFirstOpen && index === 0;
-    if (shouldOpen) {
+    if (isItemOpen || (isFirstOpen && itemIndex === 0)) {
       details.open = true;
     }
 
@@ -67,9 +96,11 @@ export default function decorate(block) {
 
     moveInstrumentation(row, details);
     details.append(summary, panel);
-    fragment.append(details);
+    listContainer.append(details);
+    itemIndex += 1;
     row.remove();
   });
 
+  fragment.append(listContainer);
   block.replaceChildren(fragment);
 }
