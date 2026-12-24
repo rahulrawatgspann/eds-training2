@@ -62,9 +62,39 @@
 
 .accordion-item-heading {
   margin: 0;
-  font-size: 1rem;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
+}
+
+/* Visual scale for h1-h6 across both block heading and item headings */
+.accordion h1.accordion-heading,
+.accordion h1.accordion-item-heading {
+  font-size: 2rem;
+}
+
+.accordion h2.accordion-heading,
+.accordion h2.accordion-item-heading {
+  font-size: 1.5rem;
+}
+
+.accordion h3.accordion-heading,
+.accordion h3.accordion-item-heading {
+  font-size: 1.25rem;
+}
+
+.accordion h4.accordion-heading,
+.accordion h4.accordion-item-heading {
+  font-size: 1.125rem;
+}
+
+.accordion h5.accordion-heading,
+.accordion h5.accordion-item-heading {
+  font-size: 1rem;
+}
+
+.accordion h6.accordion-heading,
+.accordion h6.accordion-item-heading {
+  font-size: 0.875rem;
 }
 
 .accordion-label::-webkit-details-marker {
