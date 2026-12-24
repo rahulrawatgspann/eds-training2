@@ -1,0 +1,188 @@
+.accordion-wrapper .accordion-heading {
+  font: inherit;
+}
+
+.accordion-wrapper .accordion-trigger {
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.accordion-wrapper .accordion-title {
+  color: #1d4ed8;
+}
+
+.accordion-wrapper .accordion-panel[hidden] {
+  display: none;
+}
+
+.accordion-wrapper .accordion-icon {
+  min-width: 1.25rem;
+  text-align: center;
+}
+
+.accordion-wrapper .accordion-list {
+  background-color: #2f67d8;
+  background-size: 80px 80px, 80px 80px, 160px 160px;
+  background-position: 0 0;
+}
+
+.accordion-wrapper .accordion-item {
+  box-shadow: none;
+}
+
+/* tailwind-generated:start */
+
+/* stylelint-disable */
+
+.accordion-wrapper .m-0 {
+  margin: 0px
+}
+
+.accordion-wrapper .mb-4 {
+  margin-bottom: 1rem
+}
+
+.accordion-wrapper .block {
+  display: block
+}
+
+.accordion-wrapper .flex {
+  display: flex
+}
+
+.accordion-wrapper .hidden {
+  display: none
+}
+
+.accordion-wrapper .w-full {
+  width: 100%
+}
+
+.accordion-wrapper .flex-shrink-0 {
+  flex-shrink: 0
+}
+
+.accordion-wrapper .items-center {
+  align-items: center
+}
+
+.accordion-wrapper .justify-between {
+  justify-content: space-between
+}
+
+.accordion-wrapper .gap-6 {
+  gap: 1.5rem
+}
+
+.accordion-wrapper .overflow-hidden {
+  overflow: hidden
+}
+
+.accordion-wrapper .rounded-lg {
+  border-radius: 0.5rem
+}
+
+.accordion-wrapper .border-0 {
+  border-width: 0px
+}
+
+.accordion-wrapper .bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1))
+}
+
+.accordion-wrapper .px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem
+}
+
+.accordion-wrapper .px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem
+}
+
+.accordion-wrapper .py-10 {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem
+}
+
+.accordion-wrapper .py-5 {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem
+}
+
+.accordion-wrapper .pb-6 {
+  padding-bottom: 1.5rem
+}
+
+.accordion-wrapper .text-left {
+  text-align: left
+}
+
+.accordion-wrapper .text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem
+}
+
+.accordion-wrapper .text-base {
+  font-size: 1rem;
+  line-height: 1.5rem
+}
+
+.accordion-wrapper .text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem
+}
+
+.accordion-wrapper .font-bold {
+  font-weight: 700
+}
+
+.accordion-wrapper .font-light {
+  font-weight: 300
+}
+
+.accordion-wrapper .leading-7 {
+  line-height: 1.75rem
+}
+
+.accordion-wrapper .leading-none {
+  line-height: 1
+}
+
+.accordion-wrapper .text-blue-700 {
+  --tw-text-opacity: 1;
+  color: rgb(29 78 216 / var(--tw-text-opacity, 1))
+}
+
+.accordion-wrapper .text-gray-700 {
+  --tw-text-opacity: 1;
+  color: rgb(55 65 81 / var(--tw-text-opacity, 1))
+}
+
+.accordion-wrapper .text-gray-900 {
+  --tw-text-opacity: 1;
+  color: rgb(17 24 39 / var(--tw-text-opacity, 1))
+}
+
+@media (min-width: 640px) {
+  .accordion-wrapper .sm\:px-8 {
+    padding-left: 2rem;
+    padding-right: 2rem
+  }
+}
+
+@media (min-width: 768px) {
+  .accordion-wrapper .md\:text-xl {
+    font-size: 1.25rem;
+    line-height: 1.75rem
+  }
+}
+
+@media (min-width: 1024px) {
+  .accordion-wrapper .lg\:px-16 {
+    padding-left: 4rem;
+    padding-right: 4rem
+  }
+}

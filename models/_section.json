@@ -51,7 +51,11 @@
         "cards",
         "columns",
         "fragment",
-        "quote"
+        "quote",
+        "carousel",
+        "tabs",
+        "accordion",
+        "article"
       ]
     }
   ]
