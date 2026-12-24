@@ -1,0 +1,383 @@
+/* stylelint-disable */
+
+.carousel .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0
+}
+
+.carousel .absolute {
+  position: absolute
+}
+
+.carousel .relative {
+  position: relative
+}
+
+.carousel .left-0 {
+  left: 0px
+}
+
+.carousel .right-0 {
+  right: 0px
+}
+
+.carousel .col-span-full {
+  grid-column: 1 / -1
+}
+
+.carousel .m-0 {
+  margin: 0px
+}
+
+.carousel .mt-4 {
+  margin-top: 1rem
+}
+
+.carousel .\!block {
+  display: block !important
+}
+
+.carousel .block {
+  display: block
+}
+
+.carousel .flex {
+  display: flex
+}
+
+.carousel .inline-flex {
+  display: inline-flex
+}
+
+.carousel .grid {
+  display: grid
+}
+
+.carousel .hidden {
+  display: none
+}
+
+.carousel .aspect-video {
+  aspect-ratio: 16 / 9
+}
+
+.carousel .h-11 {
+  height: 2.75rem
+}
+
+.carousel .h-2\.5 {
+  height: 0.625rem
+}
+
+.carousel .h-auto {
+  height: auto
+}
+
+.carousel .min-h-11 {
+  min-height: 2.75rem
+}
+
+.carousel .w-11 {
+  width: 2.75rem
+}
+
+.carousel .w-2\.5 {
+  width: 0.625rem
+}
+
+.carousel .w-full {
+  width: 100%
+}
+
+.carousel .min-w-0 {
+  min-width: 0px
+}
+
+.carousel .flex-\[0_0_100\%\] {
+  flex: 0 0 100%
+}
+
+.carousel .snap-x {
+  scroll-snap-type: x var(--tw-scroll-snap-strictness)
+}
+
+.carousel .snap-mandatory {
+  --tw-scroll-snap-strictness: mandatory
+}
+
+.carousel .snap-start {
+  scroll-snap-align: start
+}
+
+.carousel .snap-always {
+  scroll-snap-stop: always
+}
+
+.carousel .list-none {
+  list-style-type: none
+}
+
+.carousel .grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr))
+}
+
+.carousel .place-items-center {
+  place-items: center
+}
+
+.carousel .content-center {
+  align-content: center
+}
+
+.carousel .items-center {
+  align-items: center
+}
+
+.carousel .justify-center {
+  justify-content: center
+}
+
+.carousel .gap-2 {
+  gap: 0.5rem
+}
+
+.carousel .gap-4 {
+  gap: 1rem
+}
+
+.carousel .overflow-hidden {
+  overflow: hidden
+}
+
+.carousel .overflow-x-auto {
+  overflow-x: auto
+}
+
+.carousel .overscroll-x-contain {
+  overscroll-behavior-x: contain
+}
+
+.carousel .rounded-full {
+  border-radius: 9999px
+}
+
+.carousel .rounded-lg {
+  border-radius: 0.5rem
+}
+
+.carousel .border {
+  border-width: 1px
+}
+
+.carousel .border-2 {
+  border-width: 2px
+}
+
+.carousel .border-blue-default {
+  --tw-border-opacity: 1;
+  border-color: rgb(55 129 137 / var(--tw-border-opacity, 1))
+}
+
+.carousel .border-grey-10 {
+  --tw-border-opacity: 1;
+  border-color: rgb(230 231 231 / var(--tw-border-opacity, 1))
+}
+
+.carousel .bg-blue-default {
+  --tw-bg-opacity: 1;
+  background-color: rgb(55 129 137 / var(--tw-bg-opacity, 1))
+}
+
+.carousel .bg-grey-15 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(156 160 160 / var(--tw-bg-opacity, 1))
+}
+
+.carousel .bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1))
+}
+
+.carousel .object-cover {
+  -o-object-fit: cover;
+     object-fit: cover
+}
+
+.carousel .p-0 {
+  padding: 0px
+}
+
+.carousel .p-6 {
+  padding: 1.5rem
+}
+
+.carousel .px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem
+}
+
+.carousel .px-5 {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem
+}
+
+.carousel .py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem
+}
+
+.carousel .py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem
+}
+
+.carousel .text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem
+}
+
+.carousel .text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem
+}
+
+.carousel .text-base {
+  font-size: 1rem;
+  line-height: 1.5rem
+}
+
+.carousel .font-semibold {
+  font-weight: 600
+}
+
+.carousel .leading-none {
+  line-height: 1
+}
+
+.carousel .leading-relaxed {
+  line-height: 1.625
+}
+
+.carousel .leading-tight {
+  line-height: 1.25
+}
+
+.carousel .text-blue-default {
+  --tw-text-opacity: 1;
+  color: rgb(55 129 137 / var(--tw-text-opacity, 1))
+}
+
+.carousel .text-grey-30 {
+  --tw-text-opacity: 1;
+  color: rgb(67 86 86 / var(--tw-text-opacity, 1))
+}
+
+.carousel .text-grey-40 {
+  --tw-text-opacity: 1;
+  color: rgb(42 60 60 / var(--tw-text-opacity, 1))
+}
+
+.carousel .text-grey-dark {
+  --tw-text-opacity: 1;
+  color: rgb(7 17 18 / var(--tw-text-opacity, 1))
+}
+
+.carousel .text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+
+.carousel .underline-offset-4 {
+  text-underline-offset: 4px
+}
+
+.carousel .filter {
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
+}
+
+.carousel .transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms
+}
+
+.carousel .no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none
+}
+
+.carousel .no-scrollbar::-webkit-scrollbar {
+  display: none
+}
+
+.carousel .hover\:bg-blue-5:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(237 246 247 / var(--tw-bg-opacity, 1))
+}
+
+.carousel .hover\:bg-blue-hover:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(42 95 101 / var(--tw-bg-opacity, 1))
+}
+
+.carousel .hover\:bg-grey-5:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(242 242 242 / var(--tw-bg-opacity, 1))
+}
+
+.carousel .hover\:underline:hover {
+  text-decoration-line: underline
+}
+
+.carousel .focus-visible\:outline:focus-visible {
+  outline-style: solid
+}
+
+.carousel .focus-visible\:outline-2:focus-visible {
+  outline-width: 2px
+}
+
+.carousel .focus-visible\:outline-offset-2:focus-visible {
+  outline-offset: 2px
+}
+
+.carousel .focus-visible\:outline-offset-4:focus-visible {
+  outline-offset: 4px
+}
+
+.carousel .focus-visible\:outline-blue-default:focus-visible {
+  outline-color: #378189
+}
+
+.carousel .disabled\:cursor-not-allowed:disabled {
+  cursor: not-allowed
+}
+
+.carousel .disabled\:opacity-40:disabled {
+  opacity: 0.4
+}
+
+@media (min-width: 1024px) {
+  .carousel .lg\:aspect-auto {
+    aspect-ratio: auto
+  }
+
+  .carousel .lg\:h-\[480px\] {
+    height: 480px
+  }
+
+  .carousel .lg\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  .carousel .lg\:p-12 {
+    padding: 3rem
+  }
+}
