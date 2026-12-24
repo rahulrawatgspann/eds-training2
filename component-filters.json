@@ -16,7 +16,14 @@
       "cards",
       "columns",
       "fragment",
-      "quote"
+      "quote",
+      "accordion"
+    ]
+  },
+  {
+    "id": "accordion",
+    "components": [
+      "accordion-item"
     ]
   },
   {
