@@ -142,6 +142,197 @@
     ]
   },
   {
+    "id": "cards-resources-card",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Image",
+        "multi": false
+      },
+      {
+        "component": "hidden",
+        "valueType": "string",
+        "name": "imageMimeType",
+        "value": ""
+      },
+      {
+        "component": "richtext",
+        "name": "text",
+        "value": "",
+        "label": "Text (tag, heading, summary, link)",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "cards-services-card",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "text",
+        "value": "",
+        "label": "Text (heading, description, link)",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "cards-stats-stat",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "text",
+        "value": "",
+        "label": "Text (value, then label)",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "cards-technology-card",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "text",
+        "value": "",
+        "label": "Text (heading and description)",
+        "valueType": "string"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "logos_logo1",
+        "label": "Logo 1",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "logos_logo1Alt",
+        "label": "Logo 1 alt text"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "logos_logo2",
+        "label": "Logo 2",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "logos_logo2Alt",
+        "label": "Logo 2 alt text"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "logos_logo3",
+        "label": "Logo 3",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "logos_logo3Alt",
+        "label": "Logo 3 alt text"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "logos_logo4",
+        "label": "Logo 4",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "logos_logo4Alt",
+        "label": "Logo 4 alt text"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "logos_logo5",
+        "label": "Logo 5",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "logos_logo5Alt",
+        "label": "Logo 5 alt text"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "logos_logo6",
+        "label": "Logo 6",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "logos_logo6Alt",
+        "label": "Logo 6 alt text"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "logos_logo7",
+        "label": "Logo 7",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "logos_logo7Alt",
+        "label": "Logo 7 alt text"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "logos_logo8",
+        "label": "Logo 8",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "logos_logo8Alt",
+        "label": "Logo 8 alt text"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "logos_logo9",
+        "label": "Logo 9",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "logos_logo9Alt",
+        "label": "Logo 9 alt text"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "logos_logo10",
+        "label": "Logo 10",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "logos_logo10Alt",
+        "label": "Logo 10 alt text"
+      }
+    ]
+  },
+  {
     "id": "card",
     "fields": [
       {
@@ -167,6 +358,53 @@
     ]
   },
   {
+    "id": "carousel-service",
+    "fields": [
+      {
+        "component": "select",
+        "name": "classes",
+        "value": "",
+        "label": "Options",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Light",
+            "value": "light"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "carousel-service-item",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "content_text",
+        "value": "",
+        "label": "Text (heading, description, capability list, stats)",
+        "valueType": "string"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "media_image",
+        "label": "Image",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "media_imageAlt",
+        "value": "",
+        "label": "Image Alt"
+      }
+    ]
+  },
+  {
     "id": "columns",
     "fields": [
       {
@@ -186,12 +424,76 @@
     ]
   },
   {
+    "id": "email-signup",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "placeholder",
+        "label": "Input Placeholder",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "buttonLabel",
+        "label": "Button Label",
+        "value": ""
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "action",
+        "label": "Form Action (optional)"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "successMessage",
+        "label": "Confirmation Message (optional)",
+        "value": ""
+      }
+    ]
+  },
+  {
     "id": "fragment",
     "fields": [
       {
         "component": "aem-content",
         "name": "reference",
         "label": "Reference"
+      }
+    ]
+  },
+  {
+    "id": "hero-service",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Background Image",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "label": "Alt",
+        "value": ""
+      },
+      {
+        "component": "hidden",
+        "valueType": "string",
+        "name": "imageMimeType",
+        "value": ""
+      },
+      {
+        "component": "richtext",
+        "name": "text",
+        "value": "",
+        "label": "Text (heading, intro, call-to-action link)",
+        "valueType": "string"
       }
     ]
   },

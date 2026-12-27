@@ -1,0 +1,117 @@
+/* Source fonts, loaded by the block so its styles stay independent of global styles. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap');
+
+/* cards-stats: self-contained styles (values from source computed styles) */
+
+main .section > .cards-stats-wrapper {
+  padding: 0 12px;
+}
+
+.cards-stats {
+  --cards-stats-font-family: inter, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
+  --cards-stats-text-color: rgb(26 26 46);
+  --cards-stats-accent-color: rgb(0 93 255);
+  --cards-stats-label-color: rgb(85 85 85);
+  --cards-stats-card-bg: #fff;
+
+  margin: 32px 0 0;
+  border-color: currentcolor;
+  color: var(--cards-stats-text-color);
+  font-family: var(--cards-stats-font-family);
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+.cards-stats .cards-stats-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-stats .cards-stats-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px;
+  border-radius: 16px;
+  background-color: var(--cards-stats-card-bg);
+  box-shadow: 0 4px 20px 0 rgb(0 0 0 / 5%);
+  text-align: center;
+  transition: box-shadow 0.2s;
+}
+
+.cards-stats .cards-stats-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  margin: 0 0 16px;
+  color: var(--cards-stats-accent-color);
+  font-family: var(--cards-stats-font-family);
+}
+
+.cards-stats .cards-stats-number {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.cards-stats .cards-stats-suffix {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 38.4px;
+}
+
+.cards-stats .cards-stats-label {
+  width: 100%;
+}
+
+.cards-stats .cards-stats-label p {
+  margin: 0;
+  color: var(--cards-stats-label-color);
+  font-family: var(--cards-stats-font-family);
+  font-size: 12.8px;
+  font-weight: 400;
+  line-height: 19.2px;
+}
+
+@media (width >= 900px) {
+  main .section > .cards-stats-wrapper {
+    max-width: 1296px;
+    padding: 0 32px;
+  }
+
+  /* Source grid margin-top (32px) collapses with the 40px bottom margin of the
+     section header, so the visible intro-to-cards gap on desktop is 40px. */
+  .cards-stats {
+    margin-top: 40px;
+  }
+
+  .cards-stats .cards-stats-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cards-stats .cards-stats-number {
+    font-size: 50.4px;
+    line-height: 50.4px;
+  }
+
+  .cards-stats .cards-stats-suffix {
+    font-size: 25.92px;
+    line-height: 41.472px;
+  }
+
+  .cards-stats .cards-stats-label p {
+    font-size: 14.4px;
+    line-height: 21.6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-stats .cards-stats-card {
+    transition: none;
+  }
+}

@@ -1,0 +1,122 @@
+/* Source fonts, loaded by the block so its styles stay independent of global styles. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap');
+
+/* cards-services: self-contained styles (values from source computed styles) */
+
+/*
+ * Source column: 1280px max, 12px (mobile) / 24px (desktop) side padding -> 1232px grid.
+ * The ::after line reproduces the source hr.capabilities-divider: 48px below the grid,
+ * 1px, then 48px before the capability carousel.
+ */
+main .section > .cards-services-wrapper {
+  max-width: 1280px;
+  padding: 0 12px 48px;
+}
+
+main .section > .cards-services-wrapper::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-top: 48px;
+  background-color: rgb(229 229 231);
+}
+
+.cards-services {
+  --cards-services-font-family: "Inter", -apple-system, "BlinkMacSystemFont", "Segoe UI", sans-serif;
+  --cards-services-text-color: rgb(26 26 46);
+  --cards-services-desc-color: rgb(85 85 85);
+  --cards-services-link-color: rgb(0 93 255);
+
+  color: var(--cards-services-text-color);
+  border-color: currentcolor;
+  font-family: var(--cards-services-font-family);
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+.cards-services ul.cards-services-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.cards-services .cards-services-card {
+  margin: 0;
+  padding: 0;
+}
+
+.cards-services .cards-services-card-title {
+  margin: 0 0 12px;
+  font-family: var(--cards-services-font-family);
+  font-size: 19.2px;
+  font-weight: 700;
+  line-height: 25.92px;
+  color: var(--cards-services-text-color);
+}
+
+.cards-services .cards-services-card-body p {
+  margin: 0 0 16px;
+  font-family: var(--cards-services-font-family);
+  font-size: 15.2px;
+  font-weight: 400;
+  line-height: 25.84px;
+  color: var(--cards-services-desc-color);
+}
+
+/* "Learn More" label: inline label sitting in a 16px / 1.6 line box */
+.cards-services .cards-services-card-body p.cards-services-card-cta {
+  margin: 0;
+  min-height: 25.6px; /* keep the 1.6 line box even where the strut is dropped (quirks-mode preview) */
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+.cards-services .cards-services-card-label,
+main .cards-services a.cards-services-card-label:any-link,
+main .cards-services button.cards-services-card-label {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--cards-services-font-family);
+  font-size: 14.4px;
+  font-weight: 600;
+  line-height: 23.04px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--cards-services-link-color);
+}
+
+main .cards-services button.cards-services-card-label {
+  cursor: pointer;
+}
+
+/* Hover/focus on interactive labels (source: underline, no transition; default focus ring) */
+main .cards-services a.cards-services-card-label:hover,
+main .cards-services button.cards-services-card-label:hover {
+  text-decoration: underline;
+}
+
+main .cards-services a.cards-services-card-label:focus-visible,
+main .cards-services button.cards-services-card-label:focus-visible {
+  outline: 1px auto rgb(16 16 16);
+}
+
+@media (width >= 900px) {
+  main .section > .cards-services-wrapper {
+    padding: 0 24px 48px;
+  }
+
+  .cards-services ul.cards-services-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px 40px;
+  }
+
+  .cards-services .cards-services-card-title {
+    line-height: 26.88px;
+  }
+}

@@ -1,0 +1,322 @@
+/* Source fonts, loaded by the block so its styles stay independent of global styles. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap');
+
+/* carousel-service: values taken from source computed styles (gspann.com capability carousel) */
+
+/* source column: 1280px max, 12px (mobile) / 24px (desktop) side padding -> 1232px card */
+main .section > .carousel-service-wrapper {
+  max-width: 1280px;
+  padding: 0 12px;
+}
+
+main .carousel-service {
+  --carousel-service-font: "Inter", -apple-system, "BlinkMacSystemFont", "Segoe UI", sans-serif;
+  --carousel-service-heading: rgb(26 26 46);
+  --carousel-service-copy: rgb(85 85 85);
+  --carousel-service-card-bg: rgb(240 244 248);
+  --carousel-service-divider: rgb(0 0 0 / 8%);
+  --carousel-service-accent: rgb(0 93 255);
+  --carousel-service-control-bg: rgb(255 255 255);
+  --carousel-service-dot: rgb(229 231 235);
+  --carousel-service-hover-fg: rgb(255 255 255);
+
+  position: relative;
+  color: var(--carousel-service-heading);
+  font-family: var(--carousel-service-font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25.6px;
+}
+
+.carousel-service .carousel-service-slides,
+.carousel-service .carousel-service-indicators,
+.carousel-service .carousel-service-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* one card at a time: the source swaps the card content instantly, so each
+   slide keeps its own height instead of stretching to the tallest slide */
+.carousel-service .carousel-service-slides {
+  display: block;
+}
+
+/* slide card: light text panel + image panel */
+.carousel-service .carousel-service-slide {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  overflow: hidden;
+  border: 0 solid currentcolor;
+  border-radius: 24px;
+  background-color: var(--carousel-service-card-bg);
+  color: var(--carousel-service-heading);
+}
+
+.carousel-service .carousel-service-slide:not(.active) {
+  display: none;
+}
+
+.carousel-service .carousel-service-slide-content {
+  padding: 32px;
+}
+
+.carousel-service .carousel-service-slide-content h3 {
+  margin: 0 0 16px;
+  color: var(--carousel-service-heading);
+  font-family: var(--carousel-service-font);
+  font-size: 22.4px;
+  font-weight: 700;
+  line-height: 30.24px;
+}
+
+.carousel-service .carousel-service-slide-content p {
+  margin: 0 0 24px;
+  color: var(--carousel-service-copy);
+  font-family: var(--carousel-service-font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 28.8px;
+}
+
+.carousel-service .carousel-service-slide-content h4 {
+  margin: 0 0 12px;
+  color: var(--carousel-service-heading);
+  font-family: var(--carousel-service-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 25.6px;
+}
+
+/* capability list: custom bullets */
+.carousel-service .carousel-service-slide-content ul:not(.carousel-service-stats) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carousel-service .carousel-service-slide-content ul:not(.carousel-service-stats) li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--carousel-service-copy);
+  font-size: 15.2px;
+  font-weight: 400;
+  line-height: 27.36px;
+}
+
+.carousel-service .carousel-service-slide-content ul:not(.carousel-service-stats) li::before {
+  content: "\2022";
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: inherit;
+}
+
+/* stats row: divider above, value + label pairs */
+.carousel-service .carousel-service-stats {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--carousel-service-divider);
+}
+
+.carousel-service .carousel-service-stats-divider {
+  display: none;
+}
+
+.carousel-service .carousel-service-stat {
+  width: min-content;
+}
+
+.carousel-service .carousel-service-stats .carousel-service-stat-value {
+  margin: 0 0 6px;
+  color: var(--carousel-service-heading);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.carousel-service .carousel-service-stats .carousel-service-stat-label {
+  margin: 0;
+  color: var(--carousel-service-copy);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16.8px;
+}
+
+.carousel-service .carousel-service-slide-image {
+  position: relative;
+  height: 260px;
+  line-height: 0;
+}
+
+.carousel-service .carousel-service-slide-image p {
+  margin: 0;
+}
+
+.carousel-service .carousel-service-slide-image picture {
+  position: absolute;
+  inset: 0;
+}
+
+.carousel-service .carousel-service-slide-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* controls: prev button, pill dots, next button above the card */
+.carousel-service .carousel-service-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0 0 32px;
+  border: 0 solid currentcolor;
+}
+
+.carousel-service .carousel-service-controls nav {
+  display: flex;
+}
+
+.carousel-service .carousel-service-indicators {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+/* The visible dot is 10px; transparent padding clipped from the background
+   gives every dot a 24x24px touch target (WCAG 2.2 target size). */
+.carousel-service .carousel-service-indicator button {
+  display: block;
+  box-sizing: content-box;
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  padding: 7px;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--carousel-service-dot);
+  background-clip: content-box;
+  cursor: pointer;
+}
+
+.carousel-service .carousel-service-indicator button.active {
+  width: 24px;
+  background-color: var(--carousel-service-accent);
+}
+
+.carousel-service .carousel-service-prev,
+.carousel-service .carousel-service-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--carousel-service-accent);
+  border-radius: 50%;
+  background-color: var(--carousel-service-control-bg);
+  color: var(--carousel-service-accent);
+  font-size: 16px;
+  line-height: 25.6px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.carousel-service .carousel-service-prev svg,
+.carousel-service .carousel-service-next svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* light option: kept for authoring compatibility; same light controls as the default */
+.carousel-service.light .carousel-service-prev,
+.carousel-service.light .carousel-service-next {
+  border-color: var(--carousel-service-accent);
+  color: var(--carousel-service-accent);
+}
+
+.carousel-service.light .carousel-service-indicator button.active {
+  background-color: var(--carousel-service-accent);
+}
+
+/* hover (source M3a): prev/next fill blue with a white chevron; the border
+   stays blue. Keyboard focus keeps the default focus outline only. */
+.carousel-service .carousel-service-prev:hover,
+.carousel-service .carousel-service-next:hover {
+  background-color: var(--carousel-service-accent);
+  color: var(--carousel-service-hover-fg);
+}
+
+/* hover (source M3c): any hovered dot fades to 0.7; an inactive one turns blue */
+.carousel-service .carousel-service-indicator button:hover {
+  opacity: 0.7;
+}
+
+.carousel-service .carousel-service-indicator button:not(.active):hover {
+  background-color: var(--carousel-service-accent);
+}
+
+/* source: 0.2s ease on buttons and dots, applied only when the user has not
+   asked for reduced motion (otherwise the hover state switches instantly).
+   Slide changes stay instant, as on the source. */
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-service .carousel-service-prev,
+  .carousel-service .carousel-service-next {
+    transition: all 0.2s ease;
+  }
+
+  .carousel-service .carousel-service-indicator button {
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+  }
+}
+
+@media (width >= 900px) {
+  main .section > .carousel-service-wrapper {
+    padding: 0 24px;
+  }
+
+  .carousel-service .carousel-service-slide {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .carousel-service .carousel-service-slide-content {
+    padding: 48px;
+  }
+
+  .carousel-service .carousel-service-slide-content h3 {
+    font-size: 28px;
+    line-height: 39.2px;
+  }
+
+  .carousel-service .carousel-service-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .carousel-service .carousel-service-stat {
+    width: auto;
+  }
+
+  .carousel-service .carousel-service-stats .carousel-service-stat-value {
+    font-size: 36px;
+    line-height: 36px;
+  }
+
+  .carousel-service .carousel-service-stats .carousel-service-stat-label {
+    font-size: 13.6px;
+    line-height: 19.04px;
+  }
+
+  .carousel-service .carousel-service-slide-image {
+    height: auto;
+    min-height: 100%;
+  }
+}

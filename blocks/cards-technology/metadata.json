@@ -1,0 +1,20 @@
+{
+  "variantName": "cards-technology",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + image + button"
+  },
+  "contentPattern": "Grid of technology category cards. Each card: heading and description, plus a set of technology logo images shown four at a time (2 x 2) with dot navigation when there are more than four.",
+  "options": [],
+  "memberVariantIds": [
+    "v_003d75281f3d"
+  ],
+  "sourceUrl": "https://www.gspann.com/services/application-services-and-modernization",
+  "usage": "Technology partner / platform logo groupings by category.",
+  "reuseGuidance": "Use for logo collections grouped by category. Logos go in the multi-image Technology Logos field."
+}

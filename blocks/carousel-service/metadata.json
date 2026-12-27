@@ -1,0 +1,26 @@
+{
+  "variantName": "carousel-service",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + list + image"
+  },
+  "contentPattern": "Each row is a slide: content column (heading, description, \"Key Capabilities\" subheading, bullet list, optional divider and value/label stat pairs such as \"20+\" / \"Microservices implementations delivered\") and an image column. Below the slides: previous button, pill indicators, next button.",
+  "options": [
+    {
+      "class": "light",
+      "label": "Light"
+    }
+  ],
+  "memberVariantIds": [
+    "v_aede89e07ad2",
+    "v_70e244879e9e"
+  ],
+  "sourceUrl": "https://www.gspann.com/services/application-services-and-modernization",
+  "usage": "Service-by-service showcase that pages through detailed service descriptions.",
+  "reuseGuidance": "Use for 2+ detailed text-and-image slides. Use the light option when the carousel sits on a light background so the controls are visible."
+}

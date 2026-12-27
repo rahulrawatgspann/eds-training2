@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.gspann.com/services/application-services-and-modernization",
+  "path": "services/application-services-and-modernization",
+  "timestamp": "2026-12-27T08:05:50.206Z",
+  "title": "Enterprise Application Modernization Services | GSPANN",
+  "template": "service-detail",
+  "blocks": [
+    "hero-service",
+    "cards-services",
+    "carousel-service",
+    "carousel-service",
+    "cards-technology",
+    "email-signup",
+    "cards-stats",
+    "cards-resources"
+  ],
+  "importScript": "59efbcbf160e"
+}

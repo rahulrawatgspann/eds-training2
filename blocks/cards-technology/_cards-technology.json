@@ -1,0 +1,186 @@
+{
+  "definitions": [
+    {
+      "title": "Cards Technology",
+      "id": "cards-technology",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Cards Technology",
+              "filter": "cards-technology"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Cards Technology Card",
+      "id": "cards-technology-card",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Cards Technology Card",
+              "model": "cards-technology-card"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "cards-technology-card",
+      "fields": [
+        {
+          "component": "richtext",
+          "name": "text",
+          "value": "",
+          "label": "Text (heading and description)",
+          "valueType": "string"
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "logos_logo1",
+          "label": "Logo 1",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "logos_logo1Alt",
+          "label": "Logo 1 alt text"
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "logos_logo2",
+          "label": "Logo 2",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "logos_logo2Alt",
+          "label": "Logo 2 alt text"
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "logos_logo3",
+          "label": "Logo 3",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "logos_logo3Alt",
+          "label": "Logo 3 alt text"
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "logos_logo4",
+          "label": "Logo 4",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "logos_logo4Alt",
+          "label": "Logo 4 alt text"
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "logos_logo5",
+          "label": "Logo 5",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "logos_logo5Alt",
+          "label": "Logo 5 alt text"
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "logos_logo6",
+          "label": "Logo 6",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "logos_logo6Alt",
+          "label": "Logo 6 alt text"
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "logos_logo7",
+          "label": "Logo 7",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "logos_logo7Alt",
+          "label": "Logo 7 alt text"
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "logos_logo8",
+          "label": "Logo 8",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "logos_logo8Alt",
+          "label": "Logo 8 alt text"
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "logos_logo9",
+          "label": "Logo 9",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "logos_logo9Alt",
+          "label": "Logo 9 alt text"
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "logos_logo10",
+          "label": "Logo 10",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "logos_logo10Alt",
+          "label": "Logo 10 alt text"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "cards-technology",
+      "components": [
+        "cards-technology-card"
+      ]
+    }
+  ]
+}

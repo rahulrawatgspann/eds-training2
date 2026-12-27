@@ -1,0 +1,20 @@
+{
+  "variantName": "cards-stats",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "text"
+  },
+  "contentPattern": "Row of stat tiles. Each card: a value (e.g. \"400+\"; trailing suffix is split off) followed by a short label.",
+  "options": [],
+  "memberVariantIds": [
+    "v_286427b6c0c1"
+  ],
+  "sourceUrl": "https://www.gspann.com/services/application-services-and-modernization",
+  "usage": "Key numbers / proof points such as headcount or project counts.",
+  "reuseGuidance": "Use for 2-4 numeric highlights. Keep the value as the first line of the card text."
+}

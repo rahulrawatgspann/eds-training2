@@ -1,0 +1,172 @@
+/* Source fonts, loaded by the block so its styles stay independent of global styles. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap');
+
+/* hero-service: values taken from source computed styles (gspann.com service hero) */
+
+/* full-bleed: release the section wrapper from the global 1200px column */
+main .section > .hero-service-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+main .hero-service {
+  --hero-service-text: rgb(26 26 46);
+  --hero-service-heading: rgb(255 255 255);
+  --hero-service-copy: rgb(255 255 255 / 90%);
+  --hero-service-cta-bg: rgb(0 93 255);
+  --hero-service-cta-bg-hover: rgb(0 72 204);
+  --hero-service-cta-shadow: rgb(0 93 255 / 25%) 0 4px 14px 0;
+  --hero-service-cta-shadow-hover: rgb(0 93 255 / 35%) 0 6px 20px 0;
+  --hero-service-font-body: "Inter", -apple-system, "BlinkMacSystemFont", "Segoe UI", sans-serif;
+  --hero-service-font-copy: "Inter", sans-serif;
+  --hero-service-font-heading: "Source Serif 4", serif;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 100px 0 60px;
+  border: 0 solid currentcolor;
+  overflow: hidden;
+  background-image: linear-gradient(135deg, rgb(15 18 46) 0%, rgb(20 27 65) 100%);
+  color: var(--hero-service-text);
+  font-family: var(--hero-service-font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25.6px;
+}
+
+/* background image */
+main .hero-service .hero-service-image {
+  position: absolute;
+  inset: 0;
+  line-height: 0;
+}
+
+main .hero-service .hero-service-image picture,
+main .hero-service .hero-service-image img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+main .hero-service .hero-service-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(15 18 46 / 55%);
+}
+
+/* content column */
+main .hero-service .hero-service-content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+main .hero-service h1 {
+  max-width: 700px;
+  margin: 0 0 24px;
+  color: var(--hero-service-heading);
+  font-family: var(--hero-service-font-heading);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 32.2px;
+  letter-spacing: -0.56px;
+}
+
+main .hero-service p {
+  max-width: 650px;
+  margin: 0;
+  color: var(--hero-service-copy);
+  font-family: var(--hero-service-font-copy);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 25.6px;
+}
+
+/* call to action */
+main .hero-service p.hero-service-cta {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  margin-top: 32px;
+}
+
+main .hero-service a.hero-service-button:any-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 14px 32px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--hero-service-cta-bg);
+  box-shadow: var(--hero-service-cta-shadow);
+  color: rgb(255 255 255);
+  font-family: var(--hero-service-font-body);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 25.6px;
+  text-align: center;
+  text-decoration: none;
+}
+
+main .hero-service a.hero-service-button:any-link:hover,
+main .hero-service a.hero-service-button:any-link:focus-visible {
+  background-color: var(--hero-service-cta-bg-hover);
+  box-shadow: var(--hero-service-cta-shadow-hover);
+  color: rgb(255 255 255);
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main .hero-service a.hero-service-button:any-link {
+    transition: all 0.3s ease;
+  }
+
+  main .hero-service a.hero-service-button:any-link:hover,
+  main .hero-service a.hero-service-button:any-link:focus-visible {
+    transform: translateY(-2px);
+  }
+}
+
+@media (width >= 900px) {
+  main .hero-service {
+    min-height: 500px;
+    padding: 120px 0 80px;
+  }
+
+  main .hero-service .hero-service-image::after {
+    background: linear-gradient(90deg, rgb(15 18 46 / 80%) 0%, rgb(15 18 46 / 45%) 45%, rgb(15 18 46 / 0%) 70%);
+  }
+
+  main .hero-service .hero-service-content {
+    padding: 0 24px;
+  }
+
+  main .hero-service h1 {
+    font-size: 52px;
+    line-height: 59.8px;
+    letter-spacing: -1.04px;
+  }
+
+  main .hero-service p {
+    font-size: 20px;
+    line-height: 32px;
+  }
+
+  main .hero-service p.hero-service-cta {
+    flex-direction: row;
+  }
+
+  main .hero-service a.hero-service-button:any-link {
+    text-align: start;
+  }
+}

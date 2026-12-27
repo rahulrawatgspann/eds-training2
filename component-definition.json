@@ -83,6 +83,126 @@
       "id": "blocks",
       "components": [
         {
+          "title": "Cards Resources",
+          "id": "cards-resources",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Cards Resources",
+                  "filter": "cards-resources"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Resources Card",
+          "id": "cards-resources-card",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Cards Resources Card",
+                  "model": "cards-resources-card"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Services",
+          "id": "cards-services",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Cards Services",
+                  "filter": "cards-services"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Services Card",
+          "id": "cards-services-card",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Cards Services Card",
+                  "model": "cards-services-card"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Stats",
+          "id": "cards-stats",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Cards Stats",
+                  "filter": "cards-stats"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Stats Stat",
+          "id": "cards-stats-stat",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Cards Stats Stat",
+                  "model": "cards-stats-stat"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Technology",
+          "id": "cards-technology",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Cards Technology",
+                  "filter": "cards-technology"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Cards Technology Card",
+          "id": "cards-technology-card",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Cards Technology Card",
+                  "model": "cards-technology-card"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Cards",
           "id": "cards",
           "plugins": {
@@ -113,6 +233,37 @@
           }
         },
         {
+          "title": "Carousel Service",
+          "id": "carousel-service",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Carousel Service",
+                  "model": "carousel-service",
+                  "filter": "carousel-service"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Carousel Service Slide",
+          "id": "carousel-service-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Carousel Service Slide",
+                  "model": "carousel-service-item"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Columns",
           "id": "columns",
           "plugins": {
@@ -128,6 +279,21 @@
           }
         },
         {
+          "title": "Email Signup",
+          "id": "email-signup",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Email Signup",
+                  "model": "email-signup"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Fragment",
           "id": "fragment",
           "plugins": {
@@ -137,6 +303,21 @@
                 "template": {
                   "name": "Fragment",
                   "model": "fragment"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Hero Service",
+          "id": "hero-service",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Hero Service",
+                  "model": "hero-service"
                 }
               }
             }

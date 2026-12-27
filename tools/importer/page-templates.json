@@ -1,0 +1,211 @@
+{
+  "metadata": {
+    "projectType": "xwalk"
+  },
+  "templates": [
+    {
+      "name": "service-detail",
+      "urls": [
+        "https://www.gspann.com/services/application-services-and-modernization"
+      ],
+      "description": "Service landing page with hero banner, stats cards, service cards, carousel, technology logos, resource cards and email signup",
+      "blocks": [
+        {
+          "name": "hero-service",
+          "instances": [
+            "section.service-hero"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/services/application-services-and-modernization": [
+              "#main-content > section.service-hero.no-gradient"
+            ]
+          }
+        },
+        {
+          "name": "cards-services",
+          "instances": [
+            "section.services .capabilities-flat-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/services/application-services-and-modernization": [
+              "#services > div > div.capabilities-flat-grid"
+            ]
+          }
+        },
+        {
+          "name": "carousel-service",
+          "instances": [
+            "section.services .capability-carousel"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/services/application-services-and-modernization": [
+              "#services > div > div.capability-carousel > div.capability-carousel-nav",
+              "#services > div > div.capability-carousel > div.capability-carousel-card"
+            ]
+          }
+        },
+        {
+          "name": "cards-technology",
+          "instances": [
+            ".platforms-categories-wrapper"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/services/application-services-and-modernization": [
+              "#platforms > div > div.platforms-categories-wrapper"
+            ]
+          }
+        },
+        {
+          "name": "email-signup",
+          "instances": [
+            "section.cta-banner .cta-banner-form-wrapper"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/services/application-services-and-modernization": [
+              "#approach > div > div > div"
+            ]
+          }
+        },
+        {
+          "name": "cards-stats",
+          "instances": [
+            "section.service-impact .impact-metrics-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/services/application-services-and-modernization": [
+              "#results > div > div.impact-metrics-grid"
+            ]
+          }
+        },
+        {
+          "name": "cards-resources",
+          "instances": [
+            "section.resource-carousel-section .rc-track"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/services/application-services-and-modernization": [
+              "#insights > div > div.rc-track"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "hero",
+          "name": "hero",
+          "selector": [
+            "section.service-hero"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-service"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "capabilities",
+          "name": "capabilities",
+          "selector": [
+            "section.services"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-services",
+            "carousel-service"
+          ],
+          "defaultContent": [
+            "section.services .section-header > span",
+            "section.services .section-header > h2",
+            "section.services .section-header > p"
+          ]
+        },
+        {
+          "id": "platforms",
+          "name": "platforms",
+          "selector": [
+            "#platforms"
+          ],
+          "style": "light-blue",
+          "blocks": [
+            "cards-technology"
+          ],
+          "defaultContent": [
+            "#platforms .section-header > span",
+            "#platforms .section-header > h2",
+            "#platforms .section-header > p"
+          ]
+        },
+        {
+          "id": "cta-banner",
+          "name": "cta-banner",
+          "selector": [
+            "section.cta-banner"
+          ],
+          "style": "dark",
+          "blocks": [
+            "email-signup"
+          ],
+          "defaultContent": [
+            "section.cta-banner .cta-banner-title",
+            "section.cta-banner .cta-banner-subtitle"
+          ]
+        },
+        {
+          "id": "impact",
+          "name": "impact",
+          "selector": [
+            "section.service-impact"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "cards-stats"
+          ],
+          "defaultContent": [
+            "section.service-impact .section-header > span",
+            "section.service-impact .section-header > h2",
+            "section.service-impact .section-header > p"
+          ]
+        },
+        {
+          "id": "insights",
+          "name": "insights",
+          "selector": [
+            "section.resource-carousel-section"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "cards-resources"
+          ],
+          "defaultContent": [
+            "section.resource-carousel-section .rc-header-text"
+          ]
+        },
+        {
+          "id": "leadership",
+          "name": "leadership",
+          "selector": [
+            "section.service-connect"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "section.service-connect .section-header > span",
+            "section.service-connect .section-header > h2",
+            "section.service-connect .leader-image-wrapper",
+            "section.service-connect .leader-info > h3",
+            "section.service-connect .leader-info > p",
+            "section.service-connect .leader-info > button"
+          ]
+        }
+      ],
+      "pageCleanup": {
+        "https://www.gspann.com/services/application-services-and-modernization": [
+          "#ch2-dialog",
+          "div.mobile-menu-overlay",
+          "div.mobile-menu-backdrop",
+          "div.ch2-settings.ch2-settings-scan"
+        ]
+      }
+    }
+  ]
+}

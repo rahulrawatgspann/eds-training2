@@ -16,13 +16,50 @@
       "cards",
       "columns",
       "fragment",
-      "quote"
+      "quote",
+      "cards-resources",
+      "cards-services",
+      "cards-stats",
+      "cards-technology",
+      "carousel-service",
+      "email-signup",
+      "hero-service"
+    ]
+  },
+  {
+    "id": "cards-resources",
+    "components": [
+      "cards-resources-card"
+    ]
+  },
+  {
+    "id": "cards-services",
+    "components": [
+      "cards-services-card"
+    ]
+  },
+  {
+    "id": "cards-stats",
+    "components": [
+      "cards-stats-stat"
+    ]
+  },
+  {
+    "id": "cards-technology",
+    "components": [
+      "cards-technology-card"
     ]
   },
   {
     "id": "cards",
     "components": [
       "card"
+    ]
+  },
+  {
+    "id": "carousel-service",
+    "components": [
+      "carousel-service-item"
     ]
   },
   {

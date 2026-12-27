@@ -1,0 +1,20 @@
+{
+  "variantName": "cards-services",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + button"
+  },
+  "contentPattern": "Grid of text-only service cards. Each card: heading, description paragraph, and a trailing \"Learn More\" link.",
+  "options": [],
+  "memberVariantIds": [
+    "v_54effd5990a9"
+  ],
+  "sourceUrl": "https://www.gspann.com/services/application-services-and-modernization",
+  "usage": "Service or capability overview grids without images.",
+  "reuseGuidance": "Use when cards hold only heading, text and a link. Add an image-led card set with cards-resources instead."
+}

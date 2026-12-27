@@ -1,0 +1,92 @@
+{
+  "definitions": [
+    {
+      "title": "Carousel Service",
+      "id": "carousel-service",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Carousel Service",
+              "model": "carousel-service",
+              "filter": "carousel-service"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Carousel Service Slide",
+      "id": "carousel-service-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Carousel Service Slide",
+              "model": "carousel-service-item"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "carousel-service",
+      "fields": [
+        {
+          "component": "select",
+          "name": "classes",
+          "value": "",
+          "label": "Options",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Light",
+              "value": "light"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carousel-service-item",
+      "fields": [
+        {
+          "component": "richtext",
+          "name": "content_text",
+          "value": "",
+          "label": "Text (heading, description, capability list, stats)",
+          "valueType": "string"
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "media_image",
+          "label": "Image",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "media_imageAlt",
+          "value": "",
+          "label": "Image Alt"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "carousel-service",
+      "components": [
+        "carousel-service-item"
+      ]
+    }
+  ]
+}

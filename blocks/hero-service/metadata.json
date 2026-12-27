@@ -1,0 +1,20 @@
+{
+  "variantName": "hero-service",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "image + heading + text + link"
+  },
+  "contentPattern": "Full-bleed background image with heading (h1), intro paragraph and a call-to-action link rendered as a button.",
+  "options": [],
+  "memberVariantIds": [
+    "v_19d2d28bacea"
+  ],
+  "sourceUrl": "https://www.gspann.com/services/application-services-and-modernization",
+  "usage": "Top-of-page hero for service landing pages.",
+  "reuseGuidance": "Use as the first block on service pages. Put the CTA link on its own line so it renders as a button."
+}

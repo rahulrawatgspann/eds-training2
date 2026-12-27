@@ -1,0 +1,20 @@
+{
+  "variantName": "email-signup",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "field + button"
+  },
+  "contentPattern": "Single-row form: email input with a placeholder and a submit button. Authored as rows: placeholder text, button label, optional form action link, optional confirmation message.",
+  "options": [],
+  "memberVariantIds": [
+    "v_537b477f985d"
+  ],
+  "sourceUrl": "https://www.gspann.com/services/application-services-and-modernization",
+  "usage": "Newsletter / \"get started\" email capture.",
+  "reuseGuidance": "Use for a one-field email capture. Without a form action the block shows the confirmation message locally; set the action to post to a real endpoint."
+}

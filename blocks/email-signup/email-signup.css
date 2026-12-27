@@ -1,0 +1,135 @@
+/* Source fonts, loaded by the block so its styles stay independent of global styles. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap');
+
+/* email-signup: self-contained styles (values from source computed styles) */
+
+.email-signup {
+  max-width: 700px;
+  margin: 0 auto;
+  border-color: rgb(26 26 46);
+  color: rgb(26 26 46);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25.6px;
+  text-align: center;
+}
+
+/* field + button share one bordered, rounded box; stacked on mobile */
+.email-signup .email-signup-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+
+  /* reset the inherited form margin-bottom (16px) that collapsed through the block */
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 8px;
+
+  /*
+   * On the source the form box is transparent over the navy "dark" CTA
+   * section. The form box carries the same observed navy so the white field
+   * text and white button stay legible on any section background.
+   */
+  background-color: rgb(18 23 57);
+}
+
+.email-signup .email-signup-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.email-signup .email-signup-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background-color: rgb(255 255 255 / 5%);
+  color: rgb(255 255 255);
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  line-height: 25.6px;
+  text-align: start;
+}
+
+.email-signup .email-signup-input::placeholder {
+  color: rgb(158 163 189);
+  opacity: 1;
+}
+
+.email-signup .email-signup-input:focus {
+  background-color: rgb(255 255 255 / 8%);
+}
+
+/* keyboard focus indicator (source relies on the subtle background change only) */
+.email-signup .email-signup-input:focus-visible {
+  outline: 2px solid rgb(255 255 255);
+  outline-offset: -2px;
+}
+
+.email-signup .email-signup-button {
+  flex: 0 0 auto;
+  display: block;
+  margin: 0;
+  padding: 16px 24px;
+  border: 0 none;
+  border-radius: 0 0 8px 8px;
+  background-color: rgb(255 255 255);
+  color: rgb(15 18 46);
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 25.6px;
+  text-align: center;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.email-signup .email-signup-button:hover {
+  background-color: rgb(255 255 255 / 90%);
+}
+
+.email-signup .email-signup-status {
+  margin: 12px 0 0;
+}
+
+.email-signup .email-signup-status:empty {
+  display: none;
+}
+
+@media (width >= 900px) {
+  .email-signup .email-signup-form {
+    flex-direction: row;
+  }
+
+  .email-signup .email-signup-input {
+    padding: 20px 24px;
+  }
+
+  .email-signup .email-signup-button {
+    padding: 20px 40px;
+    border-radius: 0;
+  }
+}
+
+/* source transitions, applied only when the user has not asked for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .email-signup .email-signup-input {
+    transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .email-signup .email-signup-button {
+    transition: all 0.3s ease;
+  }
+}
