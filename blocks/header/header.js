@@ -389,8 +389,16 @@ export default async function decorate(block) {
   // brand
   const brand = document.createElement('div');
   brand.className = 'nav-brand';
-  const brandLink = brandSection ? brandSection.querySelector('a') : null;
+  // the logo may be authored as a linked image, a plain image or a text link;
+  // a plain image is wrapped in a link to the home page
+  let brandLink = brandSection ? brandSection.querySelector('a') : null;
+  const logo = brandSection ? brandSection.querySelector('picture, img') : null;
+  if (!brandLink && logo) {
+    brandLink = document.createElement('a');
+    brandLink.href = '/';
+  }
   if (brandLink) {
+    if (logo && !brandLink.contains(logo)) brandLink.replaceChildren(logo);
     brandLink.className = 'nav-brand-link';
     if (!brandLink.getAttribute('aria-label')) {
       const img = brandLink.querySelector('img');
