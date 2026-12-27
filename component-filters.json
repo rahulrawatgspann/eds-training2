@@ -44,7 +44,7 @@
   {
     "id": "tabs",
     "components": [
-      "tab"
+      "tab-item"
     ]
   }
 ]

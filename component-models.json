@@ -261,21 +261,63 @@
     ]
   },
   {
-    "id": "tab",
+    "id": "tab-item",
     "fields": [
       {
         "component": "text",
         "valueType": "string",
-        "name": "title",
-        "label": "Tab Title",
+        "name": "label",
+        "label": "Tab Label",
         "value": ""
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "heading",
+        "label": "Tab Heading",
+        "value": ""
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headingType",
+        "label": "Heading Level",
+        "value": "h2",
+        "options": [
+          {
+            "name": "h2",
+            "value": "h2"
+          },
+          {
+            "name": "h3",
+            "value": "h3"
+          },
+          {
+            "name": "h4",
+            "value": "h4"
+          }
+        ]
+      },
+      {
         "component": "richtext",
-        "name": "content",
-        "value": "",
-        "label": "Tab Content",
-        "valueType": "string"
+        "valueType": "string",
+        "name": "description",
+        "label": "Tab Description",
+        "value": ""
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Tab Image",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "label": "Image Alt Text",
+        "value": ""
       }
     ]
   }

@@ -192,15 +192,15 @@
           }
         },
         {
-          "title": "Tab",
-          "id": "tab",
+          "title": "Tab Item",
+          "id": "tab-item",
           "plugins": {
             "xwalk": {
               "page": {
                 "resourceType": "core/franklin/components/block/v1/block/item",
                 "template": {
-                  "name": "Tab",
-                  "model": "tab"
+                  "name": "Tab Item",
+                  "model": "tab-item"
                 }
               }
             }
