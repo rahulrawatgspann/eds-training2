@@ -1,20 +1,238 @@
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
-}
+  --ftr-bg: #0f122e;
+  --ftr-text: #fff;
+  --ftr-link: rgb(255 255 255 / 70%);
+  --ftr-legal: rgb(255 255 255 / 60%);
+  --ftr-muted: rgb(255 255 255 / 50%);
+  --ftr-rule: rgb(255 255 255 / 10%);
+  --ftr-accent: #005dff;
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+  padding: 32px 0 20px;
+  background-color: var(--ftr-bg);
+  color: var(--ftr-text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 footer .footer p {
   margin: 0;
 }
 
+footer .footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer .footer a:any-link {
+  text-decoration: none;
+}
+
+footer .footer-container {
+  box-sizing: border-box;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+/* logo + link columns: stacked on mobile */
+footer .footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+footer .footer-brand {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+footer .footer-brand img {
+  display: block;
+  width: 128px;
+  height: auto;
+  max-width: 100%;
+}
+
+footer .footer-heading {
+  margin: 0 0 12px;
+  color: var(--ftr-text);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+footer .footer-links li {
+  margin: 0 0 12px;
+  padding: 4px 0;
+}
+
+/* 36px touch targets on small screens */
+footer .footer-links a:any-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--ftr-link);
+  font-size: 15.2px;
+  line-height: 24.32px;
+  transition: color 0.2s;
+}
+
+footer .footer-links a:hover,
+footer .footer-links a:focus-visible {
+  color: var(--ftr-text);
+}
+
+/* bottom bar: centered stack on mobile */
+footer .footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ftr-rule);
+  text-align: center;
+}
+
+footer .footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+footer .footer-social a:any-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--ftr-text);
+  background-color: var(--ftr-rule);
+  transition: 0.2s;
+}
+
+footer .footer-social a:hover,
+footer .footer-social a:focus-visible {
+  color: var(--ftr-text);
+  background-color: var(--ftr-accent);
+  transform: translateY(-4px);
+}
+
+footer .footer-social img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+footer .footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-self: stretch;
+}
+
+footer .footer-legal a:any-link {
+  display: block;
+  color: var(--ftr-legal);
+  font-size: 14px;
+  line-height: 22.4px;
+  transition: color 0.2s;
+}
+
+footer .footer-legal a:hover,
+footer .footer-legal a:focus-visible {
+  color: var(--ftr-text);
+}
+
+footer .footer-copyright {
+  color: var(--ftr-muted);
+  font-size: 14px;
+  line-height: 22.4px;
+}
+
+@media (width >= 600px) {
+  footer {
+    padding: 40px 0 24px;
+  }
+
+  footer .footer-container {
+    padding: 0 20px;
+  }
+
+  footer .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 24px;
+    margin-bottom: 32px;
+  }
+
+  footer .footer-brand {
+    margin-bottom: 0;
+  }
+
+  footer .footer-bottom {
+    gap: 32px;
+    padding-top: 40px;
+  }
+}
+
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  footer {
+    padding: 60px 0 40px;
+  }
+
+  footer .footer-container {
+    padding: 0 24px;
+  }
+
+  footer .footer-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 24px;
+    margin-bottom: 60px;
+  }
+
+  footer .footer-heading {
+    margin-bottom: 24px;
+  }
+
+  footer .footer-links li {
+    padding: 0;
+  }
+
+  footer .footer-links a:any-link {
+    display: inline;
+    min-height: 0;
+  }
+
+  footer .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: start;
+  }
+
+  footer .footer-social {
+    justify-content: flex-start;
+  }
+
+  footer .footer-legal {
+    align-self: auto;
+  }
+}
+
+@media (width >= 1200px) {
+  footer .footer-grid {
+    grid-template-columns: 200px repeat(4, 1fr);
+    gap: 40px;
+  }
+
+  footer .footer-brand {
+    grid-column: auto;
   }
 }

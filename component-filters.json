@@ -23,7 +23,14 @@
       "cards-technology",
       "carousel-service",
       "email-signup",
-      "hero-service"
+      "hero-service",
+      "anchor-nav"
+    ]
+  },
+  {
+    "id": "anchor-nav",
+    "components": [
+      "anchor-nav-link"
     ]
   },
   {

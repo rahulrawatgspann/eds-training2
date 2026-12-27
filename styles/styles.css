@@ -582,7 +582,7 @@ video {
   --heading-font-size-s: 24px;
   --heading-font-size-xs: 22px;
   /* nav height */
-  --nav-height: 64px;
+  --nav-height: 84px;
 }
 
 @media (width >= 900px) {

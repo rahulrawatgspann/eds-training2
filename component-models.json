@@ -138,6 +138,45 @@
             "value": "highlight"
           }
         ]
+      },
+      {
+        "component": "text",
+        "name": "anchor",
+        "label": "Anchor",
+        "description": "Optional ID so an Anchor Nav block can link to this section, for example platforms",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "anchor-nav",
+    "fields": [
+      {
+        "component": "text",
+        "name": "title",
+        "value": "",
+        "label": "Title",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "anchor-nav-link",
+    "fields": [
+      {
+        "component": "text",
+        "name": "label",
+        "value": "",
+        "label": "Label",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "target",
+        "value": "",
+        "label": "Section anchor",
+        "description": "The Anchor of the section to jump to, for example platforms",
+        "valueType": "string"
       }
     ]
   },

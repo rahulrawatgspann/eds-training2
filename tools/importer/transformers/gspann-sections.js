@@ -8,6 +8,13 @@
  */
 
 const MARKER = 'data-excat-section-id';
+const ANCHOR = 'data-excat-section-anchor';
+
+// Source section id (e.g. #platforms) becomes the section's Anchor so anchor-nav links resolve.
+function sectionAnchor(el) {
+  const id = el && el.getAttribute('id');
+  return id && /^[a-z][\w-]*$/i.test(id) ? id : '';
+}
 
 function findSection(root, section) {
   const selectors = Array.isArray(section.selector) ? section.selector : [section.selector];
@@ -35,9 +42,11 @@ export default function transform(hookName, element, payload) {
       const section = sections[i];
       const el = findSection(element, section);
       if (!el) continue;
-      if (i === 0 && !section.style) continue;
+      const anchor = sectionAnchor(el);
+      if (i === 0 && !section.style && !anchor) continue;
       const hr = document.createElement('hr');
-      if (section.style) hr.setAttribute(MARKER, section.id);
+      if (section.style || anchor) hr.setAttribute(MARKER, section.id);
+      if (anchor) hr.setAttribute(ANCHOR, anchor);
       if (i === 0) hr.setAttribute('data-excat-first-section', 'true');
       el.parentNode.insertBefore(hr, el);
     }
@@ -46,12 +55,17 @@ export default function transform(hookName, element, payload) {
   if (hookName === 'afterTransform') {
     for (let i = sections.length - 1; i >= 0; i -= 1) {
       const section = sections[i];
-      if (!section.style) continue;
       const marker = element.querySelector(`hr[${MARKER}="${section.id}"]`);
+      const anchor = marker ? (marker.getAttribute(ANCHOR) || '') : '';
+      if (!section.style && !anchor) continue;
+      const cells = {};
+      if (section.style) cells.style = section.style;
+      if (anchor) cells.anchor = anchor;
       const meta = WebImporter.Blocks.createBlock(document, {
         name: 'Section Metadata',
-        cells: { style: section.style },
+        cells,
       });
+      if (marker) marker.removeAttribute(ANCHOR);
 
       // Find the end of this section: next <hr> after marker (or end of parent).
       if (marker) {

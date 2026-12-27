@@ -11,6 +11,12 @@
       "description": "Service landing page with hero banner, stats cards, service cards, carousel, technology logos, resource cards and email signup",
       "blocks": [
         {
+          "name": "anchor-nav",
+          "instances": [
+            "nav.secondary-nav"
+          ]
+        },
+        {
           "name": "hero-service",
           "instances": [
             "section.service-hero"

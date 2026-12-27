@@ -152,7 +152,6 @@ export default function transform(hookName, element, payload) {
       'nav.navbar',
       'footer',
       'div.ch2',
-      'nav.secondary-nav',
       '.skip-to-main',
       'section.key-takeaways-section.sr-only',
       'div.mobile-menu-overlay',

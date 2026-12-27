@@ -1,6 +1,7 @@
 /* eslint-disable */
 /* global WebImporter */
 
+import anchorNavParser from './parsers/anchor-nav.js';
 import heroServiceParser from './parsers/hero-service.js';
 import cardsServicesParser from './parsers/cards-services.js';
 import carouselServiceParser from './parsers/carousel-service.js';
@@ -18,6 +19,12 @@ const PAGE_TEMPLATE = {
   ],
   "description": "Service landing page with hero banner, stats cards, service cards, carousel, technology logos, resource cards and email signup",
   "blocks": [
+    {
+      "name": "anchor-nav",
+      "instances": [
+        "nav.secondary-nav"
+      ]
+    },
     {
       "name": "hero-service",
       "instances": [
@@ -217,6 +224,7 @@ const PAGE_TEMPLATE = {
 };
 
 const parsers = {
+  'anchor-nav': anchorNavParser,
   'hero-service': heroServiceParser,
   'cards-services': cardsServicesParser,
   'carousel-service': carouselServiceParser,

@@ -35,6 +35,13 @@
               "value": "highlight"
             }
           ]
+        },
+        {
+          "component": "text",
+          "name": "anchor",
+          "label": "Anchor",
+          "description": "Optional ID so an Anchor Nav block can link to this section, for example platforms",
+          "valueType": "string"
         }
       ]
     }
@@ -58,7 +65,8 @@
         "cards-technology",
         "carousel-service",
         "email-signup",
-        "hero-service"
+        "hero-service",
+        "anchor-nav"
       ]
     }
   ]

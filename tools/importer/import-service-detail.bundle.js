@@ -41,8 +41,29 @@ var CustomImportScript = (() => {
     default: () => import_service_detail_default
   });
 
-  // tools/importer/parsers/hero-service.js
+  // tools/importer/parsers/anchor-nav.js
   function parse(element, { document }) {
+    const field = (name, value) => {
+      const frag = document.createDocumentFragment();
+      frag.appendChild(document.createComment(` field:${name} `));
+      frag.appendChild(document.createTextNode(value));
+      return frag;
+    };
+    const titleEl = element.querySelector(".secondary-nav-title, h1, h2, h3");
+    const title = titleEl ? titleEl.textContent.trim() : "";
+    const cells = [[title ? field("title", title) : ""]];
+    Array.from(element.querySelectorAll('a[href*="#"]')).forEach((a) => {
+      const label = a.textContent.trim();
+      const target = (a.getAttribute("href") || "").replace(/^.*#/, "").trim();
+      if (!label || !target) return;
+      cells.push([field("label", label), field("target", target)]);
+    });
+    const block = WebImporter.Blocks.createBlock(document, { name: "anchor-nav", cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/parsers/hero-service.js
+  function parse2(element, { document }) {
     const cells = [];
     const picture = element.querySelector(".service-hero-background picture, picture");
     const fallbackImg = picture ? picture.querySelector("img") : element.querySelector("img");
@@ -107,7 +128,7 @@ var CustomImportScript = (() => {
   }
 
   // tools/importer/parsers/cards-services.js
-  function parse2(element, { document }) {
+  function parse3(element, { document }) {
     const items = Array.from(element.querySelectorAll(":scope > .capability-flat-item"));
     const cells = [];
     items.forEach((item) => {
@@ -158,7 +179,7 @@ var CustomImportScript = (() => {
     }
     return src;
   }
-  function parse3(element, { document }) {
+  function parse4(element, { document }) {
     const root = element.closest(".capability-carousel") || element;
     const cards = root.matches(".capability-carousel-card") ? [root] : Array.from(root.querySelectorAll(".capability-carousel-card"));
     const cells = [];
@@ -295,7 +316,7 @@ var CustomImportScript = (() => {
     if (src && /\.svg$/i.test(src)) return `${src}?auto=format`;
     return src;
   }
-  function parse4(element, { document }) {
+  function parse5(element, { document }) {
     const cards = Array.from(element.querySelectorAll(":scope > .platform-category-card"));
     const cells = [];
     cards.forEach((card) => {
@@ -333,7 +354,7 @@ var CustomImportScript = (() => {
   }
 
   // tools/importer/parsers/email-signup.js
-  function parse5(element, { document }) {
+  function parse6(element, { document }) {
     const form = element.matches("form") ? element : element.querySelector("form");
     const input = element.querySelector('input[type="email"], input[type="text"], input:not([type="hidden"])');
     const button = element.querySelector('button[type="submit"], button, input[type="submit"]');
@@ -363,7 +384,7 @@ var CustomImportScript = (() => {
   }
 
   // tools/importer/parsers/cards-stats.js
-  function parse6(element, { document }) {
+  function parse7(element, { document }) {
     const items = Array.from(element.querySelectorAll(":scope > .impact-metric-item"));
     const cells = [];
     items.forEach((item) => {
@@ -408,7 +429,7 @@ var CustomImportScript = (() => {
     const last = srcset.split(",").map((c) => c.trim().split(/\s+/)[0]).filter(Boolean).pop();
     return originalImageUrl3(last || src);
   }
-  function parse7(element, { document }) {
+  function parse8(element, { document }) {
     const slides = Array.from(element.querySelectorAll(":scope > .rc-slide"));
     const cells = [];
     slides.forEach((slide) => {
@@ -591,7 +612,6 @@ var CustomImportScript = (() => {
         "nav.navbar",
         "footer",
         "div.ch2",
-        "nav.secondary-nav",
         ".skip-to-main",
         "section.key-takeaways-section.sr-only",
         "div.mobile-menu-overlay",
@@ -631,6 +651,11 @@ var CustomImportScript = (() => {
 
   // tools/importer/transformers/gspann-sections.js
   var MARKER = "data-excat-section-id";
+  var ANCHOR = "data-excat-section-anchor";
+  function sectionAnchor(el) {
+    const id = el && el.getAttribute("id");
+    return id && /^[a-z][\w-]*$/i.test(id) ? id : "";
+  }
   function findSection(root, section) {
     const selectors = Array.isArray(section.selector) ? section.selector : [section.selector];
     for (let i = 0; i < selectors.length; i += 1) {
@@ -654,9 +679,11 @@ var CustomImportScript = (() => {
         const section = sections[i];
         const el = findSection(element, section);
         if (!el) continue;
-        if (i === 0 && !section.style) continue;
+        const anchor = sectionAnchor(el);
+        if (i === 0 && !section.style && !anchor) continue;
         const hr = document.createElement("hr");
-        if (section.style) hr.setAttribute(MARKER, section.id);
+        if (section.style || anchor) hr.setAttribute(MARKER, section.id);
+        if (anchor) hr.setAttribute(ANCHOR, anchor);
         if (i === 0) hr.setAttribute("data-excat-first-section", "true");
         el.parentNode.insertBefore(hr, el);
       }
@@ -664,12 +691,17 @@ var CustomImportScript = (() => {
     if (hookName === "afterTransform") {
       for (let i = sections.length - 1; i >= 0; i -= 1) {
         const section = sections[i];
-        if (!section.style) continue;
         const marker = element.querySelector(`hr[${MARKER}="${section.id}"]`);
+        const anchor = marker ? marker.getAttribute(ANCHOR) || "" : "";
+        if (!section.style && !anchor) continue;
+        const cells = {};
+        if (section.style) cells.style = section.style;
+        if (anchor) cells.anchor = anchor;
         const meta = WebImporter.Blocks.createBlock(document, {
           name: "Section Metadata",
-          cells: { style: section.style }
+          cells
         });
+        if (marker) marker.removeAttribute(ANCHOR);
         if (marker) {
           let end = marker.nextElementSibling;
           let last = marker;
@@ -697,6 +729,12 @@ var CustomImportScript = (() => {
     ],
     "description": "Service landing page with hero banner, stats cards, service cards, carousel, technology logos, resource cards and email signup",
     "blocks": [
+      {
+        "name": "anchor-nav",
+        "instances": [
+          "nav.secondary-nav"
+        ]
+      },
       {
         "name": "hero-service",
         "instances": [
@@ -895,13 +933,14 @@ var CustomImportScript = (() => {
     }
   };
   var parsers = {
-    "hero-service": parse,
-    "cards-services": parse2,
-    "carousel-service": parse3,
-    "cards-technology": parse4,
-    "email-signup": parse5,
-    "cards-stats": parse6,
-    "cards-resources": parse7
+    "anchor-nav": parse,
+    "hero-service": parse2,
+    "cards-services": parse3,
+    "carousel-service": parse4,
+    "cards-technology": parse5,
+    "email-signup": parse6,
+    "cards-stats": parse7,
+    "cards-resources": parse8
   };
   var sectionTransformers = [transform2];
   var fragmentTransformers = [];
