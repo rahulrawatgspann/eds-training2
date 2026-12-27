@@ -4,6 +4,8 @@ let tabsCounter = 0;
 
 export default function decorate(block) {
   tabsCounter += 1;
+  const rows = [...block.children]
+    .filter((row) => row.children[0]?.textContent.trim());
   const tabList = document.createElement('div');
   tabList.className = 'tabs-tab-list';
   tabList.setAttribute('role', 'tablist');
@@ -12,11 +14,11 @@ export default function decorate(block) {
   const tabPanels = document.createElement('div');
   tabPanels.className = 'tabs-panels';
 
-  const tabs = [...block.children].map((row, index) => {
+  const tabs = rows.map((row, index) => {
     const tabId = `tabs-${tabsCounter}-tab-${index + 1}`;
     const panelId = `tabs-${tabsCounter}-panel-${index + 1}`;
     const columns = [...row.children];
-    const title = (columns[0]?.textContent || `Tab ${index + 1}`).trim();
+    const title = columns[0].textContent.trim();
     const content = columns[1] || document.createElement('div');
 
     const tab = document.createElement('button');
@@ -35,6 +37,7 @@ export default function decorate(block) {
     panel.id = panelId;
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', tabId);
+    panel.tabIndex = 0;
     panel.hidden = index !== 0;
     moveInstrumentation(content, panel);
     panel.append(...content.childNodes);
@@ -57,7 +60,7 @@ export default function decorate(block) {
 
   tabList.addEventListener('keydown', (event) => {
     const currentIndex = tabs.indexOf(document.activeElement);
-    if (currentIndex === -1) return;
+    if (currentIndex === -1 || tabs.length === 0) return;
 
     let nextIndex;
     if (event.key === 'ArrowRight') {
@@ -77,5 +80,9 @@ export default function decorate(block) {
     tabs[nextIndex].click();
   });
 
-  block.replaceChildren(tabList, tabPanels);
+  if (tabs.length > 0) {
+    block.replaceChildren(tabList, tabPanels);
+  } else {
+    block.replaceChildren();
+  }
 }

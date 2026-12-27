@@ -39,14 +39,14 @@
           "component": "text",
           "valueType": "string",
           "name": "title",
-          "label": "Tab Title",
+          "label": "Title",
           "value": ""
         },
         {
           "component": "richtext",
-          "name": "content",
+          "name": "description",
           "value": "",
-          "label": "Tab Content",
+          "label": "Description",
           "valueType": "string"
         }
       ]
