@@ -20,7 +20,8 @@
       "carousel",
       "tabs",
       "accordion",
-      "article"
+      "article",
+      "blog"
     ]
   },
   {
@@ -33,6 +34,12 @@
     "id": "article",
     "components": [
       "article-card"
+    ]
+  },
+  {
+    "id": "blog",
+    "components": [
+      "blog-post"
     ]
   },
   {

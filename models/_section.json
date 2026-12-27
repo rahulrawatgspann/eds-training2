@@ -55,7 +55,8 @@
         "carousel",
         "tabs",
         "accordion",
-        "article"
+        "article",
+        "blog"
       ]
     }
   ]

@@ -20,6 +20,29 @@
         "name": "keywords",
         "multi": true,
         "label": "Keywords"
+      },
+      {
+        "component": "select",
+        "name": "template",
+        "label": "Template",
+        "options": [
+          {
+            "name": "None",
+            "value": ""
+          },
+          {
+            "name": "Blog",
+            "value": "blog"
+          },
+          {
+            "name": "Article",
+            "value": "article"
+          },
+          {
+            "name": "News",
+            "value": "news"
+          }
+        ]
       }
     ]
   },
@@ -176,6 +199,42 @@
         "label": "Title",
         "valueType": "string",
         "description": "Enter a linked title to set the article URL."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "date",
+        "label": "Date"
+      },
+      {
+        "component": "richtext",
+        "name": "description",
+        "value": "",
+        "label": "Description",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkLabel",
+        "label": "Link Label"
+      },
+      {
+        "component": "text",
+        "valueType": "link",
+        "name": "linkPath",
+        "label": "Link Path"
+      }
+    ]
+  },
+  {
+    "id": "blog-post",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Title"
       },
       {
         "component": "text",

@@ -21,6 +21,29 @@
           "name": "keywords",
           "multi": true,
           "label": "Keywords"
+        },
+        {
+          "component": "select",
+          "name": "template",
+          "label": "Template",
+          "options": [
+            {
+              "name": "None",
+              "value": ""
+            },
+            {
+              "name": "Blog",
+              "value": "blog"
+            },
+            {
+              "name": "Article",
+              "value": "article"
+            },
+            {
+              "name": "News",
+              "value": "news"
+            }
+          ]
         }
       ]
     }

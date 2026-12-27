@@ -9,6 +9,8 @@ import {
   loadSection,
   loadSections,
   loadCSS,
+  getMetadata,
+  toClassName,
 } from './aem.js';
 
 /**
@@ -131,6 +133,30 @@ async function loadEager(doc) {
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {
+    const templateName = toClassName(getMetadata('template'));
+    if (templateName) {
+      try {
+        await loadCSS(
+          `${window.hlx.codeBasePath}/templates/${templateName}/${templateName}.css`,
+        );
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.error(`Unable to load template "${templateName}" CSS.`, error);
+      }
+
+      try {
+        const templateUrl = new URL(
+          `${window.hlx.codeBasePath}/templates/${templateName}/${templateName}.js`,
+          window.location.origin,
+        ).href;
+        const templateModule = await import(templateUrl);
+        await templateModule.default?.(main, templateName);
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.error(`Unable to load template "${templateName}".`, error);
+      }
+    }
+
     decorateMain(main);
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
