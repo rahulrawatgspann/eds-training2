@@ -1,4 +1,5 @@
 import {
+  buildBlock,
   loadHeader,
   loadFooter,
   decorateIcons,
@@ -9,6 +10,7 @@ import {
   loadSection,
   loadSections,
   loadCSS,
+  getMetadata,
 } from './aem.js';
 
 /**
@@ -61,9 +63,33 @@ async function loadFonts() {
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
-function buildAutoBlocks() {
+/**
+ * Adds an author box at the bottom of blog pages.
+ * @param {Element} main The container element
+ */
+function buildAuthorBox(main) {
+  const author = getMetadata('author');
+  if (!author) return;
+
+  const p = document.createElement('p');
+  p.textContent = `Written by ${author}`;
+  const section = document.createElement('div');
+  section.append(buildBlock('author-box', { elems: [p] }));
+  main.append(section);
+}
+
+/**
+ * Builds all synthetic blocks in a container element.
+ * @param {Element} main The container element
+ */
+function buildAutoBlocks(main) {
   try {
-    // TODO: add auto block, if needed
+    const template = getMetadata('template').toLowerCase();
+
+    // only the page itself, not header, footer or fragments
+    if (template === 'blog' && main === document.querySelector('main')) {
+      buildAuthorBox(main);
+    }
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);

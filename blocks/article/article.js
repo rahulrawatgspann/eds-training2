@@ -1,4 +1,4 @@
-import { createOptimizedPicture } from '../../scripts/aem.js';
+import { createOptimizedPicture, getMetadata } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 
 // turns a plain text field into the given element, keeping editor attributes
@@ -10,6 +10,20 @@ function textElement(cell, tag, className) {
   moveInstrumentation(source, element);
   element.append(...source.childNodes);
   return element;
+}
+
+function addByline(block) {
+  const text = [getMetadata('author'), getMetadata('publication-date')]
+    .filter(Boolean).join(' | ');
+  if (!text) return;
+
+  const byline = document.createElement('p');
+  byline.className = 'article-meta';
+  byline.textContent = text;
+
+  const heading = block.querySelector('h1, h2');
+  if (heading) heading.after(byline);
+  else block.prepend(byline);
 }
 
 export default function decorate(block) {
@@ -53,4 +67,6 @@ export default function decorate(block) {
   article.append(content);
 
   block.replaceChildren(article);
+
+  if (document.body.classList.contains('article-page')) addByline(block);
 }
