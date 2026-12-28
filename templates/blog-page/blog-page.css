@@ -1,0 +1,144 @@
+/* stylelint-disable */
+
+.blog-page .m-0 {
+  margin: 0px
+}
+
+.blog-page .mx-auto {
+  margin-left: auto;
+  margin-right: auto
+}
+
+.blog-page .my-8 {
+  margin-top: 2rem;
+  margin-bottom: 2rem
+}
+
+.blog-page .mb-6 {
+  margin-bottom: 1.5rem
+}
+
+.blog-page .mb-8 {
+  margin-bottom: 2rem
+}
+
+.blog-page .mt-10 {
+  margin-top: 2.5rem
+}
+
+.blog-page .mt-14 {
+  margin-top: 3.5rem
+}
+
+.blog-page .mt-3 {
+  margin-top: 0.75rem
+}
+
+.blog-page .block {
+  display: block
+}
+
+.blog-page .flex {
+  display: flex
+}
+
+.blog-page .max-h-\[520px\] {
+  max-height: 520px
+}
+
+.blog-page .w-full {
+  width: 100%
+}
+
+.blog-page .max-w-\[720px\] {
+  max-width: 720px
+}
+
+.blog-page .max-w-\[840px\] {
+  max-width: 840px
+}
+
+.blog-page .max-w-none {
+  max-width: none
+}
+
+.blog-page .flex-wrap {
+  flex-wrap: wrap
+}
+
+.blog-page .items-center {
+  align-items: center
+}
+
+.blog-page .gap-2 {
+  gap: 0.5rem
+}
+
+.blog-page .whitespace-nowrap {
+  white-space: nowrap
+}
+
+.blog-page .rounded-lg {
+  border-radius: 0.5rem
+}
+
+.blog-page .border-t {
+  border-top-width: 1px
+}
+
+.blog-page .border-grey-10 {
+  --tw-border-opacity: 1;
+  border-color: rgb(230 231 231 / var(--tw-border-opacity, 1))
+}
+
+.blog-page .object-cover {
+  -o-object-fit: cover;
+     object-fit: cover
+}
+
+.blog-page .px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem
+}
+
+.blog-page .pt-8 {
+  padding-top: 2rem
+}
+
+.blog-page .text-4xl {
+  font-size: 2.25rem;
+  line-height: 2.5rem
+}
+
+.blog-page .text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem
+}
+
+.blog-page .font-semibold {
+  font-weight: 600
+}
+
+.blog-page .leading-7 {
+  line-height: 1.75rem
+}
+
+.blog-page .leading-tight {
+  line-height: 1.25
+}
+
+.blog-page .text-grey-20 {
+  --tw-text-opacity: 1;
+  color: rgb(101 121 124 / var(--tw-text-opacity, 1))
+}
+
+.blog-page .filter {
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
+}
+
+@media (min-width: 768px) {
+  .blog-page .md\:text-6xl {
+    font-size: 3.75rem;
+    line-height: 1
+  }
+}

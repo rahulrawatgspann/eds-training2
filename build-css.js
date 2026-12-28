@@ -10,6 +10,11 @@ const fileMappings = [
     output: './blocks/quote/quote.css',
     wrapper: 'quote-wrapper',
   },
+  {
+    content: ['./templates/blog-page/blog-page.js'],
+    output: './templates/blog-page/blog-page.css',
+    wrapper: 'blog-page',
+  },
 ];
 const watch = process.argv[2];
 // Loop through each file mapping and run Tailwind CSS CLI

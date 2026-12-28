@@ -9,6 +9,8 @@ import {
   loadSection,
   loadSections,
   loadCSS,
+  getMetadata,
+  toClassName,
 } from './aem.js';
 
 /**
@@ -129,9 +131,25 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  const templateName = toClassName(getMetadata('template'));
+  let templateModule;
+
+  if (templateName) {
+    try {
+      await loadCSS(`${window.hlx.codeBasePath}/templates/${templateName}/${templateName}.css`);
+      templateModule = await import(
+        `${window.hlx.codeBasePath}/templates/${templateName}/${templateName}.js`
+      );
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error(`Unable to load template "${templateName}".`, error);
+    }
+  }
+
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
+    templateModule?.default?.(doc);
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }

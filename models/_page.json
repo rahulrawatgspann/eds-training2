@@ -21,6 +21,41 @@
           "name": "keywords",
           "multi": true,
           "label": "Keywords"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "template",
+          "label": "Page Template",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Blog Page",
+              "value": "blog-page"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "author",
+          "label": "Blog Author",
+          "condition": {
+            "===": [{ "var": "template" }, "blog-page"]
+          }
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "publishDate",
+          "label": "Publication Date",
+          "description": "Use YYYY-MM-DD format.",
+          "condition": {
+            "===": [{ "var": "template" }, "blog-page"]
+          }
         }
       ]
     }
