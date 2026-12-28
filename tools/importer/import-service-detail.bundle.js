@@ -403,6 +403,16 @@ var CustomImportScript = (() => {
         p.textContent = labelEl.textContent.trim();
         frag.appendChild(p);
       }
+      const linkEl = item.querySelector("a[href]");
+      if (linkEl) {
+        const ctaEl = item.querySelector(".impact-cta");
+        const a = document.createElement("a");
+        a.href = linkEl.getAttribute("href");
+        a.textContent = ctaEl && ctaEl.textContent.trim() || "Read Case Study \u2192";
+        const p = document.createElement("p");
+        p.appendChild(a);
+        frag.appendChild(p);
+      }
       cells.push([frag]);
     });
     const block = WebImporter.Blocks.createBlock(document, { name: "cards-stats", cells });

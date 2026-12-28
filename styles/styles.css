@@ -998,6 +998,121 @@ main .section.dark .default-content-wrapper p {
   }
 }
 
+/* section intro: a short label, heading and subtitle that open a section.
+   scripts.js tags them (section-eyebrow, section-title, section-subtitle) and marks
+   the wrapper with section-intro, so the styles hold in the editor too. */
+main .section .default-content-wrapper .section-eyebrow {
+  display: inline-block;
+  margin: 0 0 16px;
+  background-image: linear-gradient(135deg, #6a1ccc 0%, #b71fa9 30%, #e91e63 70%, #bc131f 100%);
+  background-clip: text;
+  color: transparent;
+  font-family: Inter, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
+  font-size: 14.4px;
+  font-weight: 600;
+  line-height: 23.04px;
+  letter-spacing: 1.44px;
+  text-transform: uppercase;
+}
+
+main .section .default-content-wrapper .section-title {
+  max-width: 800px;
+  margin: 0 0 16px;
+  color: rgb(15 18 46);
+  font-family: "Source Serif 4", serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 37.5px;
+  letter-spacing: -0.3px;
+}
+
+main .section .default-content-wrapper .section-subtitle {
+  max-width: 600px;
+  margin: 0;
+  color: rgb(90 90 110);
+  font-family: Inter, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
+  font-size: 18px;
+  line-height: 28.8px;
+}
+
+/* 40px between an intro and the card grid below it (blocks without their own top margin) */
+main .section .default-content-wrapper.section-intro + .cards-services-wrapper,
+main .section .default-content-wrapper.section-intro + .cards-technology-wrapper {
+  margin-top: 40px;
+}
+
+/* the service hero runs straight into the next section, as on the source */
+main > .section.hero-service-container {
+  margin-bottom: 0;
+}
+
+/* plain (unstyled) sections that open with an intro get the source's band spacing */
+main > .section:not(.light, .highlight, .light-blue, .light-grey, .dark):has(.section-intro) {
+  margin: 0;
+  padding: 32px 0;
+}
+
+@media (width >= 900px) {
+  main .section .default-content-wrapper .section-title {
+    font-size: 34px;
+    line-height: 42.5px;
+    letter-spacing: -0.34px;
+  }
+
+  main > .section:not(.light, .highlight, .light-blue, .light-grey, .dark):has(.section-intro) {
+    padding: 60px 0;
+  }
+}
+
+/* profile card: a picture followed by a name, role and contact line (built in scripts.js) */
+main .default-content-wrapper .profile-card {
+  max-width: 389px;
+  margin-top: 40px;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px 0 rgb(0 0 0 / 8%);
+}
+
+main .default-content-wrapper .profile-card p:has(picture) {
+  margin: 0;
+}
+
+main .default-content-wrapper .profile-card img {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+main .default-content-wrapper .profile-card-body {
+  padding: 24px;
+}
+
+main .default-content-wrapper .profile-card-body h3 {
+  margin: 0 0 6px;
+  color: rgb(26 26 46);
+  font-family: "Source Serif 4", serif;
+  font-size: 21.6px;
+  font-weight: 600;
+  line-height: 30.24px;
+}
+
+main .default-content-wrapper .profile-card-body p {
+  margin: 0;
+  color: rgb(85 85 85);
+  font-family: Inter, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
+  font-size: 15.2px;
+  line-height: 25.84px;
+}
+
+main .default-content-wrapper .profile-card-body .profile-card-contact {
+  margin-top: 19px;
+  color: rgb(0 93 255);
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
 .container {
   width: 100%;
 }

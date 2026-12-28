@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.gspann.com/services/data-analytics",
   "path": "services/data-analytics",
-  "timestamp": "2026-12-28T04:34:35.739Z",
+  "timestamp": "2026-12-28T04:37:31.011Z",
   "title": "Data Governance Consulting and Analytics Services | GSPANN",
   "template": "service-detail",
   "blocks": [
@@ -15,5 +15,5 @@
     "cards-stats",
     "cards-resources"
   ],
-  "importScript": "07e021688797"
+  "importScript": "bedc87dca599"
 }

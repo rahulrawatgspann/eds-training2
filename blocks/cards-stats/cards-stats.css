@@ -78,6 +78,39 @@ main .section > .cards-stats-wrapper {
   line-height: 19.2px;
 }
 
+/* optional case-study link: the whole card is the click target */
+.cards-stats .cards-stats-card.has-link {
+  position: relative;
+}
+
+.cards-stats .cards-stats-card.has-link:hover,
+.cards-stats .cards-stats-card.has-link:focus-within {
+  box-shadow: 0 8px 30px 0 rgb(0 91 251 / 12%);
+}
+
+.cards-stats .cards-stats-cta {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--cards-stats-accent-color);
+  font-family: var(--cards-stats-font-family);
+  font-size: 12.8px;
+  font-weight: 600;
+  line-height: 20.48px;
+  text-decoration: none;
+}
+
+.cards-stats .cards-stats-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+
+.cards-stats .cards-stats-cta:hover {
+  color: var(--cards-stats-accent-color);
+  text-decoration: none;
+}
+
 @media (width >= 900px) {
   main .section > .cards-stats-wrapper {
     max-width: 1296px;

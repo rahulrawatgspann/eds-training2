@@ -110,6 +110,60 @@ export function decorateButtons(main) {
 }
 
 /**
+ * Groups a picture-only paragraph that is directly followed by a heading,
+ * plus the plain paragraphs after that heading, into a profile card.
+ * @param {Element} main The main element
+ */
+function decorateProfileCards(main) {
+  main.querySelectorAll('.default-content-wrapper > p > picture').forEach((picture) => {
+    const p = picture.parentElement;
+    const heading = p.nextElementSibling;
+    if (p.textContent.trim() || p.children.length !== 1) return;
+    if (!heading || !/^H[3-6]$/.test(heading.tagName)) return;
+
+    const card = document.createElement('div');
+    card.className = 'profile-card';
+    const body = document.createElement('div');
+    body.className = 'profile-card-body';
+    p.before(card);
+    card.append(p, body);
+    body.append(heading);
+    let next = card.nextElementSibling;
+    while (next && next.tagName === 'P' && !next.querySelector('picture')) {
+      const following = next.nextElementSibling;
+      body.append(next);
+      next = following;
+    }
+    // the line after the role (e.g. "Get In Touch →") is the contact line
+    const lines = body.querySelectorAll('p');
+    if (lines.length > 1) lines[lines.length - 1].classList.add('profile-card-contact');
+  });
+}
+
+/**
+ * Tags a section intro: a short label paragraph that opens a default content
+ * wrapper, the h2 right after it, and an optional plain subtitle paragraph.
+ * Classes (not sibling selectors) keep the styling working in the editor.
+ * @param {Element} main The main element
+ */
+function decorateSectionIntros(main) {
+  main.querySelectorAll('.default-content-wrapper').forEach((wrapper) => {
+    const label = wrapper.firstElementChild;
+    const title = label && label.nextElementSibling;
+    if (!label || label.tagName !== 'P' || !title || title.tagName !== 'H2') return;
+    if (label.querySelector('picture, a') || !label.textContent.trim()) return;
+
+    wrapper.classList.add('section-intro');
+    label.classList.add('section-eyebrow');
+    title.classList.add('section-title');
+    const subtitle = title.nextElementSibling;
+    if (subtitle && subtitle.tagName === 'P' && !subtitle.querySelector('picture, a')) {
+      subtitle.classList.add('section-subtitle');
+    }
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -120,6 +174,8 @@ export function decorateMain(main) {
   decorateSections(main);
   decorateBlocks(main);
   decorateButtons(main);
+  decorateSectionIntros(main);
+  decorateProfileCards(main);
 }
 
 /**

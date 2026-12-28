@@ -55,11 +55,22 @@ export default function decorate(block) {
       splitValue(valueEl);
       li.append(valueEl);
     }
+    // an optional link (e.g. "Read Case Study →") makes the whole card clickable
+    const linkEl = rest.length ? rest[rest.length - 1].querySelector('a[href]') : null;
+    if (linkEl) {
+      rest.pop();
+      li.classList.add('has-link');
+    }
     if (rest.length) {
       const label = document.createElement('div');
       label.className = 'cards-stats-label';
       label.append(...rest);
       li.append(label);
+    }
+    if (linkEl) {
+      linkEl.classList.remove('button', 'primary', 'secondary');
+      linkEl.className = 'cards-stats-cta';
+      li.append(linkEl);
     }
     ul.append(li);
   });
