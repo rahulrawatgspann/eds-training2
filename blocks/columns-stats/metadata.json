@@ -1,0 +1,19 @@
+{
+  "variantName": "columns-stats",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "stat value + text"
+  },
+  "contentPattern": "One row with one column per statistic (four on the homepage). Each column cell holds the stat value as a heading or first paragraph (e.g. '20+', '65+', '2B USD', '98%') followed by a descriptive paragraph. The block splits the value into number and suffix so the suffix can be styled smaller, and draws a short accent rule above each stat.",
+  "options": [],
+  "memberVariantIds": [
+    "v_eb59dd475f23"
+  ],
+  "usage": "Use for a row of key figures / company statistics with a short explanation under each number.",
+  "reuseGuidance": "Reuse for any numbers band. Put the figure first in each column (heading preferred) and the explanation in the following paragraph."
+}

@@ -1,0 +1,246 @@
+/* cta-subscribe: closing CTA band with newsletter card (values from source #contact) */
+
+/* full-bleed band: the block carries its own gradient so the white text stays legible */
+main .section .cta-subscribe-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.cta-subscribe {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+  padding: 32px 0;
+  border-color: currentcolor;
+  background-image: linear-gradient(135deg, rgb(20 27 65) 0%, rgb(30 39 73) 100%);
+  color: rgb(26 26 46);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+.cta-subscribe .cta-subscribe-content,
+.cta-subscribe .cta-subscribe-panel {
+  margin: 0 12px;
+  text-align: center;
+}
+
+/* call to action column */
+.cta-subscribe .cta-subscribe-content h2 {
+  margin: 0 0 16px;
+  color: rgb(255 255 255);
+  font-family: "Source Serif 4", serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 37.5px;
+  letter-spacing: -0.3px;
+}
+
+.cta-subscribe .cta-subscribe-content p {
+  margin: 0;
+  color: rgb(255 255 255 / 70%);
+  font-size: 18px;
+  line-height: 28.8px;
+}
+
+main .cta-subscribe .cta-subscribe-content a:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  margin: 0;
+  padding: 14px 32px;
+  border: 0 none;
+  border-radius: 8px;
+  background-color: rgb(0 93 255);
+  box-shadow: rgb(0 93 255 / 25%) 0 4px 14px 0;
+  color: rgb(255 255 255);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 25.6px;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+main .cta-subscribe .cta-subscribe-content a:any-link:hover {
+  background-color: rgb(0 72 204);
+  box-shadow: rgb(0 93 255 / 35%) 0 6px 20px 0;
+  color: rgb(255 255 255);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+/* newsletter card */
+.cta-subscribe .cta-subscribe-panel {
+  box-sizing: border-box;
+  padding: 40px;
+  border-radius: 16px;
+  background-color: rgb(255 255 255 / 5%);
+}
+
+.cta-subscribe .cta-subscribe-intro h3 {
+  margin: 0 0 16px;
+  color: rgb(255 255 255);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 33.6px;
+}
+
+.cta-subscribe .cta-subscribe-intro p {
+  margin: 0 0 24px;
+  color: rgb(255 255 255 / 80%);
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+.cta-subscribe .cta-subscribe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.cta-subscribe .cta-subscribe-field-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cta-subscribe .cta-subscribe-form input {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 8px;
+  background-color: rgb(255 255 255 / 10%);
+  color: rgb(255 255 255);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 25.6px;
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), outline-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cta-subscribe .cta-subscribe-form input::placeholder {
+  color: rgb(255 255 255 / 80%);
+  opacity: 1;
+}
+
+.cta-subscribe .cta-subscribe-submit {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 12px 24px;
+  border: 0 none;
+  border-radius: 8px;
+  background-color: rgb(0 93 255);
+  color: rgb(255 255 255);
+  font-family: inherit;
+  font-size: 14.4px;
+  font-weight: 500;
+  line-height: 23.04px;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), outline-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cta-subscribe .cta-subscribe-submit:hover {
+  background-color: rgb(0 72 204);
+}
+
+.cta-subscribe .cta-subscribe-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.cta-subscribe .cta-subscribe-note p {
+  margin: 0;
+  color: rgb(255 255 255 / 60%);
+  font-size: 14px;
+  line-height: 22.4px;
+}
+
+/* paragraph holding the CTA link (placed last to keep specificity ascending) */
+.cta-subscribe .cta-subscribe-content p:has(a:any-link) {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .cta-subscribe .cta-subscribe-content a:any-link,
+  .cta-subscribe .cta-subscribe-form input,
+  .cta-subscribe .cta-subscribe-submit {
+    transition: none;
+  }
+
+  main .cta-subscribe .cta-subscribe-content a:any-link:hover {
+    transform: none;
+  }
+}
+
+@media (width >= 900px) {
+  .cta-subscribe {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 0;
+  }
+
+  .cta-subscribe .cta-subscribe-content,
+  .cta-subscribe .cta-subscribe-panel {
+    text-align: start;
+  }
+
+  .cta-subscribe .cta-subscribe-content {
+    flex: 0 1 600px;
+    min-width: 0;
+    margin: 0 0 0 max(24px, calc((100% - 1232px) / 2));
+  }
+
+  .cta-subscribe .cta-subscribe-content h2 {
+    font-size: 34px;
+    line-height: 42.5px;
+    letter-spacing: -0.34px;
+  }
+
+  .cta-subscribe .cta-subscribe-panel {
+    flex: 0 0 480px;
+    margin: 0 max(24px, calc((100% - 1232px) / 2)) 0 0;
+  }
+
+  .cta-subscribe .cta-subscribe-intro h3 {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .cta-subscribe .cta-subscribe-intro p {
+    line-height: 27.2px;
+  }
+
+  .cta-subscribe .cta-subscribe-form {
+    flex-direction: row;
+  }
+
+  .cta-subscribe .cta-subscribe-form input {
+    font-size: 14.4px;
+    line-height: 23.04px;
+  }
+
+  .cta-subscribe .cta-subscribe-note p {
+    line-height: 23.8px;
+  }
+
+  .cta-subscribe .cta-subscribe-content p:has(a:any-link) {
+    justify-content: flex-start;
+  }
+}

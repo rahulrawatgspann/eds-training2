@@ -1,0 +1,25 @@
+{
+  "variantName": "cards-feature",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text"
+  },
+  "contentPattern": "Two-column grid of feature cards. Default: each card row has a single body cell with a heading and a descriptive paragraph (no image). Light option: each card row has an image cell, then a body cell with heading, short description and a trailing link-only paragraph (e.g. 'Explore Retail Solutions').",
+  "options": [
+    {
+      "class": "light",
+      "label": "Light"
+    }
+  ],
+  "memberVariantIds": [
+    "v_1744c137f7b0",
+    "v_752249e0e90a"
+  ],
+  "usage": "Use for two-up capability/feature tiles (heading + paragraph). Use the light option for industry cards with a top image and an Explore link.",
+  "reuseGuidance": "Reuse for two-column feature or industry grids. For three-up article teasers with category tags use cards-article; for compact icon service links use cards-service."
+}

@@ -1,1 +1,265 @@
 /* add global styles that can be loaded post LCP here */
+
+/*
+ * GSPANN homepage section styles (index/vishal/gspann-home).
+ * Only sections authored with these section-metadata styles are affected:
+ * lavender, light-gradient, dark, brand-gradient. Values from www.gspann.com.
+ *
+ * Editor-safe: positional rules use a wildcard child (`> :nth-child(n)`), which
+ * matches the element on the published page and its .prosemirror-editor wrapper
+ * in the WYSIWYG canvas; text rules rely on inheritance or descendant selectors.
+ * Each rule is scoped to a different section style, so selectors never compete;
+ * no-descending-specificity only compares selector shapes across sections.
+ */
+
+/* stylelint-disable no-descending-specificity */
+
+/* Webinar banner: lavender band, text left, speaker right */
+main .section.lavender {
+  margin: 0;
+  padding: 32px 0 20px;
+  background-color: rgb(236 233 252);
+  color: rgb(26 26 46);
+}
+
+main .section.lavender .default-content-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px 40px;
+  align-items: center;
+}
+
+main .section.lavender .default-content-wrapper p {
+  margin: 0;
+}
+
+/* eyebrow */
+main .section.lavender .default-content-wrapper > :first-child {
+  font-size: 12.48px;
+  font-weight: 700;
+  letter-spacing: 1.248px;
+  text-transform: uppercase;
+  color: rgb(162 28 175);
+}
+
+main .section.lavender .default-content-wrapper h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: rgb(30 27 58);
+}
+
+/* "Watch Now" and "See our AI Work" buttons */
+main .section.lavender .default-content-wrapper p:has(a) a,
+main .section.dark .default-content-wrapper:last-child a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12.8px 30.4px;
+  border-radius: 6px;
+  background-color: rgb(0 93 255);
+  color: rgb(255 255 255);
+  font-size: 15.2px;
+  font-weight: 600;
+  line-height: 24.32px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+main .section.lavender .default-content-wrapper p:has(a) a:hover,
+main .section.dark .default-content-wrapper:last-child a:hover {
+  background-color: rgb(0 72 204);
+  color: rgb(255 255 255);
+}
+
+main .section.lavender .default-content-wrapper p:has(a) {
+  margin-top: 8px;
+}
+
+/* speaker photo, name and role */
+main .section.lavender .default-content-wrapper p:has(picture) {
+  margin-top: 16px;
+}
+
+main .section.lavender .default-content-wrapper p:has(picture) img {
+  display: block;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+main .section.lavender .default-content-wrapper > :nth-child(5) {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: rgb(30 27 58);
+}
+
+main .section.lavender .default-content-wrapper > :nth-child(6) {
+  max-width: 280px;
+  font-size: 13.12px;
+  line-height: 1.45;
+  color: rgb(90 90 110);
+}
+
+@media (width >= 900px) {
+  main .section.lavender .default-content-wrapper {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto auto 1fr;
+  }
+
+  main .section.lavender .default-content-wrapper > :nth-child(-n + 3) {
+    grid-column: 1;
+  }
+
+  main .section.lavender .default-content-wrapper h2 {
+    font-size: 35.2px;
+  }
+
+  main .section.lavender .default-content-wrapper > :nth-child(4) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: center;
+    margin: 0;
+  }
+
+  main .section.lavender .default-content-wrapper > :nth-child(5),
+  main .section.lavender .default-content-wrapper > :nth-child(6) {
+    grid-column: 2;
+    justify-self: center;
+    text-align: center;
+  }
+
+  main .section.lavender .default-content-wrapper > :nth-child(5) {
+    grid-row: 3;
+  }
+
+  main .section.lavender .default-content-wrapper > :nth-child(6) {
+    grid-row: 4;
+    align-self: start;
+  }
+}
+
+/* Partners: dark gradient band, white centred statement, white logos */
+main .section.light-gradient {
+  --cards-logo-filter: brightness(0) invert(1);
+  --cards-logo-opacity: 0.8;
+
+  margin: 0;
+  padding: 32px 0;
+  background-image: linear-gradient(135deg, rgb(15 18 46) 0%, rgb(20 27 65) 100%);
+  color: rgb(255 255 255);
+}
+
+main .section.light-gradient .default-content-wrapper p {
+  max-width: 1000px;
+  margin: 0 auto 32px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: rgb(255 255 255);
+}
+
+@media (width >= 769px) {
+  main .section.light-gradient {
+    padding: 40px 0;
+  }
+
+  main .section.light-gradient .default-content-wrapper p {
+    margin-bottom: 50px;
+    font-size: 40px;
+  }
+}
+
+/* Agentic AI: dark navy band */
+main .section.dark {
+  --cards-logo-filter: brightness(0) invert(1);
+  --cards-logo-opacity: 0.8;
+
+  margin: 0;
+  padding: 48px 0;
+  background-color: rgb(20 27 65);
+  color: rgb(255 255 255);
+}
+
+/* eyebrow with gradient text */
+main .section.dark .default-content-wrapper:first-child > :first-child {
+  display: inline-block;
+  margin: 0 0 12px;
+  background-image: linear-gradient(135deg, rgb(106 28 204) 0%, rgb(183 31 169) 30%, rgb(233 30 99) 70%, rgb(188 19 31) 100%);
+  background-clip: text;
+  color: rgb(233 30 99);
+  font-size: 14.4px;
+  font-weight: 600;
+  letter-spacing: 1.44px;
+  text-transform: uppercase;
+  -webkit-text-fill-color: transparent;
+}
+
+main .section.dark .default-content-wrapper:first-child h2 {
+  margin-top: 0;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: rgb(255 255 255);
+}
+
+main .section.dark .default-content-wrapper:first-child > :last-child {
+  max-width: 800px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 70%);
+}
+
+/* stats inside the dark band read white */
+main .section.dark .columns-stats h3,
+main .section.dark .columns-stats a:any-link,
+main .section.dark .columns-stats a:hover {
+  color: rgb(255 255 255);
+}
+
+main .section.dark .columns-stats p {
+  color: rgb(255 255 255 / 65%);
+}
+
+/* "See our AI Work" centred */
+main .section.dark .default-content-wrapper:last-child {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+}
+
+main .section.dark .default-content-wrapper:last-child p {
+  margin: 0;
+}
+
+@media (width >= 900px) {
+  main .section.dark {
+    padding: 80px 0;
+  }
+
+  main .section.dark .default-content-wrapper:first-child > :last-child {
+    font-size: 20px;
+  }
+}
+
+/* Contact band: the cta-subscribe block draws the gradient; remove the gap */
+main .section.brand-gradient {
+  margin: 0;
+  padding: 0;
+  background-image: linear-gradient(135deg, rgb(20 27 65) 0%, rgb(30 39 73) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .section.lavender .default-content-wrapper p:has(a) a,
+  main .section.dark .default-content-wrapper:last-child a {
+    transition: none;
+  }
+}
+
+/* stylelint-enable no-descending-specificity */

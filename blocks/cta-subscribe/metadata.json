@@ -1,0 +1,19 @@
+{
+  "variantName": "cta-subscribe",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + button + field"
+  },
+  "contentPattern": "Closing call-to-action band with two parts. Rows (one per field): 1) CTA content - heading ('Ready to transform your business?'), supporting text and a button link ('Schedule a Consultation'); 2) newsletter panel heading and intro ('Stay Informed', 'Get the latest insights delivered to your inbox'); 3) email field placeholder; 4) submit button label; 5) privacy note; 6) optional form endpoint link. The block builds an accessible email form from rows 3-6.",
+  "options": [],
+  "memberVariantIds": [
+    "v_29b68e28eea2"
+  ],
+  "usage": "Use at the bottom of landing pages for a consultation CTA next to a newsletter sign-up panel.",
+  "reuseGuidance": "Reuse wherever a CTA and an email subscribe form appear together. Without an endpoint link the form does not post; it dispatches a bubbling 'cta-subscribe:submit' event with the email so an integration can handle it."
+}

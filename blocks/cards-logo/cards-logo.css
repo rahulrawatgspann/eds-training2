@@ -1,0 +1,144 @@
+/* source: .partners-marquee / .partners-track / .partner-logo */
+.cards-logo {
+  --cards-logo-gap: 24px;
+  --cards-logo-max-width: 80px;
+
+  position: relative;
+  width: 100%;
+  height: 80px;
+  overflow: hidden;
+}
+
+.cards-logo .cards-logo-track {
+  display: flex;
+  gap: var(--cards-logo-gap);
+  width: max-content;
+}
+
+.cards-logo ul,
+.cards-logo .cards-logo-copy {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--cards-logo-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-logo li,
+.cards-logo .cards-logo-item {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+}
+
+.cards-logo .cards-logo-image,
+.cards-logo .cards-logo-image p {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  line-height: 0;
+}
+
+.cards-logo picture {
+  display: contents;
+}
+
+.cards-logo img {
+  display: block;
+  width: auto;
+  max-width: var(--cards-logo-max-width);
+  height: auto;
+  max-height: 32px;
+  object-fit: contain;
+
+  /* The source band is dark and shows logos as white silhouettes at 80%.
+     The site has no dark section style yet, so logos keep their own colours
+     unless a section style opts in by setting these properties, e.g.
+     --cards-logo-filter: brightness(0) invert(1); --cards-logo-opacity: 0.8; */
+  filter: var(--cards-logo-filter, none);
+  opacity: var(--cards-logo-opacity, 1);
+}
+
+/* names are kept for accessibility; logos carry the visual */
+.cards-logo .cards-logo-body {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cards-logo li:not(:has(.cards-logo-image)) .cards-logo-body {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
+
+/* seamless loop: trailing gap makes -50% exactly one logo set + one gap */
+.cards-logo.is-marquee .cards-logo-track {
+  padding-inline-end: var(--cards-logo-gap);
+}
+
+@keyframes cards-logo-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cards-logo.is-marquee .cards-logo-track {
+    animation: cards-logo-scroll 50s linear infinite;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+
+  .cards-logo.is-marquee:hover .cards-logo-track {
+    animation-play-state: paused;
+  }
+}
+
+/* reduced motion: one static, wrapping row with every logo visible */
+@media (prefers-reduced-motion: reduce) {
+  .cards-logo.is-marquee {
+    height: auto;
+    overflow: visible;
+  }
+
+  .cards-logo.is-marquee .cards-logo-track {
+    width: auto;
+    padding-inline-end: 0;
+  }
+
+  .cards-logo.is-marquee ul {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cards-logo.is-marquee .cards-logo-copy {
+    display: none;
+  }
+}
+
+@media (width > 480px) {
+  .cards-logo {
+    --cards-logo-gap: 40px;
+    --cards-logo-max-width: 100px;
+  }
+}
+
+@media (width > 768px) {
+  .cards-logo {
+    --cards-logo-gap: 60px;
+    --cards-logo-max-width: 120px;
+  }
+}
