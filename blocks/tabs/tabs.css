@@ -1,0 +1,80 @@
+.tabs .tabs-tab-list {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  border-bottom: 1px solid #dadada;
+  overscroll-behavior-x: contain;
+}
+
+.tabs .tabs-tab {
+  appearance: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--text-color);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
+}
+
+.tabs .tabs-tab:hover,
+.tabs .tabs-tab:focus-visible {
+  background: var(--light-color);
+}
+
+.tabs .tabs-tab:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+.tabs .tabs-tab[aria-selected='true'] {
+  border-bottom-color: var(--link-color);
+  color: var(--link-color);
+}
+
+.tabs .tabs-panel {
+  padding: 1.5rem 0;
+}
+
+.tabs .tabs-panel[hidden] {
+  display: none;
+}
+
+.tabs .tabs-panel-layout {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tabs .tabs-panel-copy {
+  min-width: 0;
+}
+
+.tabs .tabs-panel-heading :first-child {
+  margin-top: 0;
+}
+
+.tabs .tabs-panel-description :last-child {
+  margin-bottom: 0;
+}
+
+.tabs .tabs-panel-image[hidden] {
+  display: none;
+}
+
+.tabs .tabs-panel-image img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+@media (width >= 900px) {
+  .tabs .tabs-panel-layout {
+    align-items: center;
+    gap: 3rem;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+}
