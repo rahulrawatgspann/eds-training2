@@ -1,4 +1,5 @@
 import {
+  buildBlock,
   loadHeader,
   loadFooter,
   decorateIcons,
@@ -59,13 +60,56 @@ async function loadFonts() {
   }
 }
 
+/* ---------- Auto block: tabbed page navigation ---------- */
+
+// TODO: replace with your real paths.
+const SUPPLIER_BASE_PATH = '/index/vishal';
+const SUPPLIER_TABS = [
+  { label: 'Moderna supplier page', url: '/index/vishal' },
+  { label: 'Supplier FAQ', url: '/index/vishal-faq' },
+  { label: 'AEM things', url: '/index/vishal-aem' },
+];
+
+/**
+ * Builds the tabbed-page-navigation block with the same structure
+ * that getTabEntries() reads: label div, link div, <hr> between tabs.
+ */
+function buildTabsBlock() {
+  const elems = [];
+
+  SUPPLIER_TABS.forEach((tab, index) => {
+    if (index > 0) elems.push(document.createElement('hr'));
+
+    const labelEl = document.createElement('div');
+    labelEl.textContent = tab.label;
+
+    const linkEl = document.createElement('div');
+    const a = document.createElement('a');
+    a.href = tab.url;
+    a.textContent = tab.url;
+    linkEl.append(a);
+
+    elems.push(labelEl, linkEl);
+  });
+
+  // One row, one cell; the cell holds the label/link/hr elements directly.
+  return buildBlock('tabbed-page-navigation', [[{ elems }]]);
+}
+
 /**
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
-function buildAutoBlocks() {
+function buildAutoBlocks(main) {
   try {
-    // TODO: add auto block, if needed
+    const isSupplierPage = window.location.pathname.startsWith(SUPPLIER_BASE_PATH);
+    const alreadyAuthored = main.querySelector('.tabbed-page-navigation');
+
+    if (isSupplierPage && !alreadyAuthored) {
+      const section = document.createElement('div');
+      section.append(buildTabsBlock());
+      main.prepend(section);
+    }
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
