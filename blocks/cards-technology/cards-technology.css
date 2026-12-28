@@ -120,6 +120,9 @@ main .section > .cards-technology-wrapper {
   justify-content: center;
   gap: 0;
   margin-top: 8px;
+
+  /* the touch padding below the dot overlaps the card padding, as on the source */
+  margin-bottom: -8px;
 }
 
 /* The visible dot is 8px; transparent padding clipped from the background

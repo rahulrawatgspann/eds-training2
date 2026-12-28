@@ -7,7 +7,8 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
  */
 function splitValue(el) {
   if (el.children.length) return;
-  const match = el.textContent.trim().match(/^([^\d]*[\d.,]+)\s*(.*)$/);
+  // the number runs up to the last digit, so ranges like "90 to 7 %" keep "90 to 7" together
+  const match = el.textContent.trim().match(/^(\D*\d.*\d|\D*\d)\s*(\D*)$/);
   if (!match) return;
   const [, number, suffix] = match;
   el.textContent = '';

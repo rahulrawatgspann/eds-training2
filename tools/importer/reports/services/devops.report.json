@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.gspann.com/services/devops",
+  "path": "services/devops",
+  "timestamp": "2026-12-28T06:23:46.746Z",
+  "title": "DevOps Managed Services | CI/CD, SRE and Cloud | GSPANN",
+  "template": "service-detail",
+  "blocks": [
+    "anchor-nav",
+    "hero-service",
+    "cards-services",
+    "carousel-service",
+    "cards-technology",
+    "email-signup",
+    "cards-stats",
+    "cards-resources"
+  ],
+  "importScript": "e04ec5b6a5d8"
+}

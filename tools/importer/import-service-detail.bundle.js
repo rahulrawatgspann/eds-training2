@@ -624,6 +624,8 @@ var CustomImportScript = (() => {
         "div.ch2",
         ".skip-to-main",
         "section.key-takeaways-section.sr-only",
+        // hidden search-engine summaries (e.g. section.ai-summary-section) never shown on the page
+        'section.sr-only[aria-hidden="true"]',
         "div.mobile-menu-overlay",
         "div.mobile-menu-backdrop",
         "script",

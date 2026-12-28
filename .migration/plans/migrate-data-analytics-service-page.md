@@ -1,55 +1,60 @@
-# Migrate the Data & Analytics Service Page
+# Migrate the DevOps Service Page
 
-Migrate https://www.gspann.com/services/data-analytics into the project and make it match the original page in the preview. The page is in the existing **service-detail** page type, so it reuses that type's import setup and blocks you already have. No new layout is needed.
+Migrate https://www.gspann.com/services/devops into the project and make it match the original page in the preview. The site plan already puts this page in the **service-detail** page type, so it reuses the same import setup and blocks as the Application Services and Data & Analytics pages. No new layout or block is expected.
+
+**Status:** the plan is ready to run, but I can't start while planning mode is on. Switch to Execute mode and I'll begin with the first checklist item.
 
 ## What we know already
 
-- **Page type:** service-detail. Its import setup and section mapping are built and proven on the Application Services & Modernization page.
-- **Sections on the page, all built with blocks you already have:**
-  - Hero with background image, heading, text and button (hero-service)
-  - Blue section anchor bar (anchor-nav)
-  - Capability tiles (cards-services)
-  - Capability slides with arrows (carousel-service)
-  - Technology categories with partner logos (cards-technology). You chose to reuse this block rather than the stats cards style.
-  - Impact numbers (cards-stats)
-  - Related resource cards (cards-resources)
-  - Email signup band (email-signup)
-  - Plain text: section labels, headings, the contact banner and the expert contact
-- **Header and footer:** already migrated and shared by every page.
-- **Known risk:** the technology section shows the AWS and Google Analytics logos. On the Application Services page those two logo files were too large, so they failed the preview check. Smaller copies are ready locally, but replacing them in AEM Assets is still waiting for your go-ahead.
-
-## Decisions made
-
-- Technology category cards use the existing **Technology cards** block.
-- The optional integrations add-on stays off for now.
+- **Page type:** service-detail, which already has an import setup. It has been used on two pages, most recently Data & Analytics, which matched its original page height within 10px.
+- **Sections on the page, all with existing blocks:**
+  - Blue section anchor bar: Capabilities, Platforms, Impact, Insights, Contact (anchor-nav)
+  - Hero with background image, heading, text and "Talk to an Expert" button (hero-service)
+  - 7 capability tiles with "Learn More" links (cards-services)
+  - Capability slides with arrows, key capabilities list and two numbers (carousel-service)
+  - 7 technology categories with partner logos (cards-technology)
+  - Dark email signup band (email-signup)
+  - 4 impact numbers; three link to a case study and "18+ Years" has no link (cards-stats, which now supports optional links)
+  - Insight cards with arrows (cards-resources)
+  - Leadership card for Amit Kumar (shared profile-card styling)
+- **Header and footer:** already migrated and shared.
+- **Small differences from the pages done so far:**
+  - **Logo sliders:** each technology category shows a few logos with small page dots under them, so the original pages through the logos. I'll check whether the original hides some logos until the dots are clicked. If it does, I'll make sure every logo is imported and the card shows them the same way.
+  - **Some categories have only one or two logos,** for example AI and AIOps. The card must still look right.
+  - **Stat number suffixes vary:** "80 %", "90 to 7 %" and "18 + Years".
 
 ## Approach
 
-1. **Record the block choice.** Note in the site plan that the technology category cards on this page (and on /services/quality-engineering, which uses the same layout) are Technology cards.
-2. **Check the import mapping.** Confirm the service-detail mapping covers every section on this page, especially the logo grid where the same logo can appear in several categories. Adjust the import setup only if something is missing.
-3. **Import the page.** Import only this page with the existing service-detail importer. The other 25 pages of this type are left alone.
-4. **Check the content.** Compare the imported page with the source: every section, heading, logo, number and link is present and in order, and images are stored locally.
-5. **Compare the preview with the original.** Fix block styling only where this page's content differs from the Application Services page, for example more logo categories or different counts. The header and footer stay as they are.
-6. **Report back.** Say what was imported, what was fixed, and which logos need the AEM Assets replacement.
+1. **Add the page to the import list.** Add /services/devops to the service-detail URL list and run only this page.
+2. **Import the page.** Use the existing service-detail importer. The other service pages are left as they are.
+3. **Check the content.** Compare the imported page with the original: all sections, the 7 capability tiles, every partner logo in all 7 categories, the 4 numbers and their links, the insight cards and the leadership card. Images are referenced from the source image service, as on the other service pages.
+4. **Fix the importer only if something is missed.** The most likely gap is logos hidden behind the page dots. Any fix must keep the two migrated pages' output unchanged.
+5. **Compare the preview with the original** at desktop (1440px) and mobile (375px), section by section. Fix styling only where this page differs, such as the logo dots, short categories or stat suffixes. Re-check the two migrated service pages after any shared change.
+6. **Check quality.** The header, footer and anchor bar render, and lint passes on any changed code.
+7. **Report back.** Say what was imported and fixed, which surfaces changed (local only), and list any SVG logos over Edge Delivery's 40 KB limit. Those would block a later AEM Author preview and would need your explicit go-ahead to replace in AEM Assets.
 
 ## Out of scope (needs your explicit request)
 
-- Uploading or changing anything on AEM Author or AEM Assets, including the AWS and Google Analytics logo replacement.
+- Creating or changing this page or any logos on AEM Author or AEM Assets.
 - Previewing or publishing on Edge Delivery.
 - Committing or pushing code.
-- Migrating the other service, industry or solution pages.
+- Migrating other service, industry or solution pages.
+- The pending AWS and Datadog logo replacement for the Application Services page.
 
 ## Checklist
 
-- [ ] Record in the site plan that the data-analytics and quality-engineering technology category cards are Technology cards
-- [ ] Check that the service-detail import mapping covers every section of /services/data-analytics
-- [ ] Update the importer only if a section or the logo grid is missed
-- [ ] Import /services/data-analytics only (leave other service-detail pages untouched)
-- [ ] Check the imported content: all sections, logos, numbers and links present; images local
-- [ ] Compare the preview with the original page section by section
-- [ ] Fix block styling differences found on this page
-- [ ] Confirm the header, footer and anchor bar render correctly on this page
-- [ ] Run lint on any changed block code
-- [ ] Report the results, the surfaces changed (local only), and the pending logo replacement in AEM Assets
+- [ ] Add /services/devops to the service-detail import list and a single-page run list
+- [ ] Import /services/devops only
+- [ ] Check the imported content: 7 capability tiles, carousel slides, all logos in 7 technology categories, 4 numbers with 3 case study links, insight cards, leadership card
+- [ ] Check whether the original's technology cards hide logos behind page dots, and confirm every logo is imported
+- [ ] Update the importer only if content is missed, keeping the two migrated pages' output unchanged
+- [ ] Compare the preview with the original at 1440px, section by section
+- [ ] Compare the preview with the original at 375px
+- [ ] Fix styling differences found on this page (logo dots, short categories, stat suffixes)
+- [ ] Re-check the Application Services and Data & Analytics pages after any shared change
+- [ ] Confirm the header, footer and anchor bar render on this page
+- [ ] Run lint on any changed code
+- [ ] List any SVG logos on this page over the 40 KB preview limit
+- [ ] Report results and surfaces changed (local only)
 
 Execution requires Execute mode.
