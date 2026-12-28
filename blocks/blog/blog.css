@@ -1,5 +1,76 @@
+.blog-wrapper .blog-list {
+  align-items: stretch;
+}
+
 .blog-wrapper .blog-post {
-  padding: 1.5rem;
+  position: relative;
+  min-height: 18rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border-top: 4px solid #0f172a;
+  background: #fff;
+}
+
+.blog-wrapper .blog-post-featured {
+  min-height: 28rem;
+  color: #fff;
+  border: 0;
+  background:
+    linear-gradient(135deg, rgb(15 23 42 / 96%), rgb(30 41 59 / 88%)),
+    #0f172a;
+}
+
+.blog-wrapper .blog-post-featured::after {
+  position: absolute;
+  right: clamp(1.5rem, 4vw, 3.5rem);
+  bottom: clamp(1.5rem, 4vw, 3.5rem);
+  width: 5rem;
+  height: 5rem;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 50%;
+  content: "";
+}
+
+.blog-wrapper .blog-post-secondary {
+  border-right: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+  border-left: 1px solid #cbd5e1;
+  background: #f8fafc;
+}
+
+.blog-wrapper .blog-post-title {
+  max-width: 16ch;
+  color: #0f172a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+  line-height: 0.98;
+}
+
+.blog-wrapper .blog-post-featured .blog-post-title {
+  color: #fff;
+  font-size: clamp(2.25rem, 5vw, 4.75rem);
+}
+
+.blog-wrapper .blog-post-secondary .blog-post-title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.blog-wrapper .blog-post-date {
+  color: #b45309;
+}
+
+.blog-wrapper .blog-post-featured .blog-post-date {
+  color: #fcd34d;
+}
+
+.blog-wrapper .blog-post-description {
+  max-width: 52ch;
+  color: #475569;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.0625rem;
+}
+
+.blog-wrapper .blog-post-featured .blog-post-description {
+  color: #e2e8f0;
 }
 
 .blog-wrapper .blog-post-description p {
@@ -12,6 +83,16 @@
 
 .blog-wrapper .blog-post-description p:last-child {
   margin-bottom: 0;
+}
+
+.blog-wrapper .blog-post-link {
+  color: #0f172a;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.blog-wrapper .blog-post-featured .blog-post-link {
+  color: #fff;
 }
 
 .blog-wrapper .blog-post-link::after {
