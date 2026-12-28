@@ -1,0 +1,17 @@
+.training-page-main {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.training-page-tabs,
+.training-page-spotlight,
+.training-page-carousel,
+.training-page-articles,
+.training-page-faq {
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+
+.training-page-faq {
+  padding-bottom: 24px;
+}
