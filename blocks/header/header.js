@@ -3,6 +3,8 @@ import { loadFragment } from '../fragment/fragment.js';
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
+// a pointer that can hover (mouse, trackpad): desktop dropdowns open on hover
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
 
 function closeOnEscape(e) {
   if (e.code === 'Escape') {
@@ -40,7 +42,7 @@ function closeOnFocusLost(e) {
 
 function openOnKeydown(e) {
   const focused = document.activeElement;
-  const isNavDrop = focused.className === 'nav-drop';
+  const isNavDrop = focused.classList.contains('nav-drop');
   if (isNavDrop && (e.code === 'Enter' || e.code === 'Space')) {
     const dropExpanded = focused.getAttribute('aria-expanded') === 'true';
     // eslint-disable-next-line no-use-before-define
@@ -109,6 +111,122 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
 }
 
 /**
+ * Opens a desktop dropdown while the pointer is over its nav item (click and keyboard still work).
+ * @param {Element} navSections The nav sections container
+ */
+function enableHoverDropdowns(navSections) {
+  navSections.querySelectorAll('.nav-drop').forEach((drop) => {
+    let closeTimer;
+    drop.addEventListener('mouseenter', () => {
+      if (!isDesktop.matches) return;
+      clearTimeout(closeTimer);
+      toggleAllNavSections(navSections);
+      drop.setAttribute('aria-expanded', 'true');
+    });
+    drop.addEventListener('mouseleave', () => {
+      if (!isDesktop.matches) return;
+      closeTimer = setTimeout(() => drop.setAttribute('aria-expanded', 'false'), 150);
+    });
+  });
+}
+
+const SEARCH_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
+
+/**
+ * Turns the nav tools section into a search button and search dialog when it holds search
+ * content: a placeholder paragraph, optional heading + quick links list, optional hint paragraph.
+ * Typing filters the quick links; Enter opens the first one still shown.
+ * @param {Element} navTools The nav tools section
+ */
+function decorateSearch(navTools) {
+  const wrapper = navTools?.querySelector('.default-content-wrapper');
+  const list = wrapper?.querySelector('ul');
+  const paragraphs = wrapper
+    ? [...wrapper.querySelectorAll('p')].filter((p) => !p.querySelector('a'))
+    : [];
+  if (!wrapper || !list || !paragraphs.length) return;
+  const placeholder = paragraphs[0].textContent.trim();
+  const hint = paragraphs.length > 1 ? paragraphs[paragraphs.length - 1] : null;
+  const heading = wrapper.querySelector('h1, h2, h3, h4, h5, h6');
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'nav-search-dialog';
+  dialog.setAttribute('aria-label', 'Search');
+
+  const bar = document.createElement('div');
+  bar.className = 'nav-search-bar';
+  bar.innerHTML = SEARCH_ICON;
+  const input = document.createElement('input');
+  input.type = 'search';
+  input.placeholder = placeholder;
+  input.setAttribute('aria-label', placeholder || 'Search');
+  const esc = document.createElement('button');
+  esc.type = 'button';
+  esc.className = 'nav-search-close';
+  esc.textContent = 'ESC';
+  esc.setAttribute('aria-label', 'Close search');
+  esc.addEventListener('click', () => dialog.close());
+  bar.append(input, esc);
+
+  const body = document.createElement('div');
+  body.className = 'nav-search-body';
+  if (heading) {
+    const title = document.createElement('p');
+    title.className = 'nav-search-title';
+    title.textContent = heading.textContent;
+    body.append(title);
+  }
+  list.className = 'nav-search-links';
+  body.append(list);
+  if (hint) {
+    hint.className = 'nav-search-hint';
+    body.append(hint);
+  }
+  dialog.append(bar, body);
+
+  const links = [...list.querySelectorAll('li')];
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    links.forEach((li) => {
+      li.hidden = q.length > 1 && !li.textContent.toLowerCase().includes(q);
+    });
+  });
+  input.addEventListener('keydown', (e) => {
+    // a search input clears itself on Escape; close the dialog instead (source: Esc closes)
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      dialog.close();
+      return;
+    }
+    if (e.key !== 'Enter') return;
+    const first = links.find((li) => !li.hidden)?.querySelector('a');
+    if (first) window.location.href = first.href;
+  });
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'nav-search-button';
+  button.setAttribute('aria-label', 'Search');
+  button.title = 'Search (Ctrl+K)';
+  button.innerHTML = SEARCH_ICON;
+  const open = () => {
+    if (!dialog.open) dialog.showModal();
+    input.focus();
+  };
+  button.addEventListener('click', open);
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      open();
+    }
+  });
+
+  wrapper.replaceChildren(button);
+  navTools.append(dialog);
+}
+
+/**
  * loads and decorates the header, mainly the nav
  * @param {Element} block The header block element
  */
@@ -140,8 +258,13 @@ export default async function decorate(block) {
   const navSections = nav.querySelector('.nav-sections');
   if (navSections) {
     navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
+      // class hooks so styles don't depend on the list's direct-child structure
+      navSection.classList.add('nav-item');
+      navSection.parentElement.classList.add('nav-list');
       if (navSection.querySelector('ul')) navSection.classList.add('nav-drop');
-      navSection.addEventListener('click', () => {
+      navSection.addEventListener('click', (e) => {
+        // with a mouse the dropdown follows hover; clicking a menu link must not toggle it
+        if (canHover.matches && (navSection.getAttribute('aria-expanded') === 'true' || e.target.closest('a'))) return;
         if (isDesktop.matches) {
           const expanded = navSection.getAttribute('aria-expanded') === 'true';
           toggleAllNavSections(navSections);
@@ -149,7 +272,10 @@ export default async function decorate(block) {
         }
       });
     });
+    enableHoverDropdowns(navSections);
   }
+
+  decorateSearch(nav.querySelector('.nav-tools'));
 
   // hamburger for mobile
   const hamburger = document.createElement('div');
