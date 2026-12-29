@@ -247,6 +247,16 @@ var CustomImportScript = (() => {
         imageCell = frag;
       }
       const nodes = [];
+      if (!imageCell) {
+        const use = card.querySelector("svg use");
+        const ref = use && (use.getAttribute("href") || use.getAttribute("xlink:href") || "");
+        const iconId = ref.startsWith("#icon-") ? ref.slice(6).replace(/[^a-z0-9-]/gi, "").toLowerCase() : "";
+        if (iconId) {
+          const p = document.createElement("p");
+          p.textContent = `:gspann-${iconId}:`;
+          nodes.push(p);
+        }
+      }
       const titleEl = card.querySelector(".service-title, h3, h2, h4");
       const title = titleEl ? titleEl.textContent.trim() : "";
       if (title) {

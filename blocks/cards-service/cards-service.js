@@ -29,6 +29,60 @@ function decorateLink(li, body) {
   li.append(link);
 }
 
+const ICON_TEXT = /^:([a-z0-9-]+):$/;
+
+/**
+ * Move an authored icon (first paragraph holding only an icon, or `:icon-name:` notation
+ * the pipeline has not converted yet) out of the text into its own icon slot.
+ * @param {Element} li tile
+ * @param {Element} body card body cell
+ */
+function extractIcon(li, body) {
+  if (li.querySelector('.cards-service-icon')) return;
+  const first = body.querySelector('p');
+  if (!first) return;
+  let icon = null;
+  const text = first.textContent.trim();
+  if (first.children.length === 1 && first.querySelector('.icon') && !text) {
+    icon = first.querySelector('.icon');
+  } else if (!first.children.length && ICON_TEXT.test(text)) {
+    const [, name] = text.match(ICON_TEXT);
+    icon = document.createElement('span');
+    icon.className = `icon icon-${name}`;
+  }
+  if (!icon) return;
+  const slot = document.createElement('div');
+  slot.className = 'cards-service-icon';
+  slot.append(icon);
+  first.remove();
+  li.prepend(slot);
+}
+
+/**
+ * Inline project SVG icons so they follow the tile's CSS colour (source: currentColor strokes,
+ * purple, blue on hover). Same-origin /icons/*.svg only, parsed as SVG (no scripts run).
+ * @param {Element} slot icon slot
+ */
+async function inlineIcon(slot) {
+  const icon = slot.querySelector('.icon');
+  const name = [...(icon?.classList || [])].find((c) => c.startsWith('icon-'))?.slice(5);
+  if (!name || !/^[a-z0-9-]+$/.test(name)) return;
+  try {
+    const resp = await fetch(`${window.hlx?.codeBasePath || ''}/icons/${name}.svg`);
+    if (!resp.ok) return;
+    const doc = new DOMParser().parseFromString(await resp.text(), 'image/svg+xml');
+    const svg = doc.documentElement;
+    if (svg.nodeName !== 'svg') return;
+    svg.querySelectorAll('script, foreignObject').forEach((n) => n.remove());
+    svg.removeAttribute('color');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    icon.replaceChildren(document.importNode(svg, true));
+  } catch (e) {
+    // keep the plain icon when the SVG can't be loaded
+  }
+}
+
 /**
  * Scroll-in reveal per tile (source: animate-ready / animate-in, fade + 30px rise, 0.6s ease).
  * Tiles stay visible without IntersectionObserver, if JS fails or under reduced motion.
@@ -70,6 +124,7 @@ export default function decorate(block) {
 
     const body = li.querySelector('.cards-service-body');
     if (body) {
+      extractIcon(li, body);
       body.querySelector('h1, h2, h3, h4, h5, h6')?.classList.add('cards-service-title');
       decorateLink(li, body);
     }
@@ -85,5 +140,8 @@ export default function decorate(block) {
   });
 
   block.replaceChildren(ul);
+  ul.querySelectorAll('.cards-service-icon').forEach((slot) => {
+    if (slot.querySelector('.icon') && !slot.querySelector('picture')) inlineIcon(slot);
+  });
   setupReveal([...ul.children]);
 }

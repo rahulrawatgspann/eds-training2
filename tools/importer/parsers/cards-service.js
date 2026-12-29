@@ -7,7 +7,8 @@
  * Model (_cards-service.json, cards-service-card): image (reference), text (richtext)
  * One row per a.service-card: [icon/image, text (h3 title, optional description, link)].
  * Source icons are inline SVG sprite references (<use href="#icon-...">) with no image URL,
- * so the image cell is only filled when the tile carries a real <img>.
+ * so the image cell is only filled when the tile carries a real <img>; otherwise the sprite icon
+ * becomes an icon (/icons/gspann-<name>.svg) in the first paragraph of the text cell.
  */
 const ORIGIN = 'https://www.gspann.com';
 
@@ -45,6 +46,18 @@ export default function parse(element, { document }) {
 
     // Text cell
     const nodes = [];
+    // Sprite icon (<use href="#icon-data-analytics">) → project icon /icons/gspann-data-analytics.svg,
+    // authored as icon notation in the first paragraph of the text.
+    if (!imageCell) {
+      const use = card.querySelector('svg use');
+      const ref = use && (use.getAttribute('href') || use.getAttribute('xlink:href') || '');
+      const iconId = ref.startsWith('#icon-') ? ref.slice(6).replace(/[^a-z0-9-]/gi, '').toLowerCase() : '';
+      if (iconId) {
+        const p = document.createElement('p');
+        p.textContent = `:gspann-${iconId}:`;
+        nodes.push(p);
+      }
+    }
     const titleEl = card.querySelector('.service-title, h3, h2, h4');
     const title = titleEl ? titleEl.textContent.trim() : '';
     if (title) {

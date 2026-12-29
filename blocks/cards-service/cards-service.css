@@ -67,6 +67,7 @@ main .cards-service a.cards-service-link:hover .cards-service-icon {
 .cards-service .cards-service-icon img,
 .cards-service .cards-service-icon .icon,
 .cards-service .cards-service-icon svg {
+  display: inline-block;
   width: 32px;
   height: 32px;
 }
