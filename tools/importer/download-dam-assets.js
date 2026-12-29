@@ -36,10 +36,18 @@ async function main() {
     });
   });
   let ok = 0; let kept = 0; let failed = 0;
-  for (const [to, from] of assets) {
+
+  // Downloads one asset into the local DAM folder; files already there are kept.
+  const download = async (to, from) => {
     const file = path.join(ROOT, 'content', to);
-    if (!file.startsWith(path.join(ROOT, 'content', DAM_ROOT))) { failed += 1; continue; }
-    if (fs.existsSync(file) && fs.statSync(file).size > 0) { kept += 1; continue; }
+    if (!file.startsWith(path.join(ROOT, 'content', DAM_ROOT))) {
+      failed += 1;
+      return;
+    }
+    if (fs.existsSync(file) && fs.statSync(file).size > 0) {
+      kept += 1;
+      return;
+    }
     try {
       const res = await fetch(from, { headers: { 'User-Agent': 'Mozilla/5.0 (asset migration)' } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -52,8 +60,17 @@ async function main() {
       failed += 1;
       console.error(`✗ ${from} -> ${to}: ${e.message}`);
     }
-  }
-  console.log(JSON.stringify({ assets: assets.size, downloaded: ok, kept, failed }));
+  };
+
+  // one download at a time, in order
+  await [...assets].reduce(
+    (previous, [to, from]) => previous.then(() => download(to, from)),
+    Promise.resolve(),
+  );
+
+  console.log(JSON.stringify({
+    assets: assets.size, downloaded: ok, kept, failed,
+  }));
   if (failed) process.exitCode = 1;
 }
 
