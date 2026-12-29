@@ -1,0 +1,34 @@
+{
+  "variantName": "cards-insights",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + heading + text",
+    "purpose": "Insight / resource teaser cards (case studies, white papers) in a 3-up grid"
+  },
+  "contentPattern": {
+    "structure": "Each card: image | tag (e.g. CASE STUDY) | rich text with heading, teaser and Read More link"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_eee361b535d3"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.gspann.com/services/digital-commerce",
+        "instanceId": "44444a4fbe9b",
+        "instanceIds": [
+          "44444a4fbe9b"
+        ],
+        "screenshot": ".pages/www_gspann_com_services_digital-commerce--427d7648/blocks/44444a4fbe9b.jpg"
+      }
+    ],
+    "reuseCount": 1
+  },
+  "reuseGuidance": "Use for article, case study or white paper teasers with an image and type tag."
+}

@@ -1,0 +1,34 @@
+{
+  "variantName": "cards-services",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + button",
+    "purpose": "Text-only service cards in a 3-column grid"
+  },
+  "contentPattern": {
+    "structure": "Each card: one rich text cell with heading, description and Learn More link"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_54effd5990a9"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.gspann.com/services/digital-commerce",
+        "instanceId": "28b6725a0988",
+        "instanceIds": [
+          "28b6725a0988"
+        ],
+        "screenshot": ".pages/www_gspann_com_services_digital-commerce--427d7648/blocks/28b6725a0988.jpg"
+      }
+    ],
+    "reuseCount": 1
+  },
+  "reuseGuidance": "Use for service/offering lists without images."
+}

@@ -1,0 +1,153 @@
+/* Email signup bar: an email field and a submit button on one bordered row.
+ * Values come from the source capture (computed styles + screenshots).
+ * The dark gradient band behind the block is the section style (page-owned):
+ * the base rules give readable dark-on-light field colours, and the source
+ * light-on-dark field look is restored by `.email-signup-on-dark`, which the
+ * block JS sets only when a dark background is actually painted behind it. */
+
+.email-signup {
+  max-width: 700px;
+  margin: 0 auto;
+  border-color: currentcolor;
+  color: rgb(26 26 46);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25.6px;
+  text-align: center;
+}
+
+.email-signup .email-signup-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  margin: 0;
+  border: 1px solid rgb(26 26 46 / 28%);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.email-signup .email-signup-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.email-signup .email-signup-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 0;
+  background-color: rgb(26 26 46 / 5%);
+  color: rgb(26 26 46);
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25.6px;
+  text-align: start;
+  outline: none;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.email-signup .email-signup-input::placeholder {
+  color: rgb(26 26 46 / 60%);
+  opacity: 1;
+}
+
+.email-signup .email-signup-input:focus {
+  background-color: rgb(26 26 46 / 8%);
+}
+
+/* Keyboard focus indicator (source relies on the background shift alone). */
+.email-signup .email-signup-input:focus-visible {
+  outline: 2px solid rgb(26 26 46);
+  outline-offset: -2px;
+}
+
+/* Source look: light field on a dark band (e.g. the dark-gradient section). */
+.email-signup.email-signup-on-dark .email-signup-form {
+  border-color: rgb(255 255 255 / 28%);
+}
+
+.email-signup.email-signup-on-dark .email-signup-input {
+  background-color: rgb(255 255 255 / 5%);
+  color: rgb(255 255 255);
+}
+
+.email-signup.email-signup-on-dark .email-signup-input::placeholder {
+  color: rgb(255 255 255 / 60%);
+}
+
+.email-signup.email-signup-on-dark .email-signup-input:focus {
+  background-color: rgb(255 255 255 / 8%);
+}
+
+.email-signup.email-signup-on-dark .email-signup-input:focus-visible {
+  outline-color: rgb(255 255 255);
+}
+
+.email-signup .email-signup-button {
+  flex: 0 0 auto;
+  display: block;
+  margin: 0;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 0 0 8px 8px;
+
+  /* Light look (no dark band): filled source navy so the button reads on white. */
+  background-color: rgb(15 18 46);
+  color: rgb(255 255 255);
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 25.6px;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    outline 0.3s ease;
+}
+
+/* Source look on a dark band: white button with navy label. */
+.email-signup.email-signup-on-dark .email-signup-button {
+  background-color: rgb(255 255 255);
+  color: rgb(15 18 46);
+}
+
+@media (width >= 900px) {
+  .email-signup .email-signup-form {
+    flex-direction: row;
+  }
+
+  .email-signup .email-signup-input {
+    padding: 20px 24px;
+  }
+
+  /* Source button box is 171px wide (Inter 600 label + 40px side padding);
+   * a fixed basis keeps that width when Inter falls back to a wider face,
+   * and flex centring keeps a wider fallback label centred. */
+  .email-signup .email-signup-button {
+    display: flex;
+    flex: 0 0 171px;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 40px;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email-signup .email-signup-input,
+  .email-signup .email-signup-button {
+    transition: none;
+  }
+}

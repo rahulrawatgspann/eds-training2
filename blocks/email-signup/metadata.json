@@ -1,0 +1,34 @@
+{
+  "variantName": "email-signup",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "field + button",
+    "purpose": "Inline email capture bar: email field and submit button"
+  },
+  "contentPattern": {
+    "structure": "Rows: placeholder text | button label | submit target link (receives ?email=)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_537b477f985d"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.gspann.com/services/digital-commerce",
+        "instanceId": "f2ef94d2c429",
+        "instanceIds": [
+          "f2ef94d2c429"
+        ],
+        "screenshot": ".pages/www_gspann_com_services_digital-commerce--427d7648/blocks/f2ef94d2c429.jpg"
+      }
+    ],
+    "reuseCount": 1
+  },
+  "reuseGuidance": "Use for newsletter / get-started email capture CTAs."
+}

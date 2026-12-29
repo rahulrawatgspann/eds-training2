@@ -1,0 +1,34 @@
+{
+  "variantName": "carousel-services",
+  "baseBlock": "carousel",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "button + heading + text + list + link + image",
+    "purpose": "Capability slider with prev/next arrows and dot indicators; each slide has heading, text, Key Capabilities list, stats and an image"
+  },
+  "contentPattern": {
+    "structure": "Each slide: image | rich text (heading, description, Key Capabilities heading + list) | stats rich text (list items, bold figure then label)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_90ae767d58bb"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.gspann.com/services/digital-commerce",
+        "instanceId": "3751370e7c68",
+        "instanceIds": [
+          "3751370e7c68"
+        ],
+        "screenshot": ".pages/www_gspann_com_services_digital-commerce--427d7648/blocks/3751370e7c68.jpg"
+      }
+    ],
+    "reuseCount": 1
+  },
+  "reuseGuidance": "Use for one-slide-per-capability showcases with supporting stats."
+}

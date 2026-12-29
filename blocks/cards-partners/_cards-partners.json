@@ -1,0 +1,97 @@
+{
+  "definitions": [
+    {
+      "title": "Cards Partners",
+      "id": "cards-partners",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Cards Partners",
+              "filter": "cards-partners"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Cards Partners Category",
+      "id": "cards-partners-category",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Cards Partners Category",
+              "model": "cards-partners-category"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Cards Partners Logo",
+      "id": "cards-partners-logo",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Cards Partners Logo",
+              "model": "cards-partners-logo"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "cards-partners-category",
+      "fields": [
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "text",
+          "label": "Category heading and description",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "cards-partners-logo",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Logo",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "label": "Logo Alt",
+          "value": ""
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "link",
+          "label": "Link (optional)"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "cards-partners",
+      "components": [
+        "cards-partners-category",
+        "cards-partners-logo"
+      ]
+    }
+  ]
+}

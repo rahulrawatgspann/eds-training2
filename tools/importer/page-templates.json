@@ -1,0 +1,232 @@
+{
+  "metadata": {
+    "projectType": "xwalk"
+  },
+  "templates": [
+    {
+      "name": "service-landing",
+      "urls": [
+        "https://www.gspann.com/services/digital-commerce"
+      ],
+      "description": "Service landing page with sub-navigation, hero banner, capability card grid with carousel detail, partner logo cards, email signup band, stat tiles, insights card slider and contact profile",
+      "blocks": [
+        {
+          "name": "hero-service",
+          "instances": [
+            "section.service-hero"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/services/digital-commerce": [
+              "#main-content > section.service-hero.no-gradient"
+            ]
+          }
+        },
+        {
+          "name": "cards-services",
+          "instances": [
+            "div.capabilities-flat-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/services/digital-commerce": [
+              "#services > div > div.capabilities-flat-grid"
+            ]
+          }
+        },
+        {
+          "name": "carousel-services",
+          "instances": [
+            "div.capability-carousel"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/services/digital-commerce": [
+              "#services > div > div.capability-carousel"
+            ]
+          }
+        },
+        {
+          "name": "cards-partners",
+          "instances": [
+            "div.platforms-categories-wrapper"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/services/digital-commerce": [
+              "#platforms > div > div.platforms-categories-wrapper"
+            ]
+          }
+        },
+        {
+          "name": "email-signup",
+          "instances": [
+            "section.cta-banner div.cta-banner-form-wrapper"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/services/digital-commerce": [
+              "#approach > div > div > div"
+            ]
+          }
+        },
+        {
+          "name": "cards-stats",
+          "instances": [
+            "div.impact-metrics-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/services/digital-commerce": [
+              "#results > div > div.impact-metrics-grid"
+            ]
+          }
+        },
+        {
+          "name": "cards-insights",
+          "instances": [
+            "div.rc-track"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/services/digital-commerce": [
+              "#insights > div > div.rc-track"
+            ]
+          }
+        },
+        {
+          "name": "cards-profile",
+          "instances": [
+            "div.leadership-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/services/digital-commerce": [
+              "#connect > div > div.leadership-grid"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "sub-nav",
+          "name": "sub-navigation",
+          "selector": [
+            "nav.secondary-nav"
+          ],
+          "style": "brand-gradient",
+          "blocks": [],
+          "defaultContent": [
+            "nav.secondary-nav h2.secondary-nav-title",
+            "nav.secondary-nav ul.anchor-menu"
+          ]
+        },
+        {
+          "id": "hero",
+          "name": "hero",
+          "selector": [
+            "section.service-hero"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-service"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "capabilities",
+          "name": "capabilities",
+          "selector": [
+            "#services"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-services",
+            "carousel-services"
+          ],
+          "defaultContent": [
+            "#services div.section-header > span",
+            "#services div.section-header > h2",
+            "#services div.section-header > p"
+          ]
+        },
+        {
+          "id": "platforms",
+          "name": "technology-ecosystem",
+          "selector": [
+            "#platforms"
+          ],
+          "style": "light",
+          "blocks": [
+            "cards-partners"
+          ],
+          "defaultContent": [
+            "#platforms div.section-header > span",
+            "#platforms div.section-header > h2",
+            "#platforms div.section-header > p"
+          ]
+        },
+        {
+          "id": "cta",
+          "name": "cta-banner",
+          "selector": [
+            "section.cta-banner"
+          ],
+          "style": "dark-gradient",
+          "blocks": [
+            "email-signup"
+          ],
+          "defaultContent": [
+            "section.cta-banner h2.cta-banner-title",
+            "section.cta-banner p.cta-banner-subtitle"
+          ]
+        },
+        {
+          "id": "impact",
+          "name": "impact",
+          "selector": [
+            "#results"
+          ],
+          "style": "light",
+          "blocks": [
+            "cards-stats"
+          ],
+          "defaultContent": [
+            "#results div.section-header > span",
+            "#results div.section-header > h2",
+            "#results div.section-header > p"
+          ]
+        },
+        {
+          "id": "insights",
+          "name": "insights",
+          "selector": [
+            "#insights"
+          ],
+          "style": "light",
+          "blocks": [
+            "cards-insights"
+          ],
+          "defaultContent": [
+            "#insights div.rc-header"
+          ]
+        },
+        {
+          "id": "connect",
+          "name": "connect",
+          "selector": [
+            "#connect"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-profile"
+          ],
+          "defaultContent": [
+            "#connect div.section-header > span",
+            "#connect div.section-header > h2"
+          ]
+        }
+      ],
+      "pageCleanup": {
+        "https://www.gspann.com/services/digital-commerce": [
+          "#ch2-dialog",
+          "div.mobile-menu-overlay",
+          "div.mobile-menu-backdrop",
+          "div.ch2-settings.ch2-settings-scan"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+/* carousel-services: capability slider (values from source computed styles) */
+
+main .section > .carousel-services-wrapper {
+  max-width: 1280px;
+  padding: 0 12px;
+}
+
+.carousel-services {
+  position: relative;
+  margin: 48px 0 0;
+  color: rgb(26 26 46);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25.6px;
+  border-color: currentcolor;
+}
+
+/* controls: prev arrow, dots, next arrow */
+.carousel-services .carousel-services-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.carousel-services .carousel-services-prev,
+.carousel-services .carousel-services-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid rgb(0 93 255);
+  border-radius: 50%;
+  background-color: rgb(255 255 255);
+  color: rgb(0 93 255);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.carousel-services .carousel-services-prev:hover,
+.carousel-services .carousel-services-next:hover {
+  background-color: rgb(0 93 255);
+  color: rgb(255 255 255);
+}
+
+.carousel-services .carousel-services-prev svg,
+.carousel-services .carousel-services-next svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+
+.carousel-services .carousel-services-indicators {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+
+.carousel-services .carousel-services-indicator button {
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background-color: rgb(229 231 235);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.carousel-services .carousel-services-indicator button:hover {
+  background-color: rgb(0 93 255);
+  opacity: 0.7;
+}
+
+.carousel-services .carousel-services-indicator button[aria-current='true'] {
+  width: 24px;
+  background-color: rgb(0 93 255);
+}
+
+
+/* slides track */
+.carousel-services .carousel-services-slides {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+/* slide card */
+.carousel-services .carousel-services-slide {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  background-color: rgb(240 244 248);
+}
+
+/* instant swap: only the active slide renders (JS adds .is-active) */
+.carousel-services .carousel-services-slide:not(.is-active) {
+  display: none;
+}
+
+.carousel-services .carousel-services-slide-content {
+  padding: 32px;
+}
+
+.carousel-services .carousel-services-slide-content h3 {
+  margin: 0 0 16px;
+  color: rgb(26 26 46);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 22.4px;
+  font-weight: 700;
+  line-height: 30.24px;
+}
+
+.carousel-services .carousel-services-slide-content h4 {
+  margin: 0 0 12px;
+  color: rgb(26 26 46);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 25.6px;
+}
+
+.carousel-services .carousel-services-slide-content p {
+  margin: 0 0 24px;
+  color: rgb(85 85 85);
+  font-size: 16px;
+  line-height: 28.8px;
+}
+
+.carousel-services .carousel-services-stats li {
+  min-width: 0;
+}
+
+/* Key Capabilities list */
+.carousel-services .carousel-services-slide-content ul:not(.carousel-services-stats) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carousel-services .carousel-services-slide-content ul:not(.carousel-services-stats) li {
+  position: relative;
+  padding-left: 20px;
+  color: rgb(85 85 85);
+  font-size: 15.2px;
+  line-height: 27.36px;
+}
+
+.carousel-services .carousel-services-slide-content ul:not(.carousel-services-stats) li::before {
+  content: '';
+  position: absolute;
+  top: 11px;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: rgb(85 85 85);
+}
+
+/* stats row */
+.carousel-services .carousel-services-stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid rgb(0 0 0 / 8%);
+}
+
+.carousel-services a.carousel-services-stat-link:any-link {
+  display: block;
+  border-color: currentcolor;
+  color: rgb(26 26 46);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.carousel-services a.carousel-services-stat-link:hover {
+  opacity: 0.8;
+  text-decoration: none;
+}
+
+
+.carousel-services .carousel-services-slide-content p.carousel-services-stat-value {
+  margin: 0 0 6px;
+  color: rgb(26 26 46);
+  font-size: 25.6px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.carousel-services .carousel-services-slide-content p.carousel-services-stat-label {
+  margin: 0;
+  color: rgb(85 85 85);
+  font-size: 12px;
+  line-height: 16.8px;
+}
+
+/* image */
+.carousel-services .carousel-services-slide-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 260px;
+  background-image: linear-gradient(135deg, rgb(0 93 255), rgb(0 71 204));
+  line-height: 0;
+}
+
+.carousel-services .carousel-services-slide-image p {
+  margin: 0;
+}
+
+.carousel-services .carousel-services-slide-image picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.carousel-services .carousel-services-slide-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-services .carousel-services-prev,
+  .carousel-services .carousel-services-next,
+  .carousel-services .carousel-services-indicator button,
+  .carousel-services a.carousel-services-stat-link:any-link {
+    transition: none;
+  }
+}
+
+@media (width >= 900px) {
+  main .section > .carousel-services-wrapper {
+    padding: 0 24px;
+  }
+
+  .carousel-services .carousel-services-slide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .carousel-services .carousel-services-slide-content {
+    min-width: 0;
+    padding: 48px;
+  }
+
+  .carousel-services .carousel-services-slide-content h3 {
+    font-size: 28px;
+    line-height: 39.2px;
+  }
+
+  .carousel-services .carousel-services-stats {
+    gap: 24px;
+  }
+
+  .carousel-services .carousel-services-slide-content p.carousel-services-stat-value {
+    font-size: 36px;
+    line-height: 36px;
+  }
+
+  .carousel-services .carousel-services-slide-content p.carousel-services-stat-label {
+    font-size: 13.6px;
+    line-height: 19.04px;
+  }
+
+  .carousel-services .carousel-services-slide-image {
+    height: auto;
+    min-height: 100%;
+  }
+}

@@ -1,0 +1,168 @@
+/* cards-profile: values from source computed styles (gspann.com .leadership-grid) */
+
+.cards-profile {
+  margin: 32px -12px 0;
+  color: rgb(26 26 46);
+  border-color: currentcolor;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+.cards-profile .cards-profile-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.cards-profile .cards-profile-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: rgb(255 255 255);
+  box-shadow: rgb(0 0 0 / 8%) 0 4px 12px 0;
+}
+
+/* headshot */
+.cards-profile .cards-profile-card-image {
+  line-height: 0;
+  height: 300px;
+  overflow: hidden;
+}
+
+.cards-profile .cards-profile-card-image p {
+  margin: 0;
+  height: 100%;
+}
+
+.cards-profile .cards-profile-card-image picture,
+.cards-profile .cards-profile-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* body: name, job title, contact link */
+.cards-profile .cards-profile-card-body {
+  padding: 24px;
+}
+
+.cards-profile .cards-profile-card-body h3 {
+  margin: 0 0 6px;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 21.6px;
+  font-weight: 600;
+  line-height: 29.16px;
+  color: rgb(26 26 46);
+}
+
+.cards-profile .cards-profile-card-body p {
+  margin: 0 0 20px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15.2px;
+  line-height: 24.32px;
+  color: rgb(85 85 85);
+}
+
+.cards-profile .cards-profile-card-body p.cards-profile-card-cta {
+  display: flex;
+  margin: 0;
+}
+
+main .cards-profile a.button:any-link,
+main .cards-profile a.cards-profile-card-link:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0 none;
+  border-radius: 0;
+  background-color: transparent;
+  color: rgb(0 93 255);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25.6px;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+}
+
+main .cards-profile a.button:any-link:hover,
+main .cards-profile a.cards-profile-card-link:any-link:hover {
+  color: rgb(0 93 255);
+  text-decoration: none;
+}
+
+.cards-profile .cards-profile-card-arrow {
+  display: inline-block;
+}
+
+/* hover: card lift + shadow, arrow nudge (source: .25s / .3s ease) */
+.cards-profile .cards-profile-card:hover {
+  box-shadow: rgb(0 0 0 / 12%) 0 12px 32px 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cards-profile .cards-profile-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .cards-profile .cards-profile-card:hover {
+    transform: translateY(-6px);
+  }
+
+  .cards-profile .cards-profile-card-arrow {
+    transition: transform 0.3s ease;
+  }
+
+  .cards-profile .cards-profile-card:hover .cards-profile-card-arrow {
+    transform: translateX(4px);
+  }
+
+  main .cards-profile a.cards-profile-card-link:any-link {
+    transition: gap 0.3s ease;
+  }
+}
+
+/* hover: link text-to-arrow gap grows 6px -> 10px */
+main .cards-profile a.cards-profile-card-link:any-link:hover {
+  gap: 10px;
+}
+
+@media (width >= 600px) {
+  .cards-profile .cards-profile-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  /* source grid is 1232px (vw - 48px) vs the 1136px section content box */
+  .cards-profile {
+    margin-inline: calc((100% - min(1232px, 100vw - 48px)) / 2);
+  }
+
+  .cards-profile .cards-profile-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .cards-profile .cards-profile-card-image {
+    height: 280px;
+  }
+
+  .cards-profile .cards-profile-card-body h3 {
+    line-height: 30.24px;
+  }
+
+  .cards-profile .cards-profile-card-body p {
+    line-height: 25.84px;
+  }
+}

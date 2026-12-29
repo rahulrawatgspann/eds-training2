@@ -1,0 +1,34 @@
+{
+  "variantName": "cards-profile",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "image + heading + text + button",
+    "purpose": "Contact/profile card with headshot, name, job title and Get In Touch link"
+  },
+  "contentPattern": {
+    "structure": "Each card: image | rich text with name heading, job title and contact link"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_ea48eb274775"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.gspann.com/services/digital-commerce",
+        "instanceId": "34e2efae2c69",
+        "instanceIds": [
+          "34e2efae2c69"
+        ],
+        "screenshot": ".pages/www_gspann_com_services_digital-commerce--427d7648/blocks/34e2efae2c69.jpg"
+      }
+    ],
+    "reuseCount": 1
+  },
+  "reuseGuidance": "Use for a \"talk to our team\" person card; one card per person."
+}

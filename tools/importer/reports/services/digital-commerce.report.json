@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.gspann.com/services/digital-commerce",
+  "path": "services/digital-commerce",
+  "timestamp": "2026-12-29T08:24:03.885Z",
+  "title": "Digital Commerce Solutions | SFCC, MACH & Composable | GSPANN",
+  "template": "service-landing",
+  "blocks": [
+    "hero-service",
+    "cards-services",
+    "carousel-services",
+    "cards-partners",
+    "email-signup",
+    "cards-stats",
+    "cards-insights",
+    "cards-profile"
+  ],
+  "importScript": "39b55230004b"
+}

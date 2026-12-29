@@ -1,0 +1,34 @@
+{
+  "variantName": "hero-service",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "image + heading + text + link",
+    "purpose": "Service landing hero: background image with heading, intro text and CTA button"
+  },
+  "contentPattern": {
+    "structure": "Image cell | rich text cell with heading, paragraph and CTA link"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_19d2d28bacea"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.gspann.com/services/digital-commerce",
+        "instanceId": "2888b822f9ba",
+        "instanceIds": [
+          "2888b822f9ba"
+        ],
+        "screenshot": ".pages/www_gspann_com_services_digital-commerce--427d7648/blocks/2888b822f9ba.jpg"
+      }
+    ],
+    "reuseCount": 1
+  },
+  "reuseGuidance": "Use for the top hero of a service landing page."
+}

@@ -1,0 +1,34 @@
+{
+  "variantName": "cards-partners",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + image + button",
+    "purpose": "Technology partner category cards, each with a paged grid of partner logos (4 per view, dot pagination)"
+  },
+  "contentPattern": {
+    "structure": "Flat list of items: a Category item (rich text heading + description) followed by Logo items (image, alt, optional link); logos group into the preceding category"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_003d75281f3d"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.gspann.com/services/digital-commerce",
+        "instanceId": "78d0cd354e0b",
+        "instanceIds": [
+          "78d0cd354e0b"
+        ],
+        "screenshot": ".pages/www_gspann_com_services_digital-commerce--427d7648/blocks/78d0cd354e0b.jpg"
+      }
+    ],
+    "reuseCount": 1
+  },
+  "reuseGuidance": "Use for grouped logo walls (partners, platforms, clients) per category."
+}

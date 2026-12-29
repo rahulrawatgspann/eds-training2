@@ -1,0 +1,34 @@
+{
+  "variantName": "cards-stats",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "text",
+    "purpose": "Row of stat tiles (figure, suffix, label)"
+  },
+  "contentPattern": {
+    "structure": "Each stat: value | suffix | label (e.g. 350 | + | Commerce Engineers)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_286427b6c0c1"
+  ],
+  "usage": {
+    "pagesUsing": [
+      {
+        "url": "https://www.gspann.com/services/digital-commerce",
+        "instanceId": "c173fd976b51",
+        "instanceIds": [
+          "c173fd976b51"
+        ],
+        "screenshot": ".pages/www_gspann_com_services_digital-commerce--427d7648/blocks/c173fd976b51.jpg"
+      }
+    ],
+    "reuseCount": 1
+  },
+  "reuseGuidance": "Use for KPI/number highlight rows."
+}

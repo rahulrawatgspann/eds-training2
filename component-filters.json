@@ -26,9 +26,46 @@
     ]
   },
   {
+    "id": "cards-insights",
+    "components": [
+      "cards-insights-card"
+    ]
+  },
+  {
+    "id": "cards-partners",
+    "components": [
+      "cards-partners-category",
+      "cards-partners-logo"
+    ]
+  },
+  {
+    "id": "cards-profile",
+    "components": [
+      "cards-profile-card"
+    ]
+  },
+  {
+    "id": "cards-services",
+    "components": [
+      "cards-services-card"
+    ]
+  },
+  {
+    "id": "cards-stats",
+    "components": [
+      "cards-stats-stat"
+    ]
+  },
+  {
     "id": "cards",
     "components": [
       "card"
+    ]
+  },
+  {
+    "id": "carousel-services",
+    "components": [
+      "carousel-services-slide"
     ]
   },
   {

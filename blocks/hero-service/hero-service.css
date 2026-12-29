@@ -1,0 +1,141 @@
+/* hero-service: full-bleed service hero (values from source computed styles) */
+
+main .section > .hero-service-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.hero-service {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 500px;
+  margin: 0;
+  padding: 100px 0 60px;
+  overflow: hidden;
+  border: 0 solid currentcolor;
+  background-image: linear-gradient(135deg, rgb(15 18 46) 0%, rgb(20 27 65) 100%);
+  color: rgb(26 26 46);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25.6px;
+}
+
+.hero-service .hero-service-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  line-height: 0;
+}
+
+.hero-service .hero-service-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-service .hero-service-media img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-service .hero-service-content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+.hero-service h1 {
+  max-width: 700px;
+  margin: 0 0 24px;
+  color: rgb(255 255 255);
+  font-family: "Source Serif 4", serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 32.2px;
+  letter-spacing: -0.56px;
+}
+
+.hero-service p {
+  max-width: 650px;
+  margin: 0;
+  color: rgb(255 255 255 / 90%);
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 25.6px;
+}
+
+/* CTA paragraph (authored as a standalone link) */
+.hero-service p:has(a) {
+  display: flex;
+  margin-top: 32px;
+}
+
+main .hero-service a:any-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 32px;
+  border: 0;
+  border-radius: 8px;
+  background-color: rgb(0 93 255);
+  box-shadow: rgb(0 93 255 / 25%) 0 4px 14px 0;
+  color: rgb(255 255 255);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 25.6px;
+  text-align: center;
+  text-decoration: none;
+}
+
+main .hero-service a:any-link:hover {
+  background-color: rgb(0 72 204);
+  box-shadow: rgb(0 93 255 / 35%) 0 6px 20px 0;
+  color: rgb(255 255 255);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main .hero-service a:any-link {
+    transition: all 0.3s ease;
+  }
+}
+
+@media (width >= 900px) {
+  .hero-service {
+    padding: 120px 0 80px;
+  }
+
+  .hero-service .hero-service-content {
+    padding: 0 24px;
+  }
+
+  .hero-service h1 {
+    font-size: 52px;
+    line-height: 59.8px;
+    letter-spacing: -1.04px;
+  }
+
+  .hero-service p {
+    font-size: 20px;
+    line-height: 32px;
+  }
+
+  main .hero-service a:any-link {
+    width: auto;
+    text-align: start;
+  }
+}
