@@ -708,7 +708,50 @@ var CustomImportScript = (() => {
     }
   }
 
+  // tools/importer/gspann-dam-images.json
+  var gspann_dam_images_default = {
+    folder: "/content/dam/eds-vishal/index/vishal/gspann-home",
+    source: "https://cdn.sanity.io/images/l19qdyr5/production/",
+    images: {
+      "c27aa2700c14b5a2b306e0b3c9b5d4bbf6c62519-1920x1080.png": "hero-background.png",
+      "6aa4e13dd9f12a4be72c9d3f3b3a0748eb71d67f-330x300.png": "speaker-praveen-chandra.png",
+      "2fe45e58995d11c750ba9d6a9d7c74ee8c7277e2-2560x1533.png": "partner-aws.png",
+      "9793cc4808deda6af453037e4711382aecd6aeb6-2560x546.png": "partner-microsoft.png",
+      "80092e20711967c04aa8fbeca0a816048c12179b-2484x390.png": "partner-google-cloud.png",
+      "25e3c06ee37a0e66bfa3fad5e42efddc8f69d2c6-1280x896.png": "partner-salesforce.png",
+      "f5ec01a0c00fb9f5b6945d78f0c786f3db026af2-2560x675.png": "partner-adobe.png",
+      "7402b851cd6394d4a8bcd9e9d4dfc67642393382-2168x498.png": "partner-algolia.png",
+      "feeaa1e7d453e825c9a9246a9c2680597c015b34-2179x695.png": "partner-commercetools.png",
+      "1492385a89b5118972710474b0370e64a4dfef55-2625x501.png": "partner-syndigo.png",
+      "05f7dbd1b3906f41b9ce5efb97fdc6b4cae0297d-1001x194.png": "partner-cloudinary.png",
+      "6341e44b26fe1f0d20b6b0607d4a56e202523dfe-1120x446.png": "partner-tricentis.png",
+      "3864068d072222e6264f1b8b502bdf86571a1793-600x400.jpg": "industry-retail-ecommerce.jpg",
+      "34f67dd5981685bb4e62c61fc139bbbea251b029-600x400.jpg": "industry-manufacturing.jpg",
+      "bc9ba0de2e0a237db4d76b2f47609ff586859457-600x400.jpg": "industry-financial-services.jpg",
+      "3f5a90652634509daaaac7fc482da294782894e7-600x400.jpg": "industry-distribution-logistics.jpg",
+      "0d505eb921e09d1069f35f6b99a538904e5d63af-2100x900.png": "insight-agentic-ai-manufacturing-data.png",
+      "0eb24196620901016bd967b369038b7da6cf048e-2100x900.jpg": "insight-ai-shelf-answer-engine.jpg",
+      "fee89351ade982215dcdf427e81f9659b559682e-2100x900.jpg": "insight-ai-knows-your-brand.jpg",
+      "4628a03bde112e166740cc068e860d299c97f306-2101x901.jpg": "insight-site-search-conversations.jpg",
+      "3996887e784fb170c7411d5fd05cdaff29fda969-2100x900.png": "insight-voice-of-customer-analytics.png"
+    }
+  };
+
   // tools/importer/import-homepage.js
+  function useDamImages(root) {
+    root.querySelectorAll("img[src]").forEach((img) => {
+      let file = "";
+      try {
+        const { href } = new URL(img.getAttribute("src"));
+        if (href.startsWith(gspann_dam_images_default.source)) file = href.slice(gspann_dam_images_default.source.length).split("?")[0];
+      } catch (e) {
+        return;
+      }
+      const name = gspann_dam_images_default.images[file];
+      if (name) img.setAttribute("src", `${gspann_dam_images_default.folder}/${name}`);
+      else if (file) console.warn(`Image not in gspann-dam-images.json, kept on the source CDN: ${file}`);
+    });
+  }
   var PAGE_TEMPLATE = {
     "name": "homepage",
     "urls": [
@@ -1055,10 +1098,12 @@ var CustomImportScript = (() => {
       WebImporter.rules.createMetadata(main, document);
       WebImporter.rules.transformBackgroundImages(main, document);
       WebImporter.rules.adjustImageUrls(main, url, params.originalURL);
+      useDamImages(main);
       params.fragments.forEach(({ element }) => {
         executeTransformers("afterTransform", element, payload, earlyTransformers);
         WebImporter.rules.transformBackgroundImages(element, document);
         WebImporter.rules.adjustImageUrls(element, url, params.originalURL);
+        useDamImages(element);
       });
       const override = PATH_OVERRIDES[pageKey(params.originalURL)];
       const rawPath = override || new URL(params.originalURL).pathname.replace(/\/$/, "").replace(/\.html?$/, "");

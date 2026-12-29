@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.gspann.com/",
   "path": "index/vishal/gspann-home",
-  "timestamp": "2026-12-29T05:03:35.986Z",
+  "timestamp": "2026-12-29T06:45:10.269Z",
   "title": "GSPANN Technologies | Digital Transformation & IT Consulting",
   "template": "homepage",
   "blocks": [
@@ -17,5 +17,5 @@
     "cards-article",
     "cta-subscribe"
   ],
-  "importScript": "4d578c085191"
+  "importScript": "814cec8da633"
 }

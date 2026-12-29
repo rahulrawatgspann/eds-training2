@@ -10,6 +10,23 @@ import cardsArticleParser from './parsers/cards-article.js';
 import ctaSubscribeParser from './parsers/cta-subscribe.js';
 import cleanupTransformer from './transformers/gspann-cleanup.js';
 import sectionsTransformer from './transformers/gspann-sections.js';
+import damImages from './gspann-dam-images.json';
+
+// Images are kept in AEM Assets (damImages.folder) instead of the source CDN: each known source
+// image is pointed at its copy there. Runs after adjustImageUrls, which would otherwise make the
+// DAM path absolute against the source site.
+function useDamImages(root) {
+  root.querySelectorAll('img[src]').forEach((img) => {
+    let file = '';
+    try {
+      const { href } = new URL(img.getAttribute('src'));
+      if (href.startsWith(damImages.source)) file = href.slice(damImages.source.length).split('?')[0];
+    } catch (e) { return; }
+    const name = damImages.images[file];
+    if (name) img.setAttribute('src', `${damImages.folder}/${name}`);
+    else if (file) console.warn(`Image not in gspann-dam-images.json, kept on the source CDN: ${file}`);
+  });
+}
 
 const PAGE_TEMPLATE = {
   "name": "homepage",
@@ -357,6 +374,7 @@ export default {
     WebImporter.rules.createMetadata(main, document);
     WebImporter.rules.transformBackgroundImages(main, document);
     WebImporter.rules.adjustImageUrls(main, url, params.originalURL);
+    useDamImages(main);
 
     // A fragment's nodes left `main` before afterTransform: finalize it the same way, without the
     // page-only section breaks and metadata.
@@ -364,6 +382,7 @@ export default {
       executeTransformers('afterTransform', element, payload, earlyTransformers);
       WebImporter.rules.transformBackgroundImages(element, document);
       WebImporter.rules.adjustImageUrls(element, url, params.originalURL);
+      useDamImages(element);
     });
 
     const override = PATH_OVERRIDES[pageKey(params.originalURL)];
