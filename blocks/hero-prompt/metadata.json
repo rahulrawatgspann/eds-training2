@@ -1,0 +1,19 @@
+{
+  "variantName": "hero-prompt",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "large",
+    "structure": "image + eyebrow + heading + text + prompt field"
+  },
+  "contentPattern": "Full-bleed homepage hero. Rows: 1) background image; 2) text - eyebrow paragraph ('ACCELERATING DIGITAL EXCELLENCE'), h1 headline, intro paragraph; 3) prompt field placeholder ('What can we get'); 4) optional link the prompt submits to as ?q=<query>. The block renders a rounded prompt input with a sparkle icon and a round arrow submit button.",
+  "options": [],
+  "memberVariantIds": [
+    "v_903b47a6ef8c"
+  ],
+  "usage": "Use for the homepage hero with a background image, headline and an AI-style prompt/search input.",
+  "reuseGuidance": "Reuse for any hero that needs a prompt or search field. Without an action link the field dispatches a bubbling 'hero-prompt:submit' event with the query instead of navigating."
+}

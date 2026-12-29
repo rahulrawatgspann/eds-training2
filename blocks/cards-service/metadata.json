@@ -1,0 +1,19 @@
+{
+  "variantName": "cards-service",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + heading"
+  },
+  "contentPattern": "Four-column grid of service tiles. Each card row: an icon image cell, then a body cell with the service name as a heading and a link paragraph to the service page. The link becomes a round arrow affordance and makes the whole tile clickable.",
+  "options": [],
+  "memberVariantIds": [
+    "v_b5fe6be96a09"
+  ],
+  "usage": "Use for service or capability navigation tiles with an icon, a title and an arrow link (e.g. Data & Analytics, Digital Commerce).",
+  "reuseGuidance": "Reuse for compact icon + title link grids. Put the destination URL in the card text as a link; its label is kept for screen readers only."
+}

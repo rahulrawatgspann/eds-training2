@@ -1,0 +1,246 @@
+{
+  "metadata": {
+    "projectType": "xwalk"
+  },
+  "templates": [
+    {
+      "name": "homepage",
+      "urls": [
+        "https://www.gspann.com/"
+      ],
+      "description": "Landing page with prompt hero, service and feature card grids, stats row, article teasers, partner logos and closing subscribe call to action",
+      "blocks": [
+        {
+          "name": "hero-prompt",
+          "instances": [
+            "section.hero-section"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/": [
+              "#main-content > section.hero-section > div.hero-background"
+            ]
+          }
+        },
+        {
+          "name": "columns-stats",
+          "instances": [
+            "section.metrics-section div.metrics-grid",
+            "section.agentic-ai-section div.agentic-stats-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/": [
+              "#impact > div > div.metrics-grid",
+              "#main-content > section.agentic-ai-section > div > div.agentic-ai-stats > div.agentic-stats-grid"
+            ]
+          }
+        },
+        {
+          "name": "cards-logo",
+          "instances": [
+            "section.partners div.partners-marquee"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/": [
+              "#main-content > section.webinar-banner",
+              "#main-content > section.partners > div > div > div.partners-marquee"
+            ]
+          }
+        },
+        {
+          "name": "cards-service",
+          "instances": [
+            "section#services div.services-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/": [
+              "#services > div > div.services-grid"
+            ]
+          }
+        },
+        {
+          "name": "cards-feature",
+          "instances": [
+            "section.agentic-ai-section div.agentic-ai-grid",
+            "section.industries-section div.industries-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/": [
+              "#main-content > section.agentic-ai-section > div > div.agentic-ai-grid",
+              "#main-content > section.industries-section > div > div.industries-grid"
+            ]
+          }
+        },
+        {
+          "name": "cards-article",
+          "instances": [
+            "section.insights div.rc-track"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/": [
+              "#insights > div > div.resource-carousel-inline > div.rc-track"
+            ]
+          }
+        },
+        {
+          "name": "cta-subscribe",
+          "instances": [
+            "section.contact-section"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/": [
+              "#contact"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "hero",
+          "name": "Hero",
+          "selector": [
+            "#main-content > section.hero-section"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-prompt"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "webinar-banner",
+          "name": "Webinar banner",
+          "selector": [
+            "#main-content > section.webinar-banner"
+          ],
+          "style": "lavender",
+          "blocks": [],
+          "defaultContent": [
+            "section.webinar-banner .webinar-tag",
+            "section.webinar-banner .webinar-title",
+            "section.webinar-banner .webinar-cta",
+            "section.webinar-banner .webinar-speaker-photo",
+            "section.webinar-banner .webinar-speaker-name",
+            "section.webinar-banner .webinar-speaker-title"
+          ]
+        },
+        {
+          "id": "impact",
+          "name": "Our impact",
+          "selector": [
+            "#impact",
+            "section.metrics-section"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-stats"
+          ],
+          "defaultContent": [
+            "#impact > div > div.section-header > span",
+            "#impact > div > div.section-header > h2",
+            "#impact > div > div.section-header > p"
+          ]
+        },
+        {
+          "id": "partners",
+          "name": "Partners",
+          "selector": [
+            "#main-content > section.partners"
+          ],
+          "style": "light-gradient",
+          "blocks": [
+            "cards-logo"
+          ],
+          "defaultContent": [
+            "#main-content > section.partners > div > div > div.partners-text"
+          ]
+        },
+        {
+          "id": "services",
+          "name": "Services",
+          "selector": [
+            "#services"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-service"
+          ],
+          "defaultContent": [
+            "#services > div > div.section-header > span",
+            "#services > div > div.section-header > h2",
+            "#services > div > div.section-header > p"
+          ]
+        },
+        {
+          "id": "agentic-ai",
+          "name": "Agentic AI",
+          "selector": [
+            "#main-content > section.agentic-ai-section"
+          ],
+          "style": "dark",
+          "blocks": [
+            "cards-feature",
+            "columns-stats"
+          ],
+          "defaultContent": [
+            "#main-content > section.agentic-ai-section > div > div.agentic-ai-header > span",
+            "#main-content > section.agentic-ai-section > div > div.agentic-ai-header > h2",
+            "#main-content > section.agentic-ai-section > div > div.agentic-ai-header > p",
+            "#main-content > section.agentic-ai-section > div > div.agentic-ai-stats > div.agentic-stats-cta-wrap"
+          ]
+        },
+        {
+          "id": "industries",
+          "name": "Industries",
+          "selector": [
+            "#main-content > section.industries-section"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-feature"
+          ],
+          "defaultContent": [
+            "#main-content > section.industries-section > div > div.industries-header > span",
+            "#main-content > section.industries-section > div > div.industries-header > h2",
+            "#main-content > section.industries-section > div > div.industries-header > p"
+          ]
+        },
+        {
+          "id": "insights",
+          "name": "Insights",
+          "selector": [
+            "#insights"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-article"
+          ],
+          "defaultContent": [
+            "#insights > div > div.section-header > span",
+            "#insights > div > div.section-header > h2",
+            "#insights > div > div.section-header > p"
+          ]
+        },
+        {
+          "id": "contact",
+          "name": "Contact and subscribe",
+          "selector": [
+            "#contact"
+          ],
+          "style": "brand-gradient",
+          "blocks": [
+            "cta-subscribe"
+          ],
+          "defaultContent": []
+        }
+      ],
+      "pageCleanup": {
+        "https://www.gspann.com/": [
+          "#ch2-dialog",
+          "div.mobile-menu-overlay",
+          "div.mobile-menu-backdrop",
+          "div.ch2-settings.ch2-settings-scan"
+        ]
+      }
+    }
+  ]
+}

@@ -20,9 +20,39 @@
     ]
   },
   {
+    "id": "cards-article",
+    "components": [
+      "cards-article-card"
+    ]
+  },
+  {
+    "id": "cards-feature",
+    "components": [
+      "cards-feature-card"
+    ]
+  },
+  {
+    "id": "cards-logo",
+    "components": [
+      "cards-logo-card"
+    ]
+  },
+  {
+    "id": "cards-service",
+    "components": [
+      "cards-service-card"
+    ]
+  },
+  {
     "id": "cards",
     "components": [
       "card"
+    ]
+  },
+  {
+    "id": "columns-stats",
+    "components": [
+      "column"
     ]
   },
   {

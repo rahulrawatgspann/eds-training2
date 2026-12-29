@@ -1,0 +1,193 @@
+/* cards-feature: source .agentic-ai-grid (default) and .industries-grid (light) */
+.cards-feature {
+  color: rgb(26 26 46);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 25.6px;
+  border-color: currentcolor;
+}
+
+.cards-feature .cards-feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.cards-feature .cards-feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cards-feature .cards-feature-body p {
+  margin: 0;
+}
+
+/* default: navy text cards (source .agentic-ai-card). Backgrounds are the source
+   translucent white layers composited over the source section navy (#141b41), so the
+   cards stay legible whatever the section background is. */
+.cards-feature:not(.light) .cards-feature-card {
+  border: 1px solid rgb(46 52 86);
+  border-radius: 8px;
+  background-color: rgb(29 35 72);
+  transition: background-color 0.2s ease;
+}
+
+/* light: white industry tiles (source .industry-card) */
+.cards-feature.light .cards-feature-card {
+  border-radius: 20px;
+  background-color: rgb(255 255 255);
+  box-shadow: rgb(0 0 0 / 20%) 0 10px 30px 0;
+}
+
+.cards-feature:not(.light) .cards-feature-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, #005dff 0%, rgb(106 76 255) 100%);
+  pointer-events: none;
+}
+
+.cards-feature:not(.light) .cards-feature-card:hover {
+  border-color: rgb(58 63 95);
+  background-color: rgb(36 43 78);
+}
+
+.cards-feature:not(.light) .cards-feature-body {
+  flex: 1;
+  padding: 28px 32px;
+}
+
+.cards-feature:not(.light) .cards-feature-title {
+  margin: 0 0 12px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 18.4px;
+  font-weight: 700;
+  line-height: 24.84px;
+  color: rgb(255 255 255);
+}
+
+.cards-feature:not(.light) .cards-feature-body p {
+  font-size: 15.2px;
+  line-height: 25.08px;
+  color: rgb(255 255 255 / 72%);
+}
+
+/* light layout */
+.cards-feature.light .cards-feature-list {
+  gap: 16px;
+}
+
+.cards-feature.light .cards-feature-card:hover {
+  box-shadow: rgb(0 0 0 / 30%) 0 20px 40px 0;
+}
+
+.cards-feature.light .cards-feature-image {
+  overflow: hidden;
+  line-height: 0;
+}
+
+.cards-feature.light .cards-feature-image p,
+.cards-feature.light .cards-feature-image picture {
+  display: block;
+  margin: 0;
+}
+
+.cards-feature.light .cards-feature-image img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.cards-feature.light .cards-feature-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.cards-feature.light .cards-feature-title {
+  margin: 0 0 12px;
+  font-family: Inter, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 32px;
+  color: rgb(15 18 46);
+}
+
+.cards-feature.light .cards-feature-body p {
+  margin: 0 0 16px;
+  font-size: 15.2px;
+  line-height: 24.32px;
+  color: rgb(102 102 102);
+}
+
+.cards-feature.light .cards-feature-body p.cards-feature-cta {
+  margin: 0;
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+main .cards-feature.light .cards-feature-cta a:any-link {
+  color: #005dff;
+  font-size: 15.2px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* scroll-in reveal (source animate-ready / animate-in); hidden only once JS armed it */
+@media (prefers-reduced-motion: no-preference) {
+  .cards-feature.light .cards-feature-image img {
+    transition: transform 0.3s ease;
+  }
+
+  .cards-feature.light .cards-feature-card:hover .cards-feature-image img {
+    transform: scale(1.05);
+  }
+
+  .cards-feature.light .cards-feature-card.cards-feature-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .cards-feature.light .cards-feature-card.cards-feature-reveal.cards-feature-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* reduced motion: cards show their settled end state, no rise or zoom */
+@media (prefers-reduced-motion: reduce) {
+  .cards-feature.light .cards-feature-card {
+    transform: translateY(0);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-feature .cards-feature-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cards-feature:not(.light) .cards-feature-title {
+    line-height: 25.76px;
+  }
+
+  .cards-feature.light .cards-feature-list {
+    gap: 40px;
+  }
+
+  .cards-feature.light .cards-feature-image img {
+    height: 240px;
+  }
+
+  .cards-feature.light .cards-feature-body {
+    padding: 32px;
+  }
+}

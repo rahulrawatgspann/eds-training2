@@ -1,0 +1,19 @@
+{
+  "variantName": "cards-article",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + heading + text"
+  },
+  "contentPattern": "Grid of article teaser cards. Each card row: an image cell, then a body cell with an optional category tag paragraph (e.g. BLOG, WHITE PAPER) before the heading, the article heading, a short description, and a trailing paragraph holding only a 'Read More' link.",
+  "options": [],
+  "memberVariantIds": [
+    "v_cefb1691f6ce"
+  ],
+  "usage": "Use for blog, white paper and insight teasers shown as a three-up card grid with an image on top, a category tag, title, excerpt and a Read More link.",
+  "reuseGuidance": "Reuse for any article/resource teaser grid with image, tag, title, excerpt and link. For text-only feature tiles use cards-feature; for icon + title service links use cards-service."
+}

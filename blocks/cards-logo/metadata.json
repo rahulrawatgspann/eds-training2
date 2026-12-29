@@ -1,0 +1,19 @@
+{
+  "variantName": "cards-logo",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image"
+  },
+  "contentPattern": "Horizontal strip of partner/technology logos. Each card row holds one logo image cell; an optional text cell may carry the partner name and/or a link, which wraps the logo.",
+  "options": [],
+  "memberVariantIds": [
+    "v_809dd76c16ab"
+  ],
+  "usage": "Use for a single-row partner or client logo strip (e.g. Google Cloud, Salesforce, Adobe).",
+  "reuseGuidance": "Reuse for any logo wall or partner band. Logos are images; keep alt text set to the partner name."
+}

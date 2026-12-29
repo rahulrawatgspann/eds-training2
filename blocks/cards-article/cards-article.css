@@ -1,0 +1,252 @@
+.cards-article {
+  color: rgb(26 26 46);
+}
+
+/* prev / next controls */
+.cards-article .cards-article-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cards-article .cards-article-nav-btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid #c5cad3;
+  border-radius: 50%;
+  background: transparent;
+  color: #0f122e;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cards-article .cards-article-nav-btn:focus-visible {
+  outline: 2px solid #005dff;
+  outline-offset: 2px;
+}
+
+.cards-article .cards-article-nav-btn.disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.cards-article .cards-article-nav-btn:hover:not(.disabled) {
+  border-color: #005dff;
+  color: #005dff;
+}
+
+/* track */
+.cards-article .cards-article-track {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0 0 4px;
+  list-style: none;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cards-article .cards-article-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* card */
+.cards-article .cards-article-card {
+  position: relative;
+  display: flex;
+  flex: 0 0 85%;
+  flex-direction: column;
+  min-width: 260px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.cards-article .cards-article-card:hover {
+  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+}
+
+.cards-article .cards-article-image {
+  position: relative;
+  height: 220px;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.cards-article .cards-article-image p,
+.cards-article .cards-article-image picture {
+  height: 100%;
+  margin: 0;
+}
+
+.cards-article .cards-article-image picture {
+  display: block;
+}
+
+.cards-article .cards-article-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cards-article .cards-article-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.cards-article .cards-article-tag {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0 0 18px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: rgb(139 92 246 / 10%);
+  color: #7c3aed;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 10.4px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.cards-article .cards-article-title {
+  display: -webkit-box;
+  margin: 0 0 14px;
+  color: #0f122e;
+  font-family: "Source Serif 4", serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.cards-article .cards-article-description {
+  display: -webkit-box;
+  flex: 1;
+  margin: 0 0 20px;
+  color: #525f7f;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15.2px;
+  line-height: 1.65;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.cards-article .cards-article-cta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin: auto 0 0;
+  padding-top: 20px;
+}
+
+main .cards-article .cards-article-cta a:any-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #2563eb;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14.4px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+main .cards-article .cards-article-cta a:hover {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+/* the whole card is the click target, as on the source */
+main .cards-article .cards-article-cta a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 16px;
+}
+
+main .cards-article .cards-article-cta a:focus-visible {
+  outline: none;
+}
+
+main .cards-article .cards-article-cta a:focus-visible::after {
+  outline: 2px solid #101010;
+  outline-offset: -2px;
+}
+
+.cards-article .cards-article-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.cards-article .cards-article-card:hover .cards-article-arrow {
+  transform: translate(4px);
+}
+
+/* scroll-in reveal (only once the JS observer is ready) */
+@media (prefers-reduced-motion: no-preference) {
+  .cards-article.reveal-ready .cards-article-card {
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .cards-article.reveal-ready .cards-article-card:not(.is-visible, :focus-within) {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-article .cards-article-arrow,
+  .cards-article .cards-article-nav-btn {
+    transition: none;
+  }
+}
+
+@media (width >= 481px) {
+  .cards-article .cards-article-card {
+    min-width: 300px;
+  }
+
+  .cards-article .cards-article-body {
+    padding: 24px;
+  }
+
+  .cards-article .cards-article-title {
+    font-size: 21.6px;
+  }
+}
+
+@media (width >= 769px) {
+  .cards-article .cards-article-card {
+    flex: 0 0 calc(50% - 12px);
+    min-width: 280px;
+  }
+}
+
+@media (width >= 993px) {
+  .cards-article .cards-article-card {
+    flex: 0 0 calc(33.333% - 16px);
+    min-width: 300px;
+  }
+}
