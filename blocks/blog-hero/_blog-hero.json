@@ -23,6 +23,21 @@
         {
           "component": "text",
           "valueType": "string",
+          "name": "meta_publishDate",
+          "label": "Publication Date",
+          "description": "Use YYYY-MM-DD format.",
+          "value": ""
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "meta_author",
+          "label": "Author Name",
+          "value": ""
+        },
+        {
+          "component": "text",
+          "valueType": "string",
           "name": "content_title",
           "label": "Blog Heading",
           "required": true
@@ -56,21 +71,6 @@
           "value": ""
         },
         {
-          "component": "text",
-          "valueType": "string",
-          "name": "meta_author",
-          "label": "Author Name",
-          "value": ""
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "meta_publishDate",
-          "label": "Publication Date",
-          "description": "Use YYYY-MM-DD format.",
-          "value": ""
-        },
-        {
           "component": "reference",
           "valueType": "string",
           "name": "image",
@@ -83,7 +83,6 @@
           "valueType": "string",
           "name": "imageAlt",
           "label": "Image Alternative Text",
-          "required": true,
           "value": ""
         },
         {

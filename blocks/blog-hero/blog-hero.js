@@ -11,44 +11,79 @@ function getRowCell(row, selector) {
   return [...row.children].find((cell) => cell.matches(selector) || cell.querySelector(selector));
 }
 
+function getPublicationDateValue(value) {
+  const match = value.match(/^(\d{4}-\d{2}-\d{2})(?:T.*)?$/);
+  if (!match) return '';
+
+  const date = new Date(`${match[1]}T00:00:00Z`);
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== match[1]) {
+    return '';
+  }
+
+  return match[1];
+}
+
 function getMetadataText(row) {
-  if (!row) return [];
-  const textElements = [...row.querySelectorAll('p')];
-  return textElements.length
+  const textElements = row ? [...row.querySelectorAll('p')] : [];
+  const values = textElements.length
     ? textElements.map((element) => element.textContent.trim())
-    : [row.textContent.trim()];
+    : [row?.textContent.trim() || ''];
+  const publishDateIndex = values.findIndex((value) => getPublicationDateValue(value));
+  const authorValues = values.filter((value, index) => index !== publishDateIndex);
+
+  return {
+    authorText: authorValues.join(' ').trim(),
+    authorElements: textElements.filter((element, index) => index !== publishDateIndex),
+    publishDateText: publishDateIndex >= 0 ? values[publishDateIndex] : '',
+    publishDateElement: textElements[publishDateIndex],
+  };
+}
+
+function formatPublicationDate(value) {
+  const dateValue = getPublicationDateValue(value);
+  if (!dateValue) {
+    return { text: value, datetime: '' };
+  }
+
+  const date = new Date(`${dateValue}T00:00:00Z`);
+  return {
+    text: new Intl.DateTimeFormat('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(date),
+    datetime: dateValue,
+  };
 }
 
 function decorateMetadata(row) {
-  const [authorText, publishDateText] = getMetadataText(row);
-  const textElements = row ? [...row.querySelectorAll('p')] : [];
+  const {
+    authorText,
+    authorElements,
+    publishDateText,
+    publishDateElement,
+  } = getMetadataText(row);
   if (!authorText && !publishDateText) return null;
 
-  const metadata = div({
-    class: 'flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-grey-20',
-  });
-
+  let author;
+  let publishDate;
   if (authorText) {
-    const author = span({ class: 'font-semibold text-grey-30' }, authorText);
-    if (textElements[0]) moveInstrumentation(textElements[0], author);
-    metadata.append(author);
+    author = div({ class: 'text-base font-semibold text-blue-80' });
+    if (authorElements.length) author.append(...authorElements);
+    else author.append(span(authorText));
   }
 
   if (publishDateText) {
-    const isISODate = /^\d{4}-\d{2}-\d{2}$/.test(publishDateText);
-    const date = time(
-      isISODate ? { datetime: publishDateText } : {},
-      publishDateText,
-    );
-    date.classList.add('whitespace-nowrap');
-    if (authorText) {
-      metadata.append(span({ 'aria-hidden': 'true' }, '\u00b7'));
-    }
-    if (textElements[1]) moveInstrumentation(textElements[1], date);
-    metadata.append(date);
+    const formattedDate = formatPublicationDate(publishDateText);
+    publishDate = time({
+      class: 'text-base text-blue-80',
+      ...(formattedDate.datetime ? { datetime: formattedDate.datetime } : {}),
+    }, formattedDate.text);
+    if (publishDateElement) moveInstrumentation(publishDateElement, publishDate);
   }
 
-  return metadata;
+  return { author, publishDate };
 }
 
 export default function decorate(block) {
@@ -60,11 +95,14 @@ export default function decorate(block) {
   const image = imageCell?.querySelector('picture img, img');
   const contentCell = contentRow && getRowCell(contentRow, 'h1, h2, h3, h4, h5, h6');
   const articleHeader = domEl('header', {
-    class: 'flex flex-col justify-center gap-5 p-6 md:p-10 lg:p-12',
+    class: 'flex h-auto w-full max-w-5xl flex-col items-center gap-5 px-6 text-center',
   });
   const hero = div({
-    class: 'grid grid-cols-1 overflow-hidden rounded-xl bg-grey-5 md:grid-cols-2',
+    class: 'flex w-full flex-col items-center bg-transparent py-8 md:py-12',
   });
+
+  const metadata = decorateMetadata(metadataRow);
+  if (metadata?.publishDate) articleHeader.append(metadata.publishDate);
 
   if (contentCell) {
     const heading = contentCell.querySelector('h1, h2, h3, h4, h5, h6');
@@ -73,11 +111,16 @@ export default function decorate(block) {
       'text-4xl',
       'font-semibold',
       'leading-tight',
-      'text-grey-dark',
+      'text-blue-80',
       'md:text-5xl',
     );
     contentCell.querySelectorAll('p').forEach((paragraph) => {
-      paragraph.classList.add('m-0', 'text-base', 'leading-relaxed', 'text-grey-30');
+      paragraph.classList.add(
+        'm-0',
+        'text-lg',
+        'leading-relaxed',
+        'text-blue-80',
+      );
     });
     moveInstrumentation(contentRow, articleHeader);
     while (contentCell.firstChild) {
@@ -85,8 +128,7 @@ export default function decorate(block) {
     }
   }
 
-  const metadata = decorateMetadata(metadataRow);
-  if (metadata) articleHeader.append(metadata);
+  if (metadata?.author) articleHeader.append(metadata.author);
   hero.append(articleHeader);
 
   if (image) {
@@ -97,10 +139,10 @@ export default function decorate(block) {
       [{ width: '1200' }],
     );
     const optimizedImage = picture.querySelector('img');
-    optimizedImage.classList.add('h-full', 'min-h-64', 'w-full', 'object-cover');
+    optimizedImage.classList.add('block', 'w-full', 'rounded-lg', 'object-cover');
     moveInstrumentation(image, optimizedImage);
     const figure = domEl('figure', {
-      class: 'm-0 min-h-64 overflow-hidden',
+      class: 'm-0 mt-12 w-full max-w-4xl overflow-hidden',
     }, picture);
     moveInstrumentation(imageRow, figure);
     hero.append(figure);
