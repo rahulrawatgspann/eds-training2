@@ -1,0 +1,151 @@
+/* stylelint-disable */
+
+.blog-hero .m-0 {
+  margin: 0px
+}
+
+.blog-hero .block {
+  display: block
+}
+
+.blog-hero .flex {
+  display: flex
+}
+
+.blog-hero .grid {
+  display: grid
+}
+
+.blog-hero .h-full {
+  height: 100%
+}
+
+.blog-hero .min-h-64 {
+  min-height: 16rem
+}
+
+.blog-hero .w-full {
+  width: 100%
+}
+
+.blog-hero .grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr))
+}
+
+.blog-hero .flex-col {
+  flex-direction: column
+}
+
+.blog-hero .flex-wrap {
+  flex-wrap: wrap
+}
+
+.blog-hero .items-center {
+  align-items: center
+}
+
+.blog-hero .justify-center {
+  justify-content: center
+}
+
+.blog-hero .gap-5 {
+  gap: 1.25rem
+}
+
+.blog-hero .gap-x-3 {
+  -moz-column-gap: 0.75rem;
+       column-gap: 0.75rem
+}
+
+.blog-hero .gap-y-1 {
+  row-gap: 0.25rem
+}
+
+.blog-hero .overflow-hidden {
+  overflow: hidden
+}
+
+.blog-hero .whitespace-nowrap {
+  white-space: nowrap
+}
+
+.blog-hero .rounded-xl {
+  border-radius: 0.75rem
+}
+
+.blog-hero .bg-grey-5 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(242 242 242 / var(--tw-bg-opacity, 1))
+}
+
+.blog-hero .object-cover {
+  -o-object-fit: cover;
+     object-fit: cover
+}
+
+.blog-hero .p-6 {
+  padding: 1.5rem
+}
+
+.blog-hero .text-4xl {
+  font-size: 2.25rem;
+  line-height: 2.5rem
+}
+
+.blog-hero .text-base {
+  font-size: 1rem;
+  line-height: 1.5rem
+}
+
+.blog-hero .text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem
+}
+
+.blog-hero .font-semibold {
+  font-weight: 600
+}
+
+.blog-hero .leading-relaxed {
+  line-height: 1.625
+}
+
+.blog-hero .leading-tight {
+  line-height: 1.25
+}
+
+.blog-hero .text-grey-20 {
+  --tw-text-opacity: 1;
+  color: rgb(101 121 124 / var(--tw-text-opacity, 1))
+}
+
+.blog-hero .text-grey-30 {
+  --tw-text-opacity: 1;
+  color: rgb(67 86 86 / var(--tw-text-opacity, 1))
+}
+
+.blog-hero .text-grey-dark {
+  --tw-text-opacity: 1;
+  color: rgb(7 17 18 / var(--tw-text-opacity, 1))
+}
+
+@media (min-width: 768px) {
+  .blog-hero .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  .blog-hero .md\:p-10 {
+    padding: 2.5rem
+  }
+
+  .blog-hero .md\:text-5xl {
+    font-size: 3rem;
+    line-height: 1
+  }
+}
+
+@media (min-width: 1024px) {
+  .blog-hero .lg\:p-12 {
+    padding: 3rem
+  }
+}

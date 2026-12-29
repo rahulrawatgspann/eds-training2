@@ -56,7 +56,7 @@ export default function decorate(block) {
     class: 'm-0 flex list-none flex-wrap items-center p-0 text-sm',
   });
   const breadcrumb = nav({
-    class: 'mx-auto max-w-screen-xl px-4 py-3',
+    class: 'mx-auto max-w-screen-xl py-3',
     'aria-label': 'Breadcrumb',
   }, list);
   let hasItem = false;

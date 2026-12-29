@@ -20,6 +20,11 @@ const fileMappings = [
     output: './blocks/breadcrumb/breadcrumb.css',
     wrapper: 'breadcrumb',
   },
+  {
+    content: ['./blocks/blog-hero/blog-hero.js'],
+    output: './blocks/blog-hero/blog-hero.css',
+    wrapper: 'blog-hero',
+  },
 ];
 const watch = process.argv[2];
 // Loop through each file mapping and run Tailwind CSS CLI
