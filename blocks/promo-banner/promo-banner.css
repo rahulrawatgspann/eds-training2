@@ -1,0 +1,142 @@
+/* promo-banner: source section.webinar-banner > .webinar-card.
+ * Band background and 32px 0 20px padding come from the `.section.lavender` section style. */
+
+.promo-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 32px 24px;
+  color: var(--text-color);
+}
+
+/* main column: eyebrow, title, CTA */
+.promo-banner .promo-banner-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+}
+
+.promo-banner .promo-banner-content p {
+  margin: 0;
+}
+
+.promo-banner .promo-banner-content .promo-banner-eyebrow {
+  display: inline-block;
+
+  /* 4px top: the source line box (strut) sits the inline-block tag 4px below the column top */
+  margin: 4px 0 9.6px;
+  color: #a21caf;
+  font-size: 12.48px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.promo-banner .promo-banner-content h2 {
+  margin: 0 0 13.6px;
+  color: #1e1b3a;
+  font-family: var(--body-font-family);
+  font-size: 25.6px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+/* CTA (source .webinar-cta); beats global a:any-link and main a.button:any-link */
+main .promo-banner .promo-banner-action a:any-link {
+  display: inline-block;
+  margin: 0;
+  padding: 12.8px 30.4px;
+  border: 0;
+  border-radius: 6px;
+  background-color: var(--color-primary);
+  color: var(--text-light);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+  transition: background-color var(--transition-fast);
+}
+
+main .promo-banner .promo-banner-action a:any-link:hover,
+main .promo-banner .promo-banner-action a:any-link:focus-visible {
+  background-color: var(--color-primary-dark);
+  color: var(--text-light);
+}
+
+main .promo-banner .promo-banner-action a:any-link:focus-visible {
+  outline: 1px auto rgb(16 16 16);
+  outline-offset: 0;
+}
+
+/* speaker: portrait, name, role */
+.promo-banner .promo-banner-aside {
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.promo-banner .promo-banner-media picture {
+  display: block;
+}
+
+.promo-banner .promo-banner-media img {
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 13.6px;
+  border-radius: 50%;
+  background-color: #e0d8f7;
+  object-fit: cover;
+}
+
+.promo-banner .promo-banner-caption p {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: 13.12px;
+  line-height: 1.45;
+}
+
+.promo-banner .promo-banner-caption .promo-banner-name {
+  margin: 0;
+  color: #1e1b3a;
+  font-size: var(--body-font-size-base);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .promo-banner .promo-banner-action a:any-link {
+    transition: none;
+  }
+}
+
+@media (width >= 900px) {
+  .promo-banner {
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+    padding: 0;
+  }
+
+  .promo-banner .promo-banner-content {
+    text-align: start;
+    padding-left: 20px;
+    border-left: 4px solid var(--color-primary);
+    border-image: linear-gradient(180deg, #005dff 0%, #6a4bff 100%) 1;
+  }
+
+  .promo-banner .promo-banner-content h2 {
+    font-size: 35.2px;
+  }
+
+  .promo-banner .promo-banner-aside {
+    flex-basis: 210px;
+    width: 210px;
+  }
+
+  .promo-banner .promo-banner-caption .promo-banner-name {
+    line-height: 1.7;
+  }
+}

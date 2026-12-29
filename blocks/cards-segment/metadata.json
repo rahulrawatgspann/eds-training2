@@ -1,0 +1,23 @@
+{
+  "variantName": "cards-segment",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + list",
+    "purpose": "Industry sub-segment cards on industry pages describing the segment, challenges solved and key solutions"
+  },
+  "contentPattern": {
+    "structure": "One row per segment, one cell: heading, description paragraph, label paragraph (Challenges we solve) + bullet list, label paragraph (Key solutions) + list of links/items rendered as pills."
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_446f3dc861c6-1",
+    "v_446f3dc861c6-2"
+  ],
+  "usage": "Industry sub-segment cards on industry pages describing the segment, challenges solved and key solutions.",
+  "reuseGuidance": "Use for text-only cards with labelled lists. A list that follows the last label (or whose items are all links) renders as pills."
+}

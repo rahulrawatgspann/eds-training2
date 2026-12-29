@@ -33,8 +33,66 @@
             {
               "name": "Highlight",
               "value": "highlight"
+            },
+            {
+              "name": "Lavender",
+              "value": "lavender"
+            },
+            {
+              "name": "Dark gradient band",
+              "value": "light-gradient"
+            },
+            {
+              "name": "Dark",
+              "value": "dark"
+            },
+            {
+              "name": "Brand gradient",
+              "value": "brand-gradient"
+            },
+            {
+              "name": "CTA gradient",
+              "value": "cta-gradient"
+            },
+            {
+              "name": "Light grey",
+              "value": "light-grey"
+            },
+            {
+              "name": "Light blue",
+              "value": "light-blue"
+            },
+            {
+              "name": "Blue",
+              "value": "blue"
+            },
+            {
+              "name": "Light lavender",
+              "value": "light-lavender"
+            },
+            {
+              "name": "Page hero",
+              "value": "page-hero"
+            },
+            {
+              "name": "Page hero (centred)",
+              "value": "page-hero-centered"
+            },
+            {
+              "name": "Long-form text",
+              "value": "long-form"
+            },
+            {
+              "name": "Hub hero (listing intro)",
+              "value": "hub-hero"
             }
           ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "anchor",
+          "label": "Anchor id (for in-page menu links, e.g. solutions)"
         }
       ]
     }
@@ -56,7 +114,27 @@
         "tabs",
         "accordion",
         "article",
-        "blog"
+        "blog",
+        "breadcrumb",
+        "callout",
+        "cards-certifications",
+        "cards-icon",
+        "cards-insights",
+        "cards-insights-listing",
+        "cards-segment",
+        "cards-stats",
+        "cards-text",
+        "carousel-related",
+        "columns-media",
+        "cta-form",
+        "download-form",
+        "hero-home",
+        "hero-service",
+        "insights-filter",
+        "logo-marquee",
+        "newsletter-signup",
+        "promo-banner",
+        "anchor-menu"
       ]
     }
   ]

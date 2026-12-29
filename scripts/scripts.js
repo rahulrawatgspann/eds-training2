@@ -111,12 +111,71 @@ export function decorateButtons(main) {
   });
 }
 
+/** AEM site root that page and fragment content paths start with. */
+export const CONTENT_SITE_ROOT = '/content/eds-training-2';
+
+/**
+ * Where the current page is served from:
+ * - 'author': AEM Author / Universal Editor, under the AEM content path
+ * - 'workspace': the local migration preview, under /content/<site path>
+ * - 'site': Edge Delivery (aem.page / aem.live / production), at the site path
+ * @returns {'author'|'workspace'|'site'}
+ */
+function pageContext() {
+  const { pathname } = window.location;
+  if (pathname.startsWith(`${CONTENT_SITE_ROOT}/`)) return 'author';
+  if (pathname.startsWith('/content/')) return 'workspace';
+  return 'site';
+}
+
+/**
+ * Maps an AEM content path (/content/eds-training-2/x) to the path that serves it here.
+ * Edge Delivery normally rewrites these when publishing; this is the fallback when it hasn't.
+ * @param {string} path a root-relative path
+ * @returns {string}
+ */
+export function mapContentPath(path) {
+  if (!path.startsWith(`${CONTENT_SITE_ROOT}/`)) return path;
+  const sitePath = path.slice(CONTENT_SITE_ROOT.length);
+  const context = pageContext();
+  if (context === 'workspace') return `/content${sitePath}`;
+  if (context === 'site') return sitePath;
+  return path;
+}
+
+/**
+ * Fragment URLs (nav, footer) to try in order, without the .plain.html suffix.
+ * @param {string} path fragment path from page metadata
+ * @returns {string[]}
+ */
+export function fragmentCandidates(path) {
+  if (path.startsWith(`${CONTENT_SITE_ROOT}/`)) {
+    const sitePath = path.slice(CONTENT_SITE_ROOT.length);
+    return [...new Set([mapContentPath(path), path, `/content${sitePath}`, sitePath])];
+  }
+  // the workspace preview serves fragments under /content, Edge Delivery at the site root
+  return path.startsWith('/content/')
+    ? [path, path.slice('/content'.length)]
+    : [`/content${path}`, path];
+}
+
+/**
+ * Points links that use AEM content paths at the page that serves them in this context.
+ * @param {Element} root container with links
+ */
+export function localizeContentLinks(root) {
+  if (pageContext() === 'author') return;
+  root.querySelectorAll(`a[href^="${CONTENT_SITE_ROOT}/"]`).forEach((a) => {
+    a.setAttribute('href', mapContentPath(a.getAttribute('href')));
+  });
+}
+
 /**
  * Decorates the main element.
  * @param {Element} main The main element
  */
-// eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
+  localizeContentLinks(main);
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);

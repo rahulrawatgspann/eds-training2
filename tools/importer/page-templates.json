@@ -1,0 +1,1395 @@
+{
+  "templates": [
+    {
+      "name": "landing-page",
+      "urls": [
+        "https://www.gspann.com/industries/distribution-logistics",
+        "https://www.gspann.com/industries/financial-services",
+        "https://www.gspann.com/industries/manufacturing",
+        "https://www.gspann.com/industries/retail-ecommerce",
+        "https://www.gspann.com/services/application-services-and-modernization",
+        "https://www.gspann.com/services/business-operations",
+        "https://www.gspann.com/services/data-analytics",
+        "https://www.gspann.com/services/devops",
+        "https://www.gspann.com/services/digital-commerce",
+        "https://www.gspann.com/services/digital-experience",
+        "https://www.gspann.com/services/digital-marketing",
+        "https://www.gspann.com/services/global-capability-centers",
+        "https://www.gspann.com/services/managed-services-operations",
+        "https://www.gspann.com/services/mobility",
+        "https://www.gspann.com/services/product-experience-management",
+        "https://www.gspann.com/services/quality-engineering",
+        "https://www.gspann.com/services/retail-domain-services",
+        "https://www.gspann.com/solutions/ace",
+        "https://www.gspann.com/solutions/argus",
+        "https://www.gspann.com/solutions/beat",
+        "https://www.gspann.com/solutions/cadmium",
+        "https://www.gspann.com/solutions/carbon",
+        "https://www.gspann.com/solutions/datasentry",
+        "https://www.gspann.com/solutions/nitrate",
+        "https://www.gspann.com/solutions/vivid"
+      ],
+      "description": "Service, solution and industry landing page opening with a text-on-photo hero, followed by columns and card grid sections",
+      "blocks": [
+        {
+          "name": "anchor-menu",
+          "instances": [
+            "#main-content > nav.secondary-nav"
+          ]
+        },
+        {
+          "name": "hero-service",
+          "instances": [
+            "#main-content > section.service-hero"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/industries/distribution-logistics": [
+              "#main-content > section.service-hero.no-gradient"
+            ],
+            "https://www.gspann.com/industries/financial-services": [
+              "#main-content > section.service-hero.no-gradient"
+            ],
+            "https://www.gspann.com/industries/manufacturing": [
+              "#main-content > section.service-hero.no-gradient"
+            ],
+            "https://www.gspann.com/industries/retail-ecommerce": [
+              "#main-content > section.service-hero.no-gradient"
+            ]
+          }
+        },
+        {
+          "name": "cards-text",
+          "instances": [
+            "#solutions div.offerings-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/industries/distribution-logistics": [
+              "#solutions > div > div.offerings-grid"
+            ],
+            "https://www.gspann.com/industries/financial-services": [
+              "#solutions > div > div.offerings-grid"
+            ],
+            "https://www.gspann.com/industries/manufacturing": [
+              "#solutions > div > div.offerings-grid"
+            ],
+            "https://www.gspann.com/industries/retail-ecommerce": [
+              "#solutions > div > div.offerings-grid"
+            ]
+          }
+        },
+        {
+          "name": "newsletter-signup",
+          "instances": [
+            "#approach div.cta-banner-form-wrapper"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/industries/distribution-logistics": [
+              "#approach > div > div > div"
+            ],
+            "https://www.gspann.com/industries/financial-services": [
+              "#approach > div > div > div"
+            ],
+            "https://www.gspann.com/industries/manufacturing": [
+              "#approach > div > div > div"
+            ],
+            "https://www.gspann.com/industries/retail-ecommerce": [
+              "#approach > div > div > div"
+            ]
+          }
+        },
+        {
+          "name": "cards-stats",
+          "instances": [
+            "#impact div.impact-metrics-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/industries/distribution-logistics": [
+              "#impact > div > div.impact-metrics-grid"
+            ],
+            "https://www.gspann.com/industries/financial-services": [
+              "#impact > div > div.impact-metrics-grid"
+            ],
+            "https://www.gspann.com/industries/manufacturing": [
+              "#impact > div > div.impact-metrics-grid"
+            ],
+            "https://www.gspann.com/industries/retail-ecommerce": [
+              "#impact > div > div.impact-metrics-grid"
+            ]
+          }
+        },
+        {
+          "name": "cards-segment",
+          "instances": [
+            "#expertise div.sub-industries-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/industries/distribution-logistics": [
+              "#expertise > div > div.sub-industries-grid"
+            ],
+            "https://www.gspann.com/industries/financial-services": [
+              "#expertise > div > div.sub-industries-grid"
+            ],
+            "https://www.gspann.com/industries/manufacturing": [
+              "#expertise > div > div.sub-industries-grid"
+            ],
+            "https://www.gspann.com/industries/retail-ecommerce": [
+              "#expertise > div > div.sub-industries-grid"
+            ]
+          }
+        },
+        {
+          "name": "callout",
+          "instances": [
+            "#connect div.connect-cta-card"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/industries/distribution-logistics": [
+              "#connect > div > div.connect-cta-card"
+            ],
+            "https://www.gspann.com/industries/financial-services": [
+              "#connect > div > div.connect-cta-card"
+            ],
+            "https://www.gspann.com/industries/manufacturing": [
+              "#connect > div > div.connect-cta-card"
+            ],
+            "https://www.gspann.com/industries/retail-ecommerce": [
+              "#connect > div > div.connect-cta-card"
+            ]
+          }
+        },
+        {
+          "name": "carousel-related",
+          "instances": [
+            "#main-content > section.resource-carousel-section > div"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/industries/distribution-logistics": [
+              "#main-content > section.resource-carousel-section > div"
+            ],
+            "https://www.gspann.com/industries/financial-services": [
+              "#main-content > section.resource-carousel-section > div"
+            ],
+            "https://www.gspann.com/industries/manufacturing": [
+              "#main-content > section.resource-carousel-section > div"
+            ],
+            "https://www.gspann.com/industries/retail-ecommerce": [
+              "#main-content > section.resource-carousel-section > div"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "anchor-nav",
+          "name": "In-page menu",
+          "selector": [
+            "#main-content > nav.secondary-nav"
+          ],
+          "style": null,
+          "blocks": [
+            "anchor-menu"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "hero",
+          "name": "Hero",
+          "selector": [
+            "#main-content > section.service-hero"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-service"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "solutions",
+          "name": "Solutions",
+          "selector": [
+            "#solutions"
+          ],
+          "style": null,
+          "anchor": "solutions",
+          "blocks": [
+            "cards-text"
+          ],
+          "defaultContent": [
+            "#solutions div.section-header > span",
+            "#solutions div.section-header > h2",
+            "#solutions div.section-header > p"
+          ]
+        },
+        {
+          "id": "approach",
+          "name": "Get started CTA",
+          "selector": [
+            "#approach"
+          ],
+          "style": "cta-gradient",
+          "blocks": [
+            "newsletter-signup"
+          ],
+          "defaultContent": [
+            "#approach div.cta-banner-content > h2",
+            "#approach div.cta-banner-content > p"
+          ]
+        },
+        {
+          "id": "impact",
+          "name": "Impact",
+          "selector": [
+            "#impact"
+          ],
+          "style": "light-grey",
+          "anchor": "impact",
+          "blocks": [
+            "cards-stats"
+          ],
+          "defaultContent": [
+            "#impact div.section-header > span",
+            "#impact div.section-header > h2",
+            "#impact div.section-header > p"
+          ]
+        },
+        {
+          "id": "expertise",
+          "name": "Specializations",
+          "selector": [
+            "#expertise"
+          ],
+          "style": "light-blue",
+          "anchor": "expertise",
+          "blocks": [
+            "cards-segment"
+          ],
+          "defaultContent": [
+            "#expertise div.section-header > span",
+            "#expertise div.section-header > h2",
+            "#expertise div.section-header > p"
+          ]
+        },
+        {
+          "id": "connect",
+          "name": "Leadership CTA",
+          "selector": [
+            "#connect"
+          ],
+          "style": null,
+          "anchor": "connect",
+          "blocks": [
+            "callout"
+          ],
+          "defaultContent": [
+            "#connect div.section-header > span",
+            "#connect div.section-header > h2"
+          ]
+        },
+        {
+          "id": "resources",
+          "name": "Publications and resources",
+          "selector": [
+            "#main-content > section.resource-carousel-section"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "carousel-related"
+          ],
+          "defaultContent": []
+        }
+      ],
+      "pageCleanup": {
+        "https://www.gspann.com/industries/distribution-logistics": [
+          "#ch2-dialog",
+          "div.mobile-menu-overlay",
+          "div.mobile-menu-backdrop",
+          "div.ch2-settings.ch2-settings-scan"
+        ],
+        "https://www.gspann.com/industries/financial-services": [
+          "#ch2-dialog",
+          "div.mobile-menu-overlay",
+          "div.mobile-menu-backdrop",
+          "div.ch2-settings.ch2-settings-scan"
+        ],
+        "https://www.gspann.com/industries/manufacturing": [
+          "#ch2-dialog",
+          "div.mobile-menu-overlay",
+          "div.mobile-menu-backdrop",
+          "div.ch2-settings.ch2-settings-scan"
+        ],
+        "https://www.gspann.com/industries/retail-ecommerce": [
+          "#ch2-dialog",
+          "div.mobile-menu-overlay",
+          "div.mobile-menu-backdrop",
+          "div.ch2-settings.ch2-settings-scan"
+        ]
+      }
+    },
+    {
+      "name": "content-page",
+      "urls": [
+        "https://www.gspann.com/about",
+        "https://www.gspann.com/cookie-policy",
+        "https://www.gspann.com/csr-policy",
+        "https://www.gspann.com/information-security-policy",
+        "https://www.gspann.com/privacy-policy"
+      ],
+      "description": "Text-led page (about and policy pages) opening with a heading and paragraph, followed by text and optional card sections",
+      "blocks": [
+        {
+          "name": "cards-stats",
+          "instances": [
+            "#main-content > section.stats-bar div.stats-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/about": [
+              "#main-content > section.stats-bar"
+            ]
+          }
+        },
+        {
+          "name": "cards-insights",
+          "instances": [
+            "#main-content > section.leadership-section div.leadership-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/about": [
+              "#main-content > section.leadership-section.executive-leadership > div > div.leadership-grid",
+              "#main-content > section.leadership-section.practice-leadership > div > div.leadership-grid"
+            ]
+          }
+        },
+        {
+          "name": "cards-icon",
+          "instances": [
+            "#main-content > section.advantages-section div.advantages-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/about": [
+              "#main-content > section.advantages-section > div > div.advantages-grid"
+            ]
+          }
+        },
+        {
+          "name": "cards-certifications",
+          "instances": [
+            "#main-content > section.certifications-section div.certifications-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/about": [
+              "#main-content > section.certifications-section > div > div.certifications-grid"
+            ]
+          }
+        },
+        {
+          "name": "columns-media",
+          "instances": [
+            "#main-content > section.csr-section div.csr-content"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/about": [
+              "#main-content > section.csr-section"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "about-hero",
+          "name": "About hero",
+          "selector": [
+            "#main-content > section.about-hero"
+          ],
+          "style": "page-hero",
+          "blocks": [],
+          "defaultContent": [
+            "#main-content > section.about-hero div.about-hero-content > span",
+            "#main-content > section.about-hero div.about-hero-content > h1",
+            "#main-content > section.about-hero div.about-hero-content > p"
+          ]
+        },
+        {
+          "id": "policy-hero",
+          "name": "Policy hero",
+          "selector": [
+            "#main-content > section.policy-hero"
+          ],
+          "style": "page-hero-centered",
+          "blocks": [],
+          "defaultContent": [
+            "#main-content > section.policy-hero div.policy-hero-content > span",
+            "#main-content > section.policy-hero div.policy-hero-content > h1"
+          ]
+        },
+        {
+          "id": "policy-content",
+          "name": "Policy body",
+          "selector": [
+            "#main-content > section.policy-content"
+          ],
+          "style": "long-form",
+          "blocks": [],
+          "defaultContent": [
+            "#main-content > section.policy-content div.policy-main"
+          ]
+        },
+        {
+          "id": "stats",
+          "name": "Company stats",
+          "selector": [
+            "#main-content > section.stats-bar"
+          ],
+          "style": "light-lavender",
+          "blocks": [
+            "cards-stats"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "overview",
+          "name": "About overview",
+          "selector": [
+            "#main-content > section.about-overview"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "#main-content > section.about-overview div.overview-content"
+          ]
+        },
+        {
+          "id": "executive-leadership",
+          "name": "Executive leadership",
+          "selector": [
+            "#main-content > section.leadership-section.executive-leadership"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-insights"
+          ],
+          "defaultContent": [
+            "#main-content > section.executive-leadership div.section-header"
+          ]
+        },
+        {
+          "id": "practice-leadership",
+          "name": "Practice leadership",
+          "selector": [
+            "#main-content > section.leadership-section.practice-leadership"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "cards-insights"
+          ],
+          "defaultContent": [
+            "#main-content > section.practice-leadership div.section-header"
+          ]
+        },
+        {
+          "id": "advantages",
+          "name": "The GSPANN advantage",
+          "selector": [
+            "#main-content > section.advantages-section"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "cards-icon"
+          ],
+          "defaultContent": [
+            "#main-content > section.advantages-section div.section-header > span",
+            "#main-content > section.advantages-section div.section-header > h2",
+            "#main-content > section.advantages-section div.section-header > p"
+          ]
+        },
+        {
+          "id": "certifications",
+          "name": "Certifications",
+          "selector": [
+            "#main-content > section.certifications-section"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-certifications"
+          ],
+          "defaultContent": [
+            "#main-content > section.certifications-section div.section-header > span",
+            "#main-content > section.certifications-section div.section-header > h2",
+            "#main-content > section.certifications-section div.section-header > p"
+          ]
+        },
+        {
+          "id": "csr",
+          "name": "Corporate social responsibility",
+          "selector": [
+            "#main-content > section.csr-section"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "about-cta",
+          "name": "Work with us CTA",
+          "selector": [
+            "#main-content > section.about-cta"
+          ],
+          "style": "blue",
+          "blocks": [],
+          "defaultContent": [
+            "#main-content > section.about-cta div.about-cta-content > h2",
+            "#main-content > section.about-cta div.about-cta-content > p",
+            "#main-content > section.about-cta div.about-cta-actions"
+          ]
+        }
+      ],
+      "pageCleanup": {
+        "https://www.gspann.com/about": [
+          "#ch2-dialog",
+          "div.mobile-menu-overlay",
+          "div.mobile-menu-backdrop",
+          "div.ch2-settings.ch2-settings-scan"
+        ],
+        "https://www.gspann.com/cookie-policy": [
+          "#ch2-dialog",
+          "div.mobile-menu-overlay",
+          "div.mobile-menu-backdrop",
+          "div.ch2-settings.ch2-settings-scan"
+        ],
+        "https://www.gspann.com/csr-policy": [
+          "#ch2-dialog",
+          "div.mobile-menu-overlay",
+          "div.mobile-menu-backdrop",
+          "div.ch2-settings.ch2-settings-scan"
+        ],
+        "https://www.gspann.com/information-security-policy": [
+          "#ch2-dialog",
+          "div.mobile-menu-overlay",
+          "div.mobile-menu-backdrop",
+          "div.ch2-settings.ch2-settings-scan"
+        ],
+        "https://www.gspann.com/privacy-policy": [
+          "#ch2-dialog",
+          "div.mobile-menu-overlay",
+          "div.mobile-menu-backdrop",
+          "div.ch2-settings.ch2-settings-scan"
+        ]
+      }
+    },
+    {
+      "name": "contact-form",
+      "urls": [
+        "https://www.gspann.com/contact"
+      ],
+      "description": "Contact page built around a form with supporting text and office location cards",
+      "blocks": [
+        {
+          "name": "cards-icon",
+          "instances": [
+            "#main-content > section.contact-options-section div.contact-options-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/contact": [
+              "#main-content > section.contact-options-section > div > div.contact-options-grid"
+            ]
+          }
+        },
+        {
+          "name": "download-form",
+          "instances": [
+            "#main-content > section.contact-form-section form.contact-form"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/contact": [
+              "#main-content > section.contact-form-section > div > div > form"
+            ]
+          }
+        },
+        {
+          "name": "cards-text",
+          "instances": [
+            "#main-content > section.headquarters-section div.headquarters-grid",
+            "#main-content > section.regional-offices-section div.offices-grid",
+            "#main-content > section.delivery-centers-section div.offices-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/contact": [
+              "#main-content > section.headquarters-section > div > div.headquarters-grid",
+              "#main-content > section.regional-offices-section > div > div.offices-grid",
+              "#main-content > section.delivery-centers-section > div > div.offices-grid"
+            ]
+          }
+        },
+        {
+          "name": "newsletter-signup",
+          "instances": [
+            "#main-content > section.cta-banner div.cta-banner-form-wrapper"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/contact": [
+              "#main-content > section.cta-banner > div > div > div"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "contact-hero",
+          "name": "Contact hero",
+          "selector": [
+            "#main-content > section.contact-hero"
+          ],
+          "style": "page-hero-centered",
+          "blocks": [],
+          "defaultContent": [
+            "#main-content > section.contact-hero div.contact-hero-content"
+          ]
+        },
+        {
+          "id": "contact-options",
+          "name": "Contact options",
+          "selector": [
+            "#main-content > section.contact-options-section"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-icon"
+          ],
+          "defaultContent": [
+            "#main-content > section.contact-options-section div.section-header > span",
+            "#main-content > section.contact-options-section div.section-header > h2"
+          ]
+        },
+        {
+          "id": "contact-form",
+          "name": "Contact form",
+          "selector": [
+            "#main-content > section.contact-form-section"
+          ],
+          "style": "light-lavender",
+          "blocks": [
+            "download-form"
+          ],
+          "defaultContent": [
+            "#main-content > section.contact-form-section div.contact-form-wrapper > h2"
+          ]
+        },
+        {
+          "id": "headquarters",
+          "name": "Headquarters",
+          "selector": [
+            "#main-content > section.headquarters-section"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "cards-text"
+          ],
+          "defaultContent": [
+            "#main-content > section.headquarters-section div.section-header > span",
+            "#main-content > section.headquarters-section div.section-header > h2"
+          ]
+        },
+        {
+          "id": "regional-offices",
+          "name": "Regional offices",
+          "selector": [
+            "#main-content > section.regional-offices-section"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-text"
+          ],
+          "defaultContent": [
+            "#main-content > section.regional-offices-section div.section-header"
+          ]
+        },
+        {
+          "id": "delivery-centers",
+          "name": "Delivery centers",
+          "selector": [
+            "#main-content > section.delivery-centers-section"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "cards-text"
+          ],
+          "defaultContent": [
+            "#main-content > section.delivery-centers-section div.section-header"
+          ]
+        },
+        {
+          "id": "newsletter",
+          "name": "Newsletter CTA",
+          "selector": [
+            "#main-content > section.cta-banner"
+          ],
+          "style": "cta-gradient",
+          "blocks": [
+            "newsletter-signup"
+          ],
+          "defaultContent": [
+            "#main-content > section.cta-banner div.cta-banner-content > h2",
+            "#main-content > section.cta-banner div.cta-banner-content > p"
+          ]
+        }
+      ],
+      "pageCleanup": {
+        "https://www.gspann.com/contact": [
+          "#ch2-dialog",
+          "div.mobile-menu-overlay",
+          "div.mobile-menu-backdrop",
+          "div.ch2-settings.ch2-settings-scan"
+        ]
+      }
+    },
+    {
+      "name": "article",
+      "urls": [
+        "https://www.gspann.com/insights/blog/15-trillion-b2b-commerce-industry-is-about-to-be-disrupted-almost-no-one-is-ready",
+        "https://www.gspann.com/insights/blog/5-data-driven-marketing-strategies-to-grow-your-business-in-a-fast-changing-market",
+        "https://www.gspann.com/insights/blog/5-data-driven-strategies-to-drive-business-growth-in-2026",
+        "https://www.gspann.com/insights/blog/60-of-marketing-content-goes-unused-and-ai-is-about-to-make-it-worse",
+        "https://www.gspann.com/insights/blog/a-new-tollbooth-on-enterprise-ai-interoperability",
+        "https://www.gspann.com/insights/blog/a-smart-ai-strategy-outperforms-a-newer-ai-model-by-5x",
+        "https://www.gspann.com/insights/blog/a-subscription-based-alert-in-time-saves-nine",
+        "https://www.gspann.com/insights/blog/address-normalization-a-simple-solution-to-complex-shipping-and-delivery-problems",
+        "https://www.gspann.com/insights/blog/adobe-analytics-vs-firebase-the-best-mobile-app-analytics-solution-for-you",
+        "https://www.gspann.com/insights/blog/adobe-summit-2022-takeaways",
+        "https://www.gspann.com/insights/blog/aem-as-a-cloud-service-step-by-step-migration-guide",
+        "https://www.gspann.com/insights/blog/aem-franklin-adobes-next-gen-composability-solution",
+        "https://www.gspann.com/insights/blog/agentic-ai-in-manufacturing-data-problem",
+        "https://www.gspann.com/insights/blog/agentic-browser-ecommerce-optimization",
+        "https://www.gspann.com/insights/blog/agentic-commerce-experience-vs-customer-experience",
+        "https://www.gspann.com/insights/blog/ai-agent-governance-customer-experience",
+        "https://www.gspann.com/insights/blog/ai-agent-security-governance-gap",
+        "https://www.gspann.com/insights/blog/ai-agents-enterprise-data-accuracy-semantic-layer",
+        "https://www.gspann.com/insights/blog/ai-app-discovery-aso-vs-aeo",
+        "https://www.gspann.com/insights/blog/ai-brand-recommendation-product-feed-visibility",
+        "https://www.gspann.com/insights/blog/ai-in-mobile-retail-apps-strategy-use-cases-and-transformation-roadmap",
+        "https://www.gspann.com/insights/blog/ai-moves-retailers-can-still-make-before-holiday-peak",
+        "https://www.gspann.com/insights/blog/ai-shopping-agents-holiday-report-card",
+        "https://www.gspann.com/insights/blog/ai-shopping-agents-retailer-terms",
+        "https://www.gspann.com/insights/blog/ai-shopping-assistants-not-to-buy",
+        "https://www.gspann.com/insights/blog/attain-5-star-ratings-on-your-mobile-apps-by-tracking-key-performance-indicators",
+        "https://www.gspann.com/insights/blog/automate-data-transfer-from-bigquery-to-salesforce-using-airflow",
+        "https://www.gspann.com/insights/blog/autonomous-data-incident-response-aiops",
+        "https://www.gspann.com/insights/blog/azure-databricks-delta-lake-best-practices",
+        "https://www.gspann.com/insights/blog/balancing-data-privacy-and-personalization-in-2022",
+        "https://www.gspann.com/insights/blog/beat-elevate-data-quality-with-automation-and-observability",
+        "https://www.gspann.com/insights/blog/best-practices-to-safely-integrate-aem-with-any-third-party-e-commerce-solution",
+        "https://www.gspann.com/insights/blog/beyond-the-basics-crafting-personalized-ux-for-your-e-commerce-mobile-app",
+        "https://www.gspann.com/insights/blog/bopis-with-salesforce-commerce-cloud-omnichannel-inventory",
+        "https://www.gspann.com/insights/blog/can-commercetools-foundry-be-the-answer-to-salesforce-commerce-cloud",
+        "https://www.gspann.com/insights/blog/chatgpt-business-hub-for-retailers",
+        "https://www.gspann.com/insights/blog/christmas-marketing-campaigns-using-ai",
+        "https://www.gspann.com/insights/blog/ci-cd-pipeline-automation-and-sauce-labs-integration-cuts-mobile-app-development-costs",
+        "https://www.gspann.com/insights/blog/complete-guide-how-to-migrate-to-google-analytics-4",
+        "https://www.gspann.com/insights/blog/composable-commerce-with-commercetools",
+        "https://www.gspann.com/insights/blog/cross-channel-and-cross-device-tracking-creates-better-customer-experiences-and-saves-millions-in-ad-spends",
+        "https://www.gspann.com/insights/blog/customer-reviews-ai-discovery-recommendations",
+        "https://www.gspann.com/insights/blog/databricks-unity-catalog-a-practitioners-guide-to-secure-scalable-data-governance",
+        "https://www.gspann.com/insights/blog/delta-lake-vs-data-lake-which-one-provides-high-quality-data-you-can-trust",
+        "https://www.gspann.com/insights/blog/digital-transformation-summit-2023-takeaways",
+        "https://www.gspann.com/insights/blog/drive-experience-led-growth-with-personalization-at-scale-adobe-summit-2023-highlights",
+        "https://www.gspann.com/insights/blog/e-commerce-ai-assistants-can-now-outsell-the-search-bar",
+        "https://www.gspann.com/insights/blog/ecommerce-ai-shopping-assistant",
+        "https://www.gspann.com/insights/blog/empower-your-business-by-integrating-snowflake-with-apache-hive-data-warehouse",
+        "https://www.gspann.com/insights/blog/enhance-adobe-experience-manager-search-with-algolia",
+        "https://www.gspann.com/insights/blog/ensure-data-trust-and-certainty-through-observability",
+        "https://www.gspann.com/insights/blog/everyone-is-deploying-ai-agents-who-is-governing-them",
+        "https://www.gspann.com/insights/blog/exploring-new-paradigms-in-qe-with-worqference-2023-takeaways",
+        "https://www.gspann.com/insights/blog/fortify-your-e-commerce-apps-best-practices-for-mobile-app-security",
+        "https://www.gspann.com/insights/blog/genai-in-marketing-the-growth-multiplier-for-ai-ready-cmos",
+        "https://www.gspann.com/insights/blog/genai-in-software-testing-is-it-worth-the-price",
+        "https://www.gspann.com/insights/blog/generate-sitemaps-in-adobe-experience-manager-using-apache-sling",
+        "https://www.gspann.com/insights/blog/google-opened-your-shop-inside-gmail-youtube-and-gemini",
+        "https://www.gspann.com/insights/blog/gspann-becomes-builderios-first-certified-partner",
+        "https://www.gspann.com/insights/blog/gspann-joins-the-indian-danish-chamber-of-commerce",
+        "https://www.gspann.com/insights/blog/gspann-uk-technology-events-september-2026",
+        "https://www.gspann.com/insights/blog/how-to-measure-ai-roi-cost-per-successful-task",
+        "https://www.gspann.com/insights/blog/how-to-solve-the-usd850b-retail-returns-problem",
+        "https://www.gspann.com/insights/blog/how-to-test-data-loaded-original-source-csv-files-against-a-tableau-dashboard",
+        "https://www.gspann.com/insights/blog/improve-product-availability-by-migrating-an-inventory-management-system-to-pyspark",
+        "https://www.gspann.com/insights/blog/increase-e-commerce-user-retention-rating-and-revenue-with-an-adobe-analytics-driven-mobile-app",
+        "https://www.gspann.com/insights/blog/indo-canadian-business-chamber-annual-convention-2026",
+        "https://www.gspann.com/insights/blog/integrating-apache-nifi-with-airflow-and-snowflake-for-a-high-quality-data-pipeline",
+        "https://www.gspann.com/insights/blog/integration-of-custom-javascript-applications-with-aem-made-easy-with-spa-2-0",
+        "https://www.gspann.com/insights/blog/intelligent-order-routing-kibo-omss-fulfillment-optimization",
+        "https://www.gspann.com/insights/blog/ios-reactive-programming-streamlining-development-for-high-impact",
+        "https://www.gspann.com/insights/blog/iot-device-security-freezer",
+        "https://www.gspann.com/insights/blog/iso-42001-certification-ai-projects",
+        "https://www.gspann.com/insights/blog/jumpstart-mobile-app-development-on-an-sfcc-site-using-mach-architecture-and-mulesoft",
+        "https://www.gspann.com/insights/blog/key-takeaways-from-salesforce-connections-2022",
+        "https://www.gspann.com/insights/blog/loss-leader-pricing-thanksgiving-turkey-wholesale",
+        "https://www.gspann.com/insights/blog/make-smarter-more-informed-business-decisions-with-neon",
+        "https://www.gspann.com/insights/blog/master-ai-governance-to-build-secure-compliant-enterprise-ai-systems",
+        "https://www.gspann.com/insights/blog/maximize-aep-potential-with-adobe-analytics-and-customer-journey-insights",
+        "https://www.gspann.com/insights/blog/maximize-business-efficiency-use-terraform-to-turbocharge-aws-fargate-migration",
+        "https://www.gspann.com/insights/blog/maximize-your-devops-productivity-with-chatgpt",
+        "https://www.gspann.com/insights/blog/measure-your-conversions-with-absolute-precision-using-marketing-channels-in-adobe-analytics",
+        "https://www.gspann.com/insights/blog/one-of-the-largest-online-retailers-lost-6-3-million-orders-in-one-day",
+        "https://www.gspann.com/insights/blog/persona-based-observability-solutions-establish-healthy-data-ecosystem",
+        "https://www.gspann.com/insights/blog/pharma-it-summit-2022-takeaways",
+        "https://www.gspann.com/insights/blog/prepare-your-e-commerce-stores-to-own-this-holiday-season",
+        "https://www.gspann.com/insights/blog/product-data-syndication-ai-wrong-prices",
+        "https://www.gspann.com/insights/blog/product-information-management-ai-agents",
+        "https://www.gspann.com/insights/blog/repoless-serverless-and-stress-free-exploring-aem-edge-delivery-services",
+        "https://www.gspann.com/insights/blog/salesforce-agentforce-commerce-autonomous-agents",
+        "https://www.gspann.com/insights/blog/scale-your-mobile-e-commerce-reach-with-advanced-observability",
+        "https://www.gspann.com/insights/blog/search-click-buy-all-inside-google",
+        "https://www.gspann.com/insights/blog/sfcc-oms-integration-transforming-order-fulfillment",
+        "https://www.gspann.com/insights/blog/should-you-stick-with-adobe-analytics-or-move-to-aep",
+        "https://www.gspann.com/insights/blog/six-apache-solr-search-best-practices-for-optimal-performance-and-cost-saving",
+        "https://www.gspann.com/insights/blog/smart-lead-generation-turning-quality-data-and-ai-into-opportunity",
+        "https://www.gspann.com/insights/blog/software-supply-chain-security-github-attack",
+        "https://www.gspann.com/insights/blog/sql-vs-nosql-database-an-overview",
+        "https://www.gspann.com/insights/blog/stop-the-spoof-countermeasures-against-mobile-app-impersonation",
+        "https://www.gspann.com/insights/blog/tdd-vs-bdd-for-mobile-aligning-test-strategies-with-business-goals",
+        "https://www.gspann.com/insights/blog/the-agentic-ai-governance-mistake-move-fast-and-pay-thrice",
+        "https://www.gspann.com/insights/blog/the-ai-pilot-era-is-over-the-ai-harness-era-is-now",
+        "https://www.gspann.com/insights/blog/the-future-of-retail-how-technology-is-shaping-the-industry",
+        "https://www.gspann.com/insights/blog/the-peaks-and-valleys-of-the-genai-wave-a-c-level-perspective-for-ai-software-engineering-excellence",
+        "https://www.gspann.com/insights/blog/traditional-vs-headless-vs-hybrid-cms",
+        "https://www.gspann.com/insights/blog/universal-remote-label-printing-a-reliable-solution-for-modern-businesses",
+        "https://www.gspann.com/insights/blog/unlock-mobile-e-commerce-growth-best-mobile-experimentation-tools-for-a-great-customer-experience",
+        "https://www.gspann.com/insights/blog/upgrade-from-quality-assurance-to-quality-engineering-with-cypress-test-automation",
+        "https://www.gspann.com/insights/blog/what-happens-when-site-searches-become-conversations",
+        "https://www.gspann.com/insights/blog/what-is-databricks-a-101-guide-for-ai-savvy-brands",
+        "https://www.gspann.com/insights/blog/what-is-gtm-singularity-b2b-buyer-research",
+        "https://www.gspann.com/insights/blog/worqference-provides-a-huge-learning-opportunity-to-all-testing-aficionados",
+        "https://www.gspann.com/insights/event/adobe-summit-2026",
+        "https://www.gspann.com/insights/event/break-the-data-bottleneck-unlock-b2b-growth",
+        "https://www.gspann.com/insights/event/meet-gspann-at-syndigo-connect",
+        "https://www.gspann.com/insights/event/win-the-digital-shelf-with-ai-powered-pxm",
+        "https://www.gspann.com/insights/newsletter/a-vps-journey-from-legacy-oms-to-real-world-wins-with-kibo-oms",
+        "https://www.gspann.com/insights/newsletter/automate-product-descriptions-and-seo-for-shopify-with-contenthubgpt",
+        "https://www.gspann.com/insights/newsletter/build-smarter-marketplaces-with-marketplace-in-a-box",
+        "https://www.gspann.com/insights/newsletter/fixing-the-loyalty-disconnect",
+        "https://www.gspann.com/insights/newsletter/from-chaos-to-clarity-master-the-content-supply-chain",
+        "https://www.gspann.com/insights/newsletter/nextgen-enterprise-insights-your-blueprint-for-leading-in-the-digital-age",
+        "https://www.gspann.com/insights/newsletter/revolutionizing-product-content-creation-and-governance-with-contenthubgpt-and-bigcommerce",
+        "https://www.gspann.com/insights/newsletter/unlock-agility-and-performance-with-adobe-experience-manager-edge-delivery-services",
+        "https://www.gspann.com/insights/newsletter/unlock-the-future-of-retail-from-pim-to-pxm",
+        "https://www.gspann.com/insights/white-paper/10-essential-features-for-fintech-mobile-apps-to-drive-explosive-growth",
+        "https://www.gspann.com/insights/white-paper/12-ways-to-reduce-shopping-cart-abandonment-in-salesforce-commerce-cloud",
+        "https://www.gspann.com/insights/white-paper/14-adobe-campaign-best-practices-that-increase-your-marketing-roi",
+        "https://www.gspann.com/insights/white-paper/6-ways-to-increase-salesforce-commerce-cloud-performance",
+        "https://www.gspann.com/insights/white-paper/aiops-in-monitoring-an-introduction-to-artificial-intelligence-for-it-organizations",
+        "https://www.gspann.com/insights/white-paper/approach-to-data-modeling-in-bigquery",
+        "https://www.gspann.com/insights/white-paper/boost-e-commerce-success-developing-top-notch-loyalty-programs-for-mobile-app-engagement",
+        "https://www.gspann.com/insights/white-paper/driving-business-decisions-with-data-observability",
+        "https://www.gspann.com/insights/white-paper/e-commerce-site-search-are-customers-finding-the-right-products-on-your-website",
+        "https://www.gspann.com/insights/white-paper/ensuring-data-accuracy-in-a-complex-ai-driven-world",
+        "https://www.gspann.com/insights/white-paper/flutter-vs.-react-native-which-mobile-cross-platform-framework-gives-you-the-best-roi",
+        "https://www.gspann.com/insights/white-paper/life-after-xamarin-xamarin-to-net-maui-migration",
+        "https://www.gspann.com/insights/white-paper/maximize-the-value-of-your-data-managed-spark-with-databricks-vs-spark-with-emr-vs-databricks-notebook",
+        "https://www.gspann.com/insights/white-paper/optimizing-customer-experience-via-customer-journey-orchestration",
+        "https://www.gspann.com/insights/white-paper/optimizing-spark-performance-to-reduce-cloud-compute-costs-for-big-data-loads",
+        "https://www.gspann.com/insights/white-paper/stack-the-deck-in-your-favor-in-a-cookieless-world",
+        "https://www.gspann.com/insights/white-paper/the-ai-shelf-what-decides-which-products-an-answer-engine-recommends",
+        "https://www.gspann.com/insights/white-paper/top-10-software-automation-testing-tools-compared",
+        "https://www.gspann.com/insights/white-paper/transform-retail-with-composable-commerce-a-strategic-guide-for-leaders",
+        "https://www.gspann.com/insights/case-study/1200-retail-stores-one-unified-secure-wifi-network-transformation",
+        "https://www.gspann.com/insights/case-study/5x-your-warehouse-management-system-performance-with-a-custom-test-automation-framework",
+        "https://www.gspann.com/insights/case-study/8x-your-aem-search-speed-with-solr-search",
+        "https://www.gspann.com/insights/case-study/99-percent-retention-talon-one-loyalty-system-transforms-b2b-cx",
+        "https://www.gspann.com/insights/case-study/a-custom-solution-increases-sales-by-providing-a-customer-360-view",
+        "https://www.gspann.com/insights/case-study/a-leading-skincare-manufacturer-gets-real-time-data-using-confluent-and-kafka",
+        "https://www.gspann.com/insights/case-study/a-unified-platform-provides-cross-channel-information-to-your-business-partners",
+        "https://www.gspann.com/insights/case-study/accelerate-your-mobile-app-releases-by-integrating-sauce-labs-with-ci-cd-pipeline",
+        "https://www.gspann.com/insights/case-study/accelerate-your-software-delivery-with-devsecops-enabled-ci-cd-pipeline-implementation",
+        "https://www.gspann.com/insights/case-study/ace-your-inventory-kpis-with-cloud-based-automation-o9-and-beat",
+        "https://www.gspann.com/insights/case-study/achieve-99-compliance-and-5000-roi-with-automated-aws-tagging",
+        "https://www.gspann.com/insights/case-study/achieve-faster-time-to-market-by-improving-code-quality-with-jenkins-ci-cd-pipeline",
+        "https://www.gspann.com/insights/case-study/agentic-ai-data-engineering-reduces-etl-effort",
+        "https://www.gspann.com/insights/case-study/agentic-ai-test-automation-reduces-qa-effort",
+        "https://www.gspann.com/insights/case-study/ai-saas-success-proves-ai-strategy-needs-data-strategy",
+        "https://www.gspann.com/insights/case-study/ai-unifies-a-bnpl-platform-serving-20m-users-across-ios-and-android",
+        "https://www.gspann.com/insights/case-study/an-end-to-end-automated-testing-framework-reduced-turnaround-time-by-40-percent",
+        "https://www.gspann.com/insights/case-study/an-it-system-health-dashboard-identifies-issues-before-they-occur",
+        "https://www.gspann.com/insights/case-study/automate-product-data-with-salsify-pim-for-seamless-amazon-sync-and-faster-time-to-market",
+        "https://www.gspann.com/insights/case-study/automated-cloud-overage-detection-saves-company-10-in-annual-cloud-costs",
+        "https://www.gspann.com/insights/case-study/automated-qe-solution-provides-fast-and-accurate-access-to-data",
+        "https://www.gspann.com/insights/case-study/automated-regression-testing-for-ui-and-apis-improves-application-performance-and-scalability",
+        "https://www.gspann.com/insights/case-study/automotive-mirror-manufacturer-boosts-b2b-and-b2c-e-commerce-performance-with-bigcommerce-and-contenthubgpt",
+        "https://www.gspann.com/insights/case-study/balance-your-customers-privacy-and-experience-by-integrating-salesforce-with-nice-incontact",
+        "https://www.gspann.com/insights/case-study/become-data-confident-with-data-pipeline-automation",
+        "https://www.gspann.com/insights/case-study/bigquery-unlocks-near-real-time-access-to-business-critical-dashboards",
+        "https://www.gspann.com/insights/case-study/billing-and-loyalty-automation-boosts-customer-retention",
+        "https://www.gspann.com/insights/case-study/boomi-agentic-ai-automates-ar-reconciliation",
+        "https://www.gspann.com/insights/case-study/boost-website-traffic-and-sales-by-integrating-salesforce-commerce-cloud-with-feedonomics",
+        "https://www.gspann.com/insights/case-study/boost-your-mobile-commerce-with-salesforce-commerce-cloud-to-expand-into-new-markets",
+        "https://www.gspann.com/insights/case-study/bring-back-lost-customers-with-instant-back-in-stock-notifications",
+        "https://www.gspann.com/insights/case-study/cloud-modernization-of-b2b-order-processing-system-boosts-efficiency-and-saves-880k",
+        "https://www.gspann.com/insights/case-study/contenthubgpt-streamlines-accelerates-multi-brand-e-commerce-listings",
+        "https://www.gspann.com/insights/case-study/custom-boomi-edi-b2b-mapping-achieves-faster-partner-onboarding",
+        "https://www.gspann.com/insights/case-study/custom-offer-management-system-automation-boosts-customer-retention-rate-to-98",
+        "https://www.gspann.com/insights/case-study/dynamics-365-test-automation-cuts-release-time-by-90",
+        "https://www.gspann.com/insights/case-study/empowering-learners-with-enhanced-course-discovery-and-engagement-through-contenthubgpt",
+        "https://www.gspann.com/insights/case-study/enable-smart-search-for-your-b2b-aem-based-website-using-algolia",
+        "https://www.gspann.com/insights/case-study/enabled-tracking-and-reporting-for-a-manufacturing-company-with-sap-hana-powered-analytics",
+        "https://www.gspann.com/insights/case-study/enhance-your-customer-experience-with-salesforce-storefront-reference-architecture-sfra",
+        "https://www.gspann.com/insights/case-study/ensure-seamless-customer-experience-while-migrating-your-digital-wallet-to-google-cloud",
+        "https://www.gspann.com/insights/case-study/from-days-to-hours-reducing-time-to-market-with-salsify-pim-and-elastic-path-integration",
+        "https://www.gspann.com/insights/case-study/gain-a-decisive-edge-over-your-competition-by-integrating-aem-with-pim",
+        "https://www.gspann.com/insights/case-study/gain-peace-of-mind-by-automating-your-ssl-certificate-management",
+        "https://www.gspann.com/insights/case-study/get-real-time-analytics-dashboard-for-your-databricks-notebook-resources-with-overwatch",
+        "https://www.gspann.com/insights/case-study/google-bigquery-manages-your-tag-data-to-reduce-cart-abandonment-and-drive-sales",
+        "https://www.gspann.com/insights/case-study/google-cloud-platform-powers-real-time-actionable-insights-for-informed-decision-making",
+        "https://www.gspann.com/insights/case-study/implemented-ccpa-compliance-for-a-japanese-conglomerate-on-its-loyalty-platform",
+        "https://www.gspann.com/insights/case-study/improve-data-governance-by-modernizing-legacy-systems",
+        "https://www.gspann.com/insights/case-study/improve-your-website-performance-and-gain-actionable-customer-insights-using-adobe-experience-cloud",
+        "https://www.gspann.com/insights/case-study/integrate-stibo-systems-pim-to-get-a-unified-view-of-product-data-and-reduce-time-to-market-by-50-percent",
+        "https://www.gspann.com/insights/case-study/launch-landing-pages-60-percent-faster-with-next-js-and-builder-io",
+        "https://www.gspann.com/insights/case-study/leverage-gcp-firebase-and-swift-to-boost-your-bottom-line",
+        "https://www.gspann.com/insights/case-study/leverage-predictive-analytics-to-minimize-risk-and-augment-supply-chain-management",
+        "https://www.gspann.com/insights/case-study/making-e-commerce-inclusive-accessibility-compliance-boosts-ux-and-builds-trust",
+        "https://www.gspann.com/insights/case-study/matching-fast-food-with-faster-tech-reinventing-the-drive-thru-experience",
+        "https://www.gspann.com/insights/case-study/migration-to-bigquery-delivers-deep-analytics-with-precision-5x-faster",
+        "https://www.gspann.com/insights/case-study/modernize-supply-chain-management-via-an-efficient-stock-transfer-system",
+        "https://www.gspann.com/insights/case-study/mulesoft-is-the-key-to-a-complete-mobile-storefront-replacement-on-an-sfcc-site",
+        "https://www.gspann.com/insights/case-study/omnichannel-quality-engineering-makes-order-management-system-transition-a-breeze",
+        "https://www.gspann.com/insights/case-study/optimize-order-workflow-by-automating-changes-in-product-attributes",
+        "https://www.gspann.com/insights/case-study/otp-login-improves-customer-experience-and-loyalty",
+        "https://www.gspann.com/insights/case-study/personalized-customer-experience-through-adobe-target-driven-product-recommendations",
+        "https://www.gspann.com/insights/case-study/predictive-analytics-using-pyspark-can-solve-your-product-availability-problems",
+        "https://www.gspann.com/insights/case-study/product-data-accuracy-across-23-countries-with-qe-at-scale",
+        "https://www.gspann.com/insights/case-study/qe-best-practices-accelerate-customer-confidence-and-growth-for-a-global-sportswear-retailer",
+        "https://www.gspann.com/insights/case-study/react-native-app-modernization-typescript-migration-ada-compliance",
+        "https://www.gspann.com/insights/case-study/react-native-upgrade-from-legacy-burden-to-modern-asset",
+        "https://www.gspann.com/insights/case-study/reduce-e-commerce-store-downtime-with-splunk-alerts",
+        "https://www.gspann.com/insights/case-study/reduce-insight-lag-by-99-with-ai-powered-voice-of-customer-analytics",
+        "https://www.gspann.com/insights/case-study/reduce-product-time-to-market-to-just-two-hours-with-salsify-pxm-and-contenthubgpt",
+        "https://www.gspann.com/insights/case-study/reflecting-excellence-how-an-auto-mirror-leader-revved-up-product-descriptions-with-contenthubgpt",
+        "https://www.gspann.com/insights/case-study/remove-visual-inconsistencies-with-sauce-visual-regression-testing",
+        "https://www.gspann.com/insights/case-study/retail-demand-forecasting-transformation-with-o9-and-azure",
+        "https://www.gspann.com/insights/case-study/revamping-customer-support-for-50m-plus-users-with-a-scalable-cost-effective-chat-solution",
+        "https://www.gspann.com/insights/case-study/revamping-legacy-data-with-salsify-pim-helps-a-brand-development-company-scale-globally",
+        "https://www.gspann.com/insights/case-study/seamless-integration-across-mobile-e-commerce-apps-and-salesforce-commerce-cloud-using-mulesoft",
+        "https://www.gspann.com/insights/case-study/sell-new-products-sooner-by-increasing-the-performance-of-your-pim",
+        "https://www.gspann.com/insights/case-study/shorten-release-cycles-using-qa-automation-for-multiplatform-mobile-apps",
+        "https://www.gspann.com/insights/case-study/simplify-b2b-e-commerce-messaging-using-adobe-experience-manager",
+        "https://www.gspann.com/insights/case-study/slack-integration-improves-inventory-management",
+        "https://www.gspann.com/insights/case-study/truly-integrated-and-comprehensive-automated-testing-platform-using-testcomplete",
+        "https://www.gspann.com/insights/case-study/turning-data-chaos-into-inventory-planning-clarity",
+        "https://www.gspann.com/insights/case-study/unified-sfmc-recommendation-engine-drives-40-faster-campaign-setup",
+        "https://www.gspann.com/insights/case-study/use-adobe-experience-manager-to-automate-your-compliance-document-workflow",
+        "https://www.gspann.com/insights/case-study/velero-automation-reduces-kubernetes-backup-and-restore-time-by-over-80-percent",
+        "https://www.gspann.com/insights/event/a-proud-gold-sponsor-for-worqference-2024",
+        "https://www.gspann.com/insights/event/ai-in-test-automation-test-tribe-chicago",
+        "https://www.gspann.com/insights/event/boomi-world-tour-2026",
+        "https://www.gspann.com/insights/event/building-connections-and-preparing-for-an-ai-driven-future-at-boomi-world-tour-london-2024",
+        "https://www.gspann.com/insights/event/gspann-at-digital-shelf-summit-2025",
+        "https://www.gspann.com/insights/event/gspann-at-dreamforce-2025",
+        "https://www.gspann.com/insights/event/gspann-at-elevate-2025-the-global-commerce-summit",
+        "https://www.gspann.com/insights/event/gspann-at-groceryshop-2025-las-vegas",
+        "https://www.gspann.com/insights/event/gspann-at-groceryshop-2026",
+        "https://www.gspann.com/insights/event/gspann-at-nmsdc-2026",
+        "https://www.gspann.com/insights/event/gspann-at-retail-cio-connect-2026",
+        "https://www.gspann.com/insights/event/gspann-at-retail-club-ai-festival-2026",
+        "https://www.gspann.com/insights/event/gspann-at-salesforce-connections-2025",
+        "https://www.gspann.com/insights/event/gspann-at-shoptalk-fall-2024-transforming-retail-with-technology-and-innovation",
+        "https://www.gspann.com/insights/event/gspann-at-syndigo-connect-europe-2025",
+        "https://www.gspann.com/insights/event/gspann-at-syndigo-connect-uk-2026",
+        "https://www.gspann.com/insights/event/gspann-at-tricentis-transform-2025",
+        "https://www.gspann.com/insights/event/gspann-at-vivatech-2025",
+        "https://www.gspann.com/insights/event/gspann-is-a-gold-sponsor-at-syndigo-connect-2025",
+        "https://www.gspann.com/insights/event/gspann-is-proud-to-be-a-gold-sponsor-of-testflix-2024",
+        "https://www.gspann.com/insights/event/gspann-is-proud-to-be-a-silver-sponsor-of-adobe-summit-2024",
+        "https://www.gspann.com/insights/event/gspann-participates-in-eurostar-2024",
+        "https://www.gspann.com/insights/event/gspanns-journey-at-dreamforce-2024-embracing-the-future-of-ai-and-innovation",
+        "https://www.gspann.com/insights/event/how-mid-sized-enterprises-are-rethinking-gccs-in-india",
+        "https://www.gspann.com/insights/event/join-gspann-at-adobe-summit",
+        "https://www.gspann.com/insights/event/join-gspann-at-shoptalk-spring",
+        "https://www.gspann.com/insights/event/key-composable-commerce-innovations-at-elevate-2024",
+        "https://www.gspann.com/insights/event/meet-gspann-at-b2b-online-2025",
+        "https://www.gspann.com/insights/event/meet-gspann-at-bigcommerce-bigsummit-2025-emea",
+        "https://www.gspann.com/insights/event/meet-gspann-at-boomi-world-tour-london-2025",
+        "https://www.gspann.com/insights/event/meet-gspann-at-shoptalk-spring-2026",
+        "https://www.gspann.com/insights/event/reflecting-on-an-amazing-two-day-experience-at-salesforce-connections-2024",
+        "https://www.gspann.com/insights/event/salesforce-connections-2026",
+        "https://www.gspann.com/insights/event/syndigo-partner-kickoff-europe-2026",
+        "https://www.gspann.com/insights/newsroom/carlsberg-group-launches-its-first-ever-it-global-capability-centre-in-gurugram",
+        "https://www.gspann.com/insights/newsroom/gspann-acquires-zorang-contenthubgpt",
+        "https://www.gspann.com/insights/newsroom/gspann-joins-the-mach-alliance",
+        "https://www.gspann.com/insights/newsroom/gspann-top-100-best-workplaces-for-it-it-bpm-2025",
+        "https://www.gspann.com/insights/newsroom/gspann-top-50-best-workplaces-for-it-it-bpm-2026",
+        "https://www.gspann.com/insights/newsroom/us-based-gspann-expands-its-india-footprint",
+        "https://www.gspann.com/insights/webinar/genai-and-the-future-of-product-content-in-digital-commerce"
+      ],
+      "description": "Insight detail page (blog, case study, white paper, event, news, newsletter): title intro, then a body column with a right-hand sidebar, related-content slider and newsletter signup",
+      "blocks": []
+    },
+    {
+      "name": "webinar-registration",
+      "urls": [
+        "https://www.gspann.com/insights/webinar/liferay-dxp-vs-sitecore-platform-choice",
+        "https://www.gspann.com/insights/webinar/pxm-consolidation-roi-finance-scrutiny"
+      ],
+      "description": "Short page opening side by side: event intro text next to a registration form",
+      "blocks": []
+    },
+    {
+      "name": "webinar-detail",
+      "urls": [
+        "https://www.gspann.com/insights/webinar/ship-your-first-agentforce-agent-in-90-days"
+      ],
+      "description": "Side-by-side opening with intro and form, followed by a body column with right-hand sidebar and speaker cards",
+      "blocks": []
+    },
+    {
+      "name": "short-landing",
+      "urls": [
+        "https://www.gspann.com/solutions/contenthubgpt",
+        "https://www.gspann.com/solutions/finalselect",
+        "https://www.gspann.com/solutions/neon"
+      ],
+      "description": "Compact page with a heading hero on a dark background, one columns section and one card grid",
+      "blocks": []
+    },
+    {
+      "name": "homepage",
+      "urls": [
+        "https://www.gspann.com"
+      ],
+      "description": "Homepage: full-bleed hero with an AI prompt field, then partner logos, service tiles, stats and insight sections",
+      "blocks": [
+        {
+          "name": "hero-home",
+          "instances": [
+            "#main-content > section.hero-section"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com": [
+              "#main-content > section.hero-section > div.hero-background"
+            ]
+          }
+        },
+        {
+          "name": "promo-banner",
+          "instances": [
+            "#main-content > section.webinar-banner"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com": [
+              "#main-content > section.webinar-banner"
+            ]
+          }
+        },
+        {
+          "name": "cards-stats",
+          "instances": [
+            "#impact div.metrics-grid",
+            "section.agentic-ai-section div.agentic-stats-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com": [
+              "#impact > div > div.metrics-grid",
+              "#main-content > section.agentic-ai-section > div > div.agentic-ai-stats > div.agentic-stats-grid"
+            ]
+          }
+        },
+        {
+          "name": "logo-marquee",
+          "instances": [
+            "section.partners div.partners-marquee"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com": [
+              "#main-content > section.partners > div > div > div.partners-marquee"
+            ]
+          }
+        },
+        {
+          "name": "cards-icon",
+          "instances": [
+            "#services div.services-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com": [
+              "#services > div > div.services-grid"
+            ]
+          }
+        },
+        {
+          "name": "cards-text",
+          "instances": [
+            "section.agentic-ai-section div.agentic-ai-grid",
+            "section.industries-section div.industries-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com": [
+              "#main-content > section.agentic-ai-section > div > div.agentic-ai-grid",
+              "#main-content > section.industries-section > div > div.industries-grid"
+            ]
+          }
+        },
+        {
+          "name": "carousel-related",
+          "instances": [
+            "#insights > div.container"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com": [
+              "#insights > div > div.resource-carousel-inline"
+            ]
+          }
+        },
+        {
+          "name": "cta-form",
+          "instances": [
+            "#contact"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com": [
+              "#contact"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "hero",
+          "name": "Hero",
+          "selector": [
+            "#main-content > section.hero-section"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-home"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "promo",
+          "name": "Webinar promo",
+          "selector": [
+            "#main-content > section.webinar-banner"
+          ],
+          "style": "lavender",
+          "blocks": [
+            "promo-banner"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "impact",
+          "name": "Impact metrics",
+          "selector": [
+            "#impact"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-stats"
+          ],
+          "defaultContent": [
+            "#impact div.section-header > span",
+            "#impact div.section-header > h2",
+            "#impact div.section-header > p"
+          ]
+        },
+        {
+          "id": "partners",
+          "name": "Partners",
+          "selector": [
+            "#main-content > section.partners"
+          ],
+          "style": "light-gradient",
+          "blocks": [
+            "logo-marquee"
+          ],
+          "defaultContent": [
+            "section.partners div.partners-text"
+          ]
+        },
+        {
+          "id": "services",
+          "name": "Services",
+          "selector": [
+            "#services"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-icon"
+          ],
+          "defaultContent": [
+            "#services div.section-header > span",
+            "#services div.section-header > h2",
+            "#services div.section-header > p"
+          ]
+        },
+        {
+          "id": "agentic-ai",
+          "name": "Enterprise AI",
+          "selector": [
+            "#main-content > section.agentic-ai-section"
+          ],
+          "style": "dark",
+          "blocks": [
+            "cards-text",
+            "cards-stats"
+          ],
+          "defaultContent": [
+            "div.agentic-ai-header > span",
+            "div.agentic-ai-header > h2",
+            "div.agentic-ai-header > p",
+            "div.agentic-stats-cta-wrap"
+          ]
+        },
+        {
+          "id": "industries",
+          "name": "Industries",
+          "selector": [
+            "#main-content > section.industries-section"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-text"
+          ],
+          "defaultContent": [
+            "div.industries-header > span",
+            "div.industries-header > h2",
+            "div.industries-header > p"
+          ]
+        },
+        {
+          "id": "insights",
+          "name": "Latest insights",
+          "selector": [
+            "#insights"
+          ],
+          "style": null,
+          "blocks": [
+            "carousel-related"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "contact",
+          "name": "Contact",
+          "selector": [
+            "#contact"
+          ],
+          "style": "brand-gradient",
+          "blocks": [
+            "cta-form"
+          ],
+          "defaultContent": []
+        }
+      ],
+      "pageCleanup": {
+        "https://www.gspann.com": [
+          "#ch2-dialog",
+          "div.mobile-menu-overlay",
+          "div.mobile-menu-backdrop",
+          "div.ch2-settings.ch2-settings-scan"
+        ]
+      }
+    },
+    {
+      "name": "insights-listing",
+      "urls": [
+        "https://www.gspann.com/insights",
+        "https://www.gspann.com/insights/blog",
+        "https://www.gspann.com/insights/case-study",
+        "https://www.gspann.com/insights/event",
+        "https://www.gspann.com/insights/newsletter",
+        "https://www.gspann.com/insights/newsroom",
+        "https://www.gspann.com/insights/webinar",
+        "https://www.gspann.com/insights/white-paper"
+      ],
+      "description": "Insights hub listing: page title, filter row and a grid of insight cards with newsletter signup",
+      "blocks": [
+        {
+          "name": "insights-filter",
+          "instances": [
+            "#main-content > section.all-resources-section div.insights-filters-row"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/insights": [
+              "#main-content > section.all-resources-section > div > div.insights-filters-row"
+            ]
+          }
+        },
+        {
+          "name": "cards-insights-listing",
+          "instances": [
+            "#main-content > section.all-resources-section div.resources-grid"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/insights": [
+              "#main-content > section.all-resources-section > div > div.resources-grid"
+            ]
+          }
+        },
+        {
+          "name": "newsletter-signup",
+          "instances": [
+            "#main-content > section.cta-banner div.cta-banner-form-wrapper"
+          ],
+          "pageInstances": {
+            "https://www.gspann.com/insights": [
+              "#main-content > section.cta-banner > div > div > div"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "insights-hero",
+          "name": "Insights hero",
+          "selector": [
+            "#main-content > section.insights-hero"
+          ],
+          "style": "hub-hero",
+          "blocks": [],
+          "defaultContent": [
+            "#main-content > section.insights-hero div.insights-hero-content > span",
+            "#main-content > section.insights-hero div.insights-hero-content > h1",
+            "#main-content > section.insights-hero div.insights-hero-content > p"
+          ]
+        },
+        {
+          "id": "all-resources",
+          "name": "All resources",
+          "selector": [
+            "#main-content > section.all-resources-section"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "insights-filter",
+            "cards-insights-listing"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "newsletter",
+          "name": "Newsletter CTA",
+          "selector": [
+            "#main-content > section.cta-banner"
+          ],
+          "style": "cta-gradient",
+          "blocks": [
+            "newsletter-signup"
+          ],
+          "defaultContent": [
+            "#main-content > section.cta-banner div.cta-banner-content > h2",
+            "#main-content > section.cta-banner div.cta-banner-content > p"
+          ]
+        }
+      ],
+      "pageCleanup": {
+        "https://www.gspann.com/insights": [
+          "#ch2-dialog",
+          "div.mobile-menu-overlay",
+          "div.mobile-menu-backdrop",
+          "div.ch2-settings.ch2-settings-scan"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "projectType": "xwalk"
+  }
+}

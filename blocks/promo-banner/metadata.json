@@ -1,0 +1,23 @@
+{
+  "variantName": "promo-banner",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + link + image + text",
+    "purpose": "Webinar or event promotion strip on the homepage"
+  },
+  "contentPattern": {
+    "description": "Accent-bordered promo text (eyebrow, heading, CTA button) beside a round speaker portrait with name and role caption.",
+    "structure": "Row 1: portrait image. Row 2: rich text (eyebrow, heading, CTA). Row 3: caption (name, role)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_41dd34a9b801"
+  ],
+  "usage": "Webinar or event promotion strip on the homepage.",
+  "reuseGuidance": "Use for single promotional strips featuring a person. For multi-card promos use a cards variant."
+}

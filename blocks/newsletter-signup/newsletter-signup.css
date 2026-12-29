@@ -1,0 +1,129 @@
+/* newsletter-signup: source #approach .cta-banner-form-wrapper (email field + attached button).
+ * Section background, heading and spacing come from the section style (.section.cta-gradient). */
+
+.newsletter-signup {
+  max-width: 700px;
+  margin: 0 auto;
+  border: 0 solid var(--text-color);
+  text-align: center;
+}
+
+/* source .subscribe-form-input-wrapper */
+.newsletter-signup .newsletter-signup-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 8px;
+}
+
+.newsletter-signup .newsletter-signup-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* source .subscribe-form-input */
+.newsletter-signup .newsletter-signup-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  outline: none;
+  background-color: rgb(255 255 255 / 5%);
+  color: var(--text-light);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-base);
+  line-height: 1.6;
+}
+
+.newsletter-signup .newsletter-signup-input::placeholder {
+  color: rgb(255 255 255 / 50%);
+  opacity: 1;
+}
+
+.newsletter-signup .newsletter-signup-input:focus {
+  background-color: rgb(255 255 255 / 8%);
+}
+
+/* accessibility: the source removes the input outline; keep a visible keyboard indicator */
+.newsletter-signup .newsletter-signup-input:focus-visible {
+  outline: 2px solid var(--text-light);
+  outline-offset: -2px;
+}
+
+/* source .subscribe-form-button */
+.newsletter-signup .newsletter-signup-button {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 0 0 8px 8px;
+  background-color: #fff;
+  color: var(--background-darker);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-base);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* source .subscribe-form-button:hover (background white -> rgba(255,255,255,0.9), 0.3s) */
+.newsletter-signup .newsletter-signup-button:hover {
+  background-color: rgb(255 255 255 / 90%);
+}
+
+/* accessibility: the source has no visible button focus; keep a keyboard indicator inside the clipped form */
+.newsletter-signup .newsletter-signup-button:focus-visible {
+  background-color: rgb(255 255 255 / 90%);
+  outline: 2px solid var(--background-darker);
+  outline-offset: -4px;
+}
+
+.newsletter-signup .newsletter-signup-status {
+  margin: 16px 0 0;
+  color: var(--text-light);
+}
+
+.newsletter-signup .newsletter-signup-status:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .newsletter-signup .newsletter-signup-input {
+    transition:
+      color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .newsletter-signup .newsletter-signup-button {
+    transition: all var(--transition-normal);
+  }
+}
+
+@media (width >= 768px) {
+  .newsletter-signup .newsletter-signup-form {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .newsletter-signup .newsletter-signup-input {
+    padding: 20px 24px;
+    border-radius: 0;
+  }
+
+  .newsletter-signup .newsletter-signup-button {
+    padding: 20px 40px;
+    border-radius: 0;
+  }
+}

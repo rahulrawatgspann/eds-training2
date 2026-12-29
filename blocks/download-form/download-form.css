@@ -1,0 +1,233 @@
+/* download-form: source /contact form.contact-form (fields, opt-in + submit footer, consent copy).
+   The form band background/padding belongs to the section style, not this block. */
+.download-form {
+  max-width: 680px;
+  margin: 0 auto;
+  border: 0 solid;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.download-form .download-form-form {
+  margin: 0;
+}
+
+/* source .contact-form-row (gap 16px, margin-bottom 16px) + .contact-form-field (margin-bottom 12px) */
+.download-form .download-form-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px 16px;
+}
+
+.download-form .download-form-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.download-form .download-form-field-half {
+  margin-bottom: 16px;
+}
+
+/* source .contact-form-field label */
+.download-form .download-form-field label {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--text-color);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* source .contact-form-field input / textarea */
+.download-form .download-form-field input:not([type='checkbox']),
+.download-form .download-form-field textarea,
+.download-form .download-form-field select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: #fff;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 1.6;
+  outline: none;
+  transition: box-shadow 0.2s ease;
+}
+
+.download-form .download-form-field input::placeholder,
+.download-form .download-form-field textarea::placeholder {
+  color: rgb(26 26 46 / 50%);
+  opacity: 1;
+}
+
+/* source textarea keeps 14.4px at every width; text inputs are 16px on mobile */
+.download-form .download-form-field textarea {
+  min-height: 120px;
+  font-size: var(--body-font-size-xs);
+  resize: vertical;
+}
+
+/* source :focus: primary border + soft 3px ring */
+.download-form .download-form-field input:not([type='checkbox']):focus,
+.download-form .download-form-field textarea:focus,
+.download-form .download-form-field select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgb(0 93 255 / 10%);
+  outline: none;
+}
+
+/* source .contact-form-checkbox */
+.download-form .download-form-field-checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--text-secondary);
+}
+
+.download-form .download-form-field-checkbox input[type='checkbox'] {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.download-form .download-form-field-checkbox label {
+  margin: 0;
+  color: var(--text-secondary);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+/* source .contact-form-footer */
+.download-form .download-form-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+/* source .btn.btn-primary */
+.download-form .download-form-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 14px 32px;
+  border: 0 none;
+  border-radius: 8px;
+  background-color: var(--color-primary);
+  box-shadow: 0 4px 14px rgb(0 93 255 / 25%);
+  color: var(--text-light);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.download-form .download-form-submit:hover {
+  background-color: #0048cc;
+  box-shadow: 0 6px 20px rgb(0 93 255 / 35%);
+  transform: translateY(-2px);
+}
+
+/* source .contact-form-privacy + .recaptcha-notice */
+.download-form .download-form-consent p {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.download-form .download-form-consent > p:first-child,
+.download-form .download-form-consent > .prosemirror-editor:first-child p {
+  margin-top: 16px;
+  color: var(--text-secondary);
+}
+
+.download-form .download-form-consent a:any-link,
+.download-form .download-form-consent a:hover {
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.download-form .download-form-status {
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+
+.download-form .download-form-status:empty {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .download-form .download-form-field input:not([type='checkbox']):focus,
+  .download-form .download-form-field textarea:focus,
+  .download-form .download-form-field select:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .download-form .download-form-field input:not([type='checkbox']),
+  .download-form .download-form-field textarea,
+  .download-form .download-form-field select,
+  .download-form .download-form-submit {
+    transition: none;
+  }
+
+  .download-form .download-form-submit:hover {
+    transform: none;
+  }
+}
+
+@media (width >= 900px) {
+  .download-form .download-form-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .download-form .download-form-field {
+    grid-column: 1 / -1;
+  }
+
+  .download-form .download-form-field-half {
+    grid-column: auto;
+  }
+
+  .download-form .download-form-field input:not([type='checkbox']),
+  .download-form .download-form-field textarea,
+  .download-form .download-form-field select {
+    font-size: var(--body-font-size-xs);
+    line-height: 24px;
+  }
+
+  .download-form .download-form-field textarea {
+    min-height: 99px;
+  }
+
+  .download-form .download-form-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .download-form .download-form-submit {
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,211 @@
+/* base: article / insight teaser cards */
+:is(.cards-insights, .cards-insights .prosemirror-editor) > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.cards-insights .cards-insights-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cards-insights .cards-insights-card-image {
+  line-height: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.cards-insights .cards-insights-card-image p,
+.cards-insights .cards-insights-card-image picture {
+  display: block;
+  height: 100%;
+  margin: 0;
+}
+
+.cards-insights .cards-insights-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cards-insights .cards-insights-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 24px;
+}
+
+.cards-insights .cards-insights-card-body > :first-child,
+.cards-insights .cards-insights-card-body > .prosemirror-editor:first-child :is(h1, h2, h3, h4, h5, h6, p, ol, ul) {
+  margin-top: 0;
+}
+
+.cards-insights .cards-insights-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  margin: 0;
+}
+
+.cards-insights .cards-insights-tag {
+  align-self: flex-start;
+  margin: 0 0 16px;
+}
+
+.cards-insights .cards-insights-title,
+.cards-insights .cards-insights-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.cards-insights .cards-insights-excerpt {
+  -webkit-line-clamp: 3;
+}
+
+.cards-insights .cards-insights-cta {
+  margin: auto 0 0;
+  padding-top: 16px;
+  text-align: right;
+}
+
+@media (width >= 600px) {
+  :is(.cards-insights, .cards-insights .prosemirror-editor) > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  :is(.cards-insights, .cards-insights .prosemirror-editor) > ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* light: leadership / profile cards (image, name, role, bio), full text */
+.cards-insights.light {
+  color: var(--text-color);
+}
+
+.cards-insights.light .cards-insights-card {
+  background-color: var(--background-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cards-insights.light .cards-insights-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+}
+
+.cards-insights.light .cards-insights-card-image {
+  aspect-ratio: auto;
+  height: 300px;
+}
+
+.cards-insights.light .cards-insights-title,
+.cards-insights.light .cards-insights-excerpt {
+  display: block;
+  overflow: visible;
+}
+
+.cards-insights.light .cards-insights-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--heading-font-family);
+  font-size: 21.6px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: normal;
+  color: var(--text-color);
+}
+
+/* bio copy */
+.cards-insights.light .cards-insights-card-body p {
+  margin: 0 0 20px;
+  font-size: var(--body-font-size-xs);
+  line-height: 25.2px;
+  color: #444;
+}
+
+/* role line directly under the name */
+.cards-insights.light .cards-insights-card-body .cards-insights-subtitle,
+.cards-insights.light .cards-insights-card-body .prosemirror-editor:has(.cards-insights-title) + .prosemirror-editor p {
+  font-size: var(--body-font-size-s);
+  line-height: 1.6;
+  color: #555;
+}
+
+.cards-insights.light .cards-insights-card-body > :last-child,
+.cards-insights.light .cards-insights-card-body > .prosemirror-editor:last-child :is(h1, h2, h3, h4, h5, h6, p, ol, ul) {
+  margin-bottom: 0;
+}
+
+.cards-insights.light .cards-insights-cta {
+  margin-top: 0;
+  padding-top: 0;
+  text-align: left;
+}
+
+/* "Get In Touch →" (source .leader-contact-link) */
+.cards-insights.light .cards-insights-cta a:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-primary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+.cards-insights.light .cards-insights-arrow {
+  display: block;
+}
+
+.cards-insights.light .cards-insights-cta a:hover .cards-insights-arrow,
+.cards-insights.light .cards-insights-cta a:focus-visible .cards-insights-arrow {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cards-insights.light .cards-insights-arrow {
+    transition: transform 0.3s;
+  }
+}
+
+@media (width >= 900px) {
+  :is(.cards-insights.light, .cards-insights.light .prosemirror-editor) > ul {
+    gap: 32px;
+  }
+
+  .cards-insights.light .cards-insights-card-image {
+    height: 280px;
+  }
+
+  .cards-insights.light .cards-insights-card h3 {
+    line-height: 1.4;
+  }
+
+  .cards-insights.light .cards-insights-card-body .cards-insights-subtitle,
+  .cards-insights.light .cards-insights-card-body .prosemirror-editor:has(.cards-insights-title) + .prosemirror-editor p {
+    line-height: 1.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-insights.light .cards-insights-card {
+    transition: none;
+  }
+
+  .cards-insights.light .cards-insights-card:hover {
+    transform: none;
+  }
+}

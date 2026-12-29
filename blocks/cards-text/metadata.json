@@ -1,0 +1,47 @@
+{
+  "variantName": "cards-text",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + heading + text",
+    "purpose": "grid of boxed text cards: optional image, heading, text or list, and an optional link"
+  },
+  "contentPattern": {
+    "structure": "one row per card: optional image cell, then a rich-text cell with heading, paragraph(s) or list, and an optional link paragraph",
+    "rows": "repeating",
+    "cells": [
+      "image (optional)",
+      "text"
+    ]
+  },
+  "options": [
+    {
+      "class": "accent-border",
+      "label": "Accent Border"
+    },
+    {
+      "class": "locations",
+      "label": "Locations"
+    },
+    {
+      "class": "headquarters",
+      "label": "Headquarters"
+    },
+    {
+      "class": "offices",
+      "label": "Offices"
+    }
+  ],
+  "memberVariantIds": [
+    "v_582c816f4e2b",
+    "v_1744c137f7b0",
+    "v_b7a4df542fce",
+    "v_739b14c6b040"
+  ],
+  "usage": "Capability and industry card grids, AI services cards, office location cards on the contact page.",
+  "reuseGuidance": "Use for text-led card grids. Default is a two-up grid; accent-border adds a coloured left rule; locations is a three-up grid of address cards with phone and directions links. Use cards-insights for article teasers and cards-stats for numbers."
+}

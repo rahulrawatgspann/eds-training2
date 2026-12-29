@@ -1,0 +1,20 @@
+{
+  "variantName": "download-form",
+  "baseBlock": "custom",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "field + button + text + link",
+    "purpose": "Multi-field lead form (contact and gated white paper download) with an opt-in checkbox, submit button and consent text"
+  },
+  "contentPattern": {
+    "structure": "config rows (form action URL, submit label, consent richtext with privacy link) then one row per form field: label | name | type | placeholder | required | width"
+  },
+  "options": [],
+  "memberVariantIds": ["v_9ecda62d169b"],
+  "usage": "Contact page form and white paper download gate (full name, email, company, message, updates opt-in).",
+  "reuseGuidance": "Use for any multi-field lead or download form. For a single email field use newsletter-signup or cta-form. Without an action URL the form only confirms locally."
+}

@@ -1,0 +1,87 @@
+/* cards-certifications: source .certifications-grid (gspann.com/about) */
+.cards-certifications {
+  margin-top: 48px;
+  color: var(--text-color);
+}
+
+.cards-certifications ul:has(> li.cards-certifications-card) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.cards-certifications .cards-certifications-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0;
+  padding: 32px 24px;
+  border-radius: 12px;
+  background-color: var(--background-section);
+  text-align: center;
+}
+
+/* logo: 80px high, centred, never wider than the card */
+.cards-certifications .cards-certifications-card-image {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.cards-certifications .cards-certifications-card-image p,
+.cards-certifications .cards-certifications-card-image picture {
+  display: contents;
+}
+
+.cards-certifications .cards-certifications-card-image img {
+  display: block;
+  height: 80px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.cards-certifications .cards-certifications-card-body h3 {
+  margin: 0 0 12px;
+  color: var(--heading-color);
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 27px;
+}
+
+.cards-certifications .cards-certifications-card-body p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  line-height: 24.32px;
+}
+
+@media (width >= 600px) {
+  .cards-certifications ul:has(> li.cards-certifications-card) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 769px) {
+  .cards-certifications .cards-certifications-card-body h3 {
+    font-size: 17.6px;
+    line-height: 24.64px;
+  }
+
+  .cards-certifications .cards-certifications-card-body p {
+    font-size: var(--body-font-size-xs);
+    line-height: 23.4px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-certifications ul:has(> li.cards-certifications-card) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

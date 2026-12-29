@@ -1,0 +1,34 @@
+{
+  "variantName": "carousel-related",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + button",
+    "purpose": "related-content slider: a heading with prev/next arrows plus the article cards it scrolls"
+  },
+  "contentPattern": {
+    "structure": "optional first row with no image: eyebrow, heading and intro text; then one row per card: image cell and rich-text cell with content-type tag, heading, teaser and a Read More link",
+    "rows": "header row + repeating card rows",
+    "cells": [
+      "image",
+      "text"
+    ]
+  },
+  "options": [
+    {
+      "class": "purple-shadow",
+      "label": "Purple Shadow"
+    }
+  ],
+  "memberVariantIds": [
+    "v_c31a64661fca",
+    "v_60e51c4d2ac7",
+    "v_03395151be77"
+  ],
+  "usage": "\"You May Also Like\" on blog articles, \"Publications and Resources\" on industry pages, insights slider on the homepage.",
+  "reuseGuidance": "One block holds both the heading/arrows and the cards (do not split the heading into default content). Omit the header row when the section heading sits outside the block. Add purple-shadow for raised shadowed cards. Shows 1/2/3 cards per view by viewport; arrows and dots only appear when content overflows."
+}

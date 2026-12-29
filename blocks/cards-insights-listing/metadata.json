@@ -1,0 +1,23 @@
+{
+  "variantName": "cards-insights-listing",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + heading + text",
+    "purpose": "Insights hub / blog / case-study listing pages: long grid of teaser cards linking to detail pages, typically paired with the insights-filter block"
+  },
+  "contentPattern": {
+    "structure": "One row per insight: cell 1 = thumbnail image, cell 2 = optional badge (Featured) and content-type tag paragraphs, heading, excerpt, final Read More link. Long dense grid (3 columns desktop)."
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_ce66e6516f22",
+    "v_ce66e6516f22-1"
+  ],
+  "usage": "Insights hub / blog / case-study listing pages: long grid of teaser cards linking to detail pages, typically paired with the insights-filter block.",
+  "reuseGuidance": "Use for long listings. Cards expose data-tag for filtering; for a short curated row of teasers use cards-insights."
+}

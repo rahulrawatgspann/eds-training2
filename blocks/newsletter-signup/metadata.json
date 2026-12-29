@@ -1,0 +1,20 @@
+{
+  "variantName": "newsletter-signup",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "field + button",
+    "purpose": "Single-line email field with an attached Subscribe button"
+  },
+  "contentPattern": {
+    "structure": "row 1: email placeholder text; row 2: button label; row 3: optional form action URL"
+  },
+  "options": [],
+  "memberVariantIds": ["v_f3b4f478f6ca"],
+  "usage": "Site-wide newsletter subscription bar on contact, industry and insights pages.",
+  "reuseGuidance": "Use for a bare email + Subscribe form. When a heading/text accompanies the form use cta-form; for multi-field lead forms use download-form. Without an action URL the form only confirms locally."
+}

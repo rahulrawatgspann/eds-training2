@@ -1,0 +1,599 @@
+/* cards-text: grid of text-led cards (base look) */
+.cards-text .cards-text-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.cards-text .cards-text-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid transparent;
+}
+
+.cards-text .cards-text-card-image {
+  line-height: 0;
+}
+
+.cards-text .cards-text-card-image p {
+  margin: 0;
+}
+
+.cards-text .cards-text-card-image picture {
+  display: block;
+}
+
+.cards-text .cards-text-card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 2;
+  object-fit: cover;
+}
+
+.cards-text .cards-text-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px 32px;
+}
+
+.cards-text .cards-text-card-link,
+.cards-text .cards-text-card-body .prosemirror-editor:has(.cards-text-card-link) {
+  margin-top: auto;
+}
+
+.cards-text .cards-text-card-phone {
+  margin-bottom: 8px;
+}
+
+@media (width >= 900px) {
+  .cards-text .cards-text-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * accent-border (default, light sections): white offering cards with a
+ * tinted icon tile (source industry pages #solutions .offering-card)
+ * ------------------------------------------------------------------------- */
+.cards-text.accent-border {
+  color: var(--text-color);
+  border: 0 solid;
+}
+
+.cards-text.accent-border .cards-text-list {
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+
+.cards-text.accent-border .cards-text-card {
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background-color: var(--background-color);
+}
+
+.cards-text.accent-border .cards-text-card-body {
+  padding: 24px;
+}
+
+.cards-text.accent-border .cards-text-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e0ecff 0%, #f0f5ff 100%);
+  color: var(--color-primary);
+}
+
+.cards-text.accent-border .cards-text-card-icon .icon,
+.cards-text.accent-border .cards-text-card-icon img,
+.cards-text.accent-border .cards-text-card-icon .cards-text-svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.cards-text.accent-border .cards-text-card-body h3 {
+  margin: 0 0 12px;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cards-text.accent-border .cards-text-card-body p {
+  margin: 0 0 20px;
+  color: #666;
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  line-height: 1.6;
+}
+
+@media (width >= 481px) {
+  .cards-text.accent-border .cards-text-card-body {
+    padding: 32px;
+  }
+}
+
+@media (width >= 769px) {
+  .cards-text.accent-border .cards-text-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-text.accent-border .cards-text-card-body h3 {
+    line-height: 1.4;
+  }
+}
+
+@media (width >= 1201px) {
+  .cards-text.accent-border .cards-text-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * locations: white image cards linking to an industry page
+ * (source .industry-card; the whole card is the link target)
+ * ------------------------------------------------------------------------- */
+.cards-text.locations {
+  color: var(--text-color);
+  border: 0 solid;
+}
+
+.cards-text.locations .cards-text-list {
+  gap: 16px;
+}
+
+.cards-text.locations .cards-text-card {
+  position: relative;
+  border: 0;
+  border-radius: 20px;
+  background-color: var(--background-color);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 20%);
+
+  /* source end state of the scroll-in reveal (also shown when motion is reduced) */
+  transform: translateY(0);
+}
+
+.cards-text.locations .cards-text-card:hover,
+.cards-text.locations .cards-text-card:has(a:focus-visible) {
+  box-shadow: 0 20px 40px rgb(0 0 0 / 30%);
+}
+
+.cards-text.locations .cards-text-card:has(a:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.cards-text.locations .cards-text-card-image {
+  overflow: hidden;
+}
+
+.cards-text.locations .cards-text-card-image img {
+  height: 180px;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.cards-text.locations .cards-text-card:hover .cards-text-card-image img,
+.cards-text.locations .cards-text-card:has(a:focus-visible) .cards-text-card-image img {
+  transform: scale(1.05);
+}
+
+.cards-text.locations .cards-text-card-body {
+  padding: 20px;
+}
+
+.cards-text.locations .cards-text-card-body h4 {
+  margin: 0 0 12px;
+  color: var(--heading-color);
+  font-family: var(--body-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.cards-text.locations .cards-text-card-body p {
+  margin: 0 0 16px;
+  color: #666;
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  line-height: 1.6;
+}
+
+.cards-text.locations .cards-text-card-body .cards-text-card-link {
+  margin: 0;
+  font-size: var(--body-font-size-xs);
+  line-height: 25.6px;
+}
+
+.cards-text.locations .cards-text-card-link a:any-link {
+  display: inline-block;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cards-text.locations .cards-text-card-link a:hover {
+  color: var(--color-primary);
+}
+
+/* card hover grows the "Explore … →" link (source .industry-card:hover .industry-link) */
+.cards-text.locations .cards-text-card:hover .cards-text-card-link a,
+.cards-text.locations .cards-text-card:has(a:focus-visible) .cards-text-card-link a {
+  transform: scale(1.1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cards-text.locations .cards-text-card-link a:any-link {
+    transition: transform 0.3s ease;
+  }
+}
+
+/* card focus ring replaces the link's own ring (the whole card is the target);
+   browsers without :has() keep the global link ring */
+@supports selector(:has(*)) {
+  .cards-text.locations .cards-text-card-link a:focus-visible {
+    outline: none;
+  }
+}
+
+/* stretch the card's link over the whole card, as on the source */
+.cards-text.locations .cards-text-card-link a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+@media (width >= 900px) {
+  .cards-text.locations .cards-text-list {
+    gap: 40px;
+  }
+
+  .cards-text.locations .cards-text-card-image img {
+    height: 240px;
+  }
+
+  .cards-text.locations .cards-text-card-body {
+    padding: 32px;
+  }
+}
+
+/* scroll-in reveal (source .industry-card.animate-ready -> .animate-in); classes set by JS only */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* hover/focus image zoom (source .industry-card:hover img, 0.3s ease) */
+  .cards-text.locations .cards-text-card-image img {
+    transition: transform var(--transition-normal);
+  }
+
+  .cards-text .cards-text-card.cards-text-reveal {
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .cards-text .cards-text-card.cards-text-reveal:not(.cards-text-revealed) {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .cards-text .cards-text-card.cards-text-reveal.cards-text-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * accent-border in a dark section (homepage AI section): translucent cards
+ * with a 3px blue-to-violet rule on the left edge (source .agentic-ai-card)
+ * ------------------------------------------------------------------------- */
+.section.dark .cards-text.accent-border .cards-text-list {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.section.dark .cards-text.accent-border .cards-text-card {
+  position: relative;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 8px;
+  background-color: rgb(255 255 255 / 4%);
+  transition: background-color var(--transition-fast);
+}
+
+.section.dark .cards-text.accent-border .cards-text-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--color-primary) 0%, #6b4bff 100%);
+  pointer-events: none;
+}
+
+.section.dark .cards-text.accent-border .cards-text-card:hover {
+  border-color: rgb(255 255 255 / 16%);
+  background-color: rgb(255 255 255 / 7%);
+}
+
+.section.dark .cards-text.accent-border .cards-text-card-body {
+  padding: 28px 28px 28px 32px;
+}
+
+.section.dark .cards-text.accent-border .cards-text-card-body h3 {
+  margin: 0 0 12px;
+  color: var(--text-light);
+  font-family: var(--body-font-family);
+  font-size: 18.4px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.section.dark .cards-text.accent-border .cards-text-card-body p {
+  margin: 0;
+  color: rgb(255 255 255 / 72%);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  line-height: 1.65;
+}
+
+@media (width >= 900px) {
+  .section.dark .cards-text.accent-border .cards-text-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section.dark .cards-text.accent-border .cards-text-card-body h3 {
+    line-height: 1.4;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * offices + headquarters (contact page): white address cards
+ * (source .office-card / .headquarters-card). Card bodies use normal block flow,
+ * as on the source, so the base auto top margin on links has no effect.
+ * ------------------------------------------------------------------------- */
+
+/* these selectors only ever match .offices/.headquarters cards, so ordering
+   against the other looks' selectors does not affect the cascade */
+/* stylelint-disable no-descending-specificity */
+.cards-text.offices,
+.cards-text.headquarters {
+  margin-top: 50px;
+  color: var(--text-color);
+  border: 0 solid;
+}
+
+.cards-text.offices .cards-text-list {
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.cards-text.headquarters .cards-text-list {
+  grid-template-columns: 1fr;
+  gap: 25px;
+}
+
+.cards-text.offices .cards-text-card,
+.cards-text.headquarters .cards-text-card {
+  border: 1px solid #e2e8f0;
+  background-color: var(--background-color);
+}
+
+.cards-text.offices .cards-text-card {
+  border-radius: 12px;
+}
+
+.cards-text.headquarters .cards-text-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 6%);
+}
+
+.cards-text.offices .cards-text-card-body,
+.cards-text.headquarters .cards-text-card-body {
+  display: block;
+}
+
+.cards-text.offices .cards-text-card-body {
+  padding: 24px 20px;
+}
+
+.cards-text.headquarters .cards-text-card-body {
+  padding: 30px;
+}
+
+/* headquarters building icon */
+.cards-text.headquarters .cards-text-card-icon {
+  margin-bottom: 20px;
+  color: #4361ee;
+  line-height: 0;
+}
+
+.cards-text.headquarters .cards-text-card-icon .icon,
+.cards-text.headquarters .cards-text-card-icon img,
+.cards-text.headquarters .cards-text-card-icon .cards-text-svg {
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+
+/* city / office title */
+.cards-text.offices .cards-text-card-body h3,
+.cards-text.headquarters .cards-text-card-body h3 {
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 19.2px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.cards-text.offices .cards-text-card-body h3 {
+  margin: 0 0 8px;
+}
+
+.cards-text.headquarters .cards-text-card-body h3 {
+  margin: 0 0 12px;
+}
+
+/* address lines (every remaining paragraph) */
+.cards-text.offices .cards-text-card-body p,
+.cards-text.headquarters .cards-text-card-body p {
+  margin: 0;
+  color: #64748b;
+  font-family: var(--body-font-family);
+}
+
+.cards-text.offices .cards-text-card-body p {
+  font-size: var(--body-font-size-xs);
+  line-height: 1.6;
+}
+
+.cards-text.headquarters .cards-text-card-body p {
+  font-size: var(--body-font-size-s);
+  line-height: 1.7;
+}
+
+/* company line: the paragraph right after the title */
+.cards-text.offices .cards-text-card-body .cards-text-card-subtitle,
+.cards-text.offices .cards-text-card-body .prosemirror-editor:has(h3) + .prosemirror-editor p,
+.cards-text.headquarters .cards-text-card-body .cards-text-card-subtitle,
+.cards-text.headquarters .cards-text-card-body .prosemirror-editor:has(h3) + .prosemirror-editor p {
+  margin-bottom: 4px;
+  color: #334155;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.cards-text.offices .cards-text-card-body .cards-text-card-subtitle,
+.cards-text.offices .cards-text-card-body .prosemirror-editor:has(h3) + .prosemirror-editor p {
+  font-size: var(--body-font-size-xs);
+}
+
+.cards-text.headquarters .cards-text-card-body .cards-text-card-subtitle,
+.cards-text.headquarters .cards-text-card-body .prosemirror-editor:has(h3) + .prosemirror-editor p {
+  font-size: var(--body-font-size-base);
+}
+
+/* "(Formerly …)" note under the company */
+.cards-text.offices .cards-text-card-body .cards-text-card-note,
+.cards-text.headquarters .cards-text-card-body .cards-text-card-note {
+  color: #64748b;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.cards-text.offices .cards-text-card-body .cards-text-card-note {
+  margin-bottom: 12px;
+  font-size: 12.8px;
+}
+
+.cards-text.headquarters .cards-text-card-body .cards-text-card-note {
+  margin-bottom: 16px;
+  font-size: 13.6px;
+}
+
+/* phone and Get Directions links; the top margin closes the address block */
+.cards-text.offices .cards-text-card-body .cards-text-card-link {
+  margin-top: 16px;
+}
+
+.cards-text.offices .cards-text-card:has(.cards-text-card-phone) .cards-text-card-link:not(.cards-text-card-phone) {
+  margin-top: 10px;
+}
+
+.cards-text.headquarters .cards-text-card-body .cards-text-card-link {
+  margin-top: 20px;
+}
+
+main .cards-text.offices .cards-text-card-link a:any-link,
+main .cards-text.headquarters .cards-text-card-link a:any-link {
+  color: #4361ee;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+main .cards-text.offices .cards-text-card-link a:hover,
+main .cards-text.headquarters .cards-text-card-link a:hover {
+  color: #4361ee;
+  text-decoration: underline;
+}
+
+main .cards-text.offices .cards-text-card-phone a:any-link {
+  display: block;
+  font-size: var(--body-font-size-s);
+}
+
+main .cards-text.offices .cards-text-card-link:not(.cards-text-card-phone) a:any-link,
+main .cards-text.headquarters .cards-text-card-link:not(.cards-text-card-phone) a:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+main .cards-text.offices .cards-text-card-link:not(.cards-text-card-phone) a:any-link {
+  font-size: var(--body-font-size-xs);
+}
+
+main .cards-text.headquarters .cards-text-card-link:not(.cards-text-card-phone) a:any-link {
+  font-size: var(--body-font-size-s);
+}
+
+/* decorative arrow after "Get Directions" (source span.arrow); hidden from assistive tech */
+main .cards-text.offices .cards-text-card-link:not(.cards-text-card-phone) a::after,
+main .cards-text.headquarters .cards-text-card-link:not(.cards-text-card-phone) a::after {
+  content: '→' / '';
+}
+
+@media (width >= 481px) {
+  .cards-text.offices .cards-text-card-body {
+    padding: 30px;
+  }
+
+  .cards-text.headquarters .cards-text-card-body h3 {
+    font-size: 22.4px;
+  }
+}
+
+@media (width >= 769px) {
+  .cards-text.offices .cards-text-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  .cards-text.headquarters .cards-text-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+
+  .cards-text.headquarters .cards-text-card-body {
+    padding: 40px;
+  }
+
+  .cards-text.offices .cards-text-card-body h3,
+  .cards-text.headquarters .cards-text-card-body h3 {
+    line-height: 1.4;
+  }
+
+  .cards-text.offices .cards-text-card-body .cards-text-card-subtitle,
+  .cards-text.offices .cards-text-card-body .prosemirror-editor:has(h3) + .prosemirror-editor p,
+  .cards-text.offices .cards-text-card-body .cards-text-card-note,
+  .cards-text.headquarters .cards-text-card-body .cards-text-card-subtitle,
+  .cards-text.headquarters .cards-text-card-body .prosemirror-editor:has(h3) + .prosemirror-editor p,
+  .cards-text.headquarters .cards-text-card-body .cards-text-card-note {
+    line-height: 1.7;
+  }
+}
+
+@media (width >= 1025px) {
+  .cards-text.offices .cards-text-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

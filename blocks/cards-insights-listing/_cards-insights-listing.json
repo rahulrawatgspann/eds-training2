@@ -1,0 +1,70 @@
+{
+  "definitions": [
+    {
+      "title": "Cards Insights Listing",
+      "id": "cards-insights-listing",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Cards Insights Listing",
+              "filter": "cards-insights-listing"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Cards Insights Listing Card",
+      "id": "cards-insights-listing-card",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Cards Insights Listing Card",
+              "model": "cards-insights-listing-card"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "cards-insights-listing-card",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Image",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "label": "Image Alt Text",
+          "value": ""
+        },
+        {
+          "component": "richtext",
+          "name": "text",
+          "value": "",
+          "label": "Text",
+          "valueType": "string"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "cards-insights-listing",
+      "components": [
+        "cards-insights-listing-card"
+      ]
+    }
+  ]
+}

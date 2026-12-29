@@ -1,0 +1,11 @@
+{
+  "status": "success",
+  "url": "https://www.gspann.com/information-security-policy",
+  "path": "sai-alakunta-training/information-security-policy",
+  "timestamp": "2026-12-29T06:24:08.992Z",
+  "title": "Information Security Policy - GSPANN Technologies | GSPANN",
+  "template": "content-page",
+  "blocks": [],
+  "damAssets": "[{\"from\":\"https://cdn.sanity.io/images/l19qdyr5/production/2a4a5a248c85c254363bb1e919c9015816338c1b-1200x630.jpg\",\"to\":\"/content/dam/eds-training-2/sai-alakunta-training/images/2a4a5a248c85c254363bb1e919c9015816338c1b-1200x630.jpg\"}]",
+  "importScript": "496c28ea6231"
+}

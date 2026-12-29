@@ -44,6 +44,18 @@
               "value": "news"
             }
           ]
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "nav",
+          "label": "Navigation fragment"
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "footer",
+          "label": "Footer fragment"
         }
       ]
     }

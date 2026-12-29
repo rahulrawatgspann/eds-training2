@@ -1,0 +1,23 @@
+{
+  "variantName": "hero-service",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "image + heading + text + link",
+    "purpose": "Opening hero on service, industry and solution pages"
+  },
+  "contentPattern": {
+    "description": "Full-bleed background image; H1 headline, intro paragraph, primary CTA button.",
+    "structure": "Row 1: background image. Row 2: rich text (H1, intro paragraph, CTA link(s))"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_19d2d28bacea"
+  ],
+  "usage": "Opening hero on service, industry and solution pages.",
+  "reuseGuidance": "Use for page-opening heroes with background photo, headline, intro and CTA. The in-page anchor nav shown over the screenshot is not part of this block."
+}

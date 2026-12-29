@@ -1,0 +1,29 @@
+{
+  "variantName": "insights-filter",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "button",
+    "purpose": "Above the insights listing grid to filter cards client-side"
+  },
+  "contentPattern": {
+    "description": "Horizontal row of taxonomy filter controls (Services, Industries, Capabilities, Partners, Solutions, optional Content Type), each opening a list of values.",
+    "structure": "One row per filter: cell 1 filter label, cell 2 list of values, cell 3 optional key"
+  },
+  "options": [
+    {
+      "class": "dropdowns",
+      "label": "Dropdowns"
+    }
+  ],
+  "memberVariantIds": [
+    "v_446f2e7506c5",
+    "v_83363eb70a4e"
+  ],
+  "usage": "Above the insights listing grid to filter cards client-side.",
+  "reuseGuidance": "Place in the same page as a cards-insights-listing block. Items match cards by data-<key> attribute when present, else by card text. Emits insights-filter:change events. The dropdowns option renders pill triggers that open a menu of value buttons (source .filter-dropdown)."
+}

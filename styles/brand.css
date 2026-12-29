@@ -1,0 +1,76 @@
+/*
+ * GSPANN brand tokens, extracted from https://www.gspann.com/ computed styles
+ * (see migration-work/brand.json).
+ */
+
+:root {
+  /* brand colors */
+  --color-primary: #005dff;
+  --color-primary-dark: #0047cc;
+  --color-accent: #f4a300;
+  --brand-gradient: linear-gradient(135deg, #6a1ccc 0%, #b71fa9 30%, #e91e63 70%, #bc131f 100%);
+
+  /* surfaces */
+  --background-color: #fff;
+  --background-section: #f8f9fb;
+  --background-lavender: #ece9fc;
+  --background-dark: #141b41;
+  --background-darker: #0f122e;
+  --background-dark-gradient: linear-gradient(135deg, #0f122e 0%, #141b41 100%);
+  --background-contact-gradient: linear-gradient(135deg, #141b41 0%, #1e2749 100%);
+  --border-color: #e5e7eb;
+
+  /* text */
+  --text-color: #1a1a2e;
+  --heading-color: #0f122e;
+  --text-secondary: #5a5a6e;
+  --text-light: #fff;
+  --text-light-muted: rgb(255 255 255 / 70%);
+  --link-color: var(--color-primary);
+  --link-hover-color: var(--color-primary-dark);
+
+  /* legacy boilerplate aliases */
+  --light-color: var(--background-section);
+  --dark-color: var(--background-dark);
+
+  /* fonts */
+  --body-font-family: inter, inter-fallback, -apple-system, blinkmacsystemfont, 'Segoe UI', sans-serif;
+  --heading-font-family: 'Source Serif 4', source-serif-4-fallback, serif;
+
+  /* body sizes */
+  --body-font-size-l: 20px;
+  --body-font-size-m: 18px;
+  --body-font-size-base: 16px;
+  --body-font-size-s: 15.2px;
+  --body-font-size-xs: 14.4px;
+
+  /* heading sizes (mobile first) */
+  --heading-font-size-xxl: 28px;
+  --heading-font-size-xl: 30px;
+  --heading-font-size-l: 22px;
+  --heading-font-size-m: 20px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 16px;
+
+  /* effects */
+  --shadow-sm: 0 2px 4px #0000000f;
+  --shadow-md: 0 4px 12px #00000014;
+  --shadow-lg: 0 10px 30px #0000001f;
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+
+  /* layout */
+  --content-max-width: 1280px;
+  --content-padding-x: 12px;
+  --section-padding-y: 32px;
+  --nav-height: 84px;
+}
+
+@media (width >= 768px) {
+  :root {
+    --heading-font-size-xxl: 64px;
+    --heading-font-size-xl: 34px;
+    --content-padding-x: 24px;
+    --section-padding-y: 60px;
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "variantName": "logo-marquee",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image",
+    "purpose": "Partner/technology logo strip on the homepage"
+  },
+  "contentPattern": {
+    "description": "Single row of partner logos scrolling continuously.",
+    "structure": "One row per logo: cell 1 logo image, cell 2 optional link"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_3856525b7c1b"
+  ],
+  "usage": "Partner/technology logo strip on the homepage.",
+  "reuseGuidance": "Use for any continuously scrolling logo strip. Static wrapped row when reduced motion is requested."
+}

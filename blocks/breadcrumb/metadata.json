@@ -1,0 +1,20 @@
+{
+  "variantName": "breadcrumb",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "links",
+    "purpose": "Breadcrumb trail of parent page links shown above article and content page headings"
+  },
+  "contentPattern": {
+    "structure": "one cell holding the parent page links in order (list or paragraphs), optionally followed by the current page title as plain text; when empty the trail is built from the page URL"
+  },
+  "options": [],
+  "memberVariantIds": ["v_809dd76c16ab"],
+  "usage": "About, blog, case study and other article-style pages, placed at the top of the first section.",
+  "reuseGuidance": "Use for any parent-link trail. The last item renders as the current page (aria-current). Do not use for in-page navigation or tabs."
+}

@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://www.gspann.com/industries/financial-services",
+  "path": "sai-alakunta-training/industries/financial-services",
+  "timestamp": "2026-12-29T06:01:13.001Z",
+  "title": "Financial Services Solutions | GSPANN Technologies",
+  "template": "landing-page",
+  "blocks": [
+    "hero-service",
+    "cards-text",
+    "newsletter-signup",
+    "cards-stats",
+    "cards-segment",
+    "callout",
+    "carousel-related",
+    "anchor-menu"
+  ],
+  "damAssets": "[{\"from\":\"https://cdn.sanity.io/images/l19qdyr5/production/9f2e48c0cf3c97113a82360f1d3704d9d6339a89-1920x600.jpg\",\"to\":\"/content/dam/eds-training-2/sai-alakunta-training/images/9f2e48c0cf3c97113a82360f1d3704d9d6339a89-1920x600.jpg\"},{\"from\":\"https://cdn.sanity.io/images/l19qdyr5/production/838f8754326ea02f587e15390bb000b63bd00378-2100x900.jpg\",\"to\":\"/content/dam/eds-training-2/sai-alakunta-training/images/838f8754326ea02f587e15390bb000b63bd00378-2100x900.jpg\"},{\"from\":\"https://cdn.sanity.io/images/l19qdyr5/production/b23ad54595f1b2b843f9d86c33bde439480f169a-2100x900.jpg\",\"to\":\"/content/dam/eds-training-2/sai-alakunta-training/images/b23ad54595f1b2b843f9d86c33bde439480f169a-2100x900.jpg\"},{\"from\":\"https://cdn.sanity.io/images/l19qdyr5/production/144d482186745810579d63afa772c7334efe63a3-2100x900.jpg\",\"to\":\"/content/dam/eds-training-2/sai-alakunta-training/images/144d482186745810579d63afa772c7334efe63a3-2100x900.jpg\"},{\"from\":\"https://cdn.sanity.io/images/l19qdyr5/production/30eaf143dbbf373078432f259c79cd379ef45f6b-2100x900.jpg\",\"to\":\"/content/dam/eds-training-2/sai-alakunta-training/images/30eaf143dbbf373078432f259c79cd379ef45f6b-2100x900.jpg\"},{\"from\":\"https://cdn.sanity.io/images/l19qdyr5/production/a7726764ddf86810ac65ab6ff9c71bcbd52b2f2e-2100x900.jpg\",\"to\":\"/content/dam/eds-training-2/sai-alakunta-training/images/a7726764ddf86810ac65ab6ff9c71bcbd52b2f2e-2100x900.jpg\"},{\"from\":\"https://cdn.sanity.io/images/l19qdyr5/production/ff21ab4aa6604830988f55caa784130e8e3d1728-2100x900.jpg\",\"to\":\"/content/dam/eds-training-2/sai-alakunta-training/images/ff21ab4aa6604830988f55caa784130e8e3d1728-2100x900.jpg\"}]",
+  "importScript": "540739b48cef"
+}

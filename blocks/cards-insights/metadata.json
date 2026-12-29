@@ -1,0 +1,28 @@
+{
+  "variantName": "cards-insights",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + heading + text",
+    "purpose": "Teaser cards for articles, case studies, white papers, or people (leadership) with an image on top and a call-to-action link at the bottom"
+  },
+  "contentPattern": {
+    "structure": "One row per card: cell 1 = image, cell 2 = optional tag paragraph (e.g. CASE STUDY), heading, excerpt paragraph(s), final paragraph with a link (Read More / Get In Touch)."
+  },
+  "options": [
+    {
+      "class": "light",
+      "label": "Light"
+    }
+  ],
+  "memberVariantIds": [
+    "v_cefb1691f6ce",
+    "v_a257ef2d41bd"
+  ],
+  "usage": "Teaser cards for articles, case studies, white papers, or people (leadership) with an image on top and a call-to-action link at the bottom.",
+  "reuseGuidance": "Default: article teasers with content-type tag and clamped title/excerpt. light: person/profile cards with full text and a CTA (no clamping)."
+}

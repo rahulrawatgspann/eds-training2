@@ -1,0 +1,33 @@
+{
+  "variantName": "cards-icon",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text",
+    "purpose": "Feature / benefit grids made of an icon, a title and a short description; also service tiles that link to detail pages"
+  },
+  "contentPattern": {
+    "structure": "One row per card: cell 1 = small icon (SVG/image), cell 2 = heading + description (+ optional short highlighted note). Optional cell 3 / link in the text = destination; with tile-arrow the whole tile becomes the link and shows an arrow."
+  },
+  "options": [
+    {
+      "class": "tile-arrow",
+      "label": "Tile Arrow"
+    },
+    {
+      "class": "icon-top-centred",
+      "label": "Icon Top Centred"
+    }
+  ],
+  "memberVariantIds": [
+    "v_591714489d61",
+    "v_b5fe6be96a09",
+    "v_d007e57988c9"
+  ],
+  "usage": "Feature / benefit grids made of an icon, a title and a short description; also service tiles that link to detail pages.",
+  "reuseGuidance": "Default: icon left of text. tile-arrow: link tiles (icon + title + arrow). icon-top-centred: icon stacked above centred text in a bordered card."
+}

@@ -1,0 +1,23 @@
+{
+  "variantName": "hero-home",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "large",
+    "structure": "image",
+    "purpose": "Homepage opening hero with background photo and a prompt-style input"
+  },
+  "contentPattern": {
+    "description": "Full-bleed background image; eyebrow, H1 headline, intro paragraph; AI prompt input with submit arrow.",
+    "structure": "Row 1: background image. Row 2: rich text (eyebrow paragraph, H1, intro). Row 3: prompt placeholder text. Row 4: prompt action link (form submits ?q= to it)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_903b47a6ef8c"
+  ],
+  "usage": "Homepage opening hero with background photo and a prompt-style input.",
+  "reuseGuidance": "Use only for the homepage hero with a prompt input. For service/industry page heroes with a CTA button use hero-service."
+}

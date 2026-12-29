@@ -1,0 +1,221 @@
+/* anchor-menu: sticky in-page menu (source #main-content > nav.secondary-nav) */
+
+/* the section sticks under the fixed header; the menu overlays the top of the hero like the source */
+main > .section.anchor-menu-section {
+  position: sticky;
+  top: var(--nav-height, 84px);
+  z-index: 10;
+  height: 52px;
+  padding: 0;
+  background: none;
+}
+
+main > .section.anchor-menu-section:has(+ .section.hero-service-container) {
+  margin-bottom: -52px;
+}
+
+main > .section.anchor-menu-section > .anchor-menu-wrapper {
+  max-width: none;
+  height: 100%;
+  padding: 0;
+}
+
+.anchor-menu {
+  position: absolute;
+  inset: 0 0 auto;
+  background: linear-gradient(135deg, #2244e7 0%, #6a1ccc 50%, #bc131f 100%);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+  color: var(--text-light);
+  font-family: var(--body-font-family);
+}
+
+.anchor-menu .anchor-menu-nav {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--content-padding-x);
+}
+
+/* desktop title (static); hidden on mobile where the toggle carries the title */
+.anchor-menu .anchor-menu-title {
+  display: none;
+  margin: 0;
+  color: var(--text-light);
+  font-size: var(--body-font-size-base);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* mobile dropdown toggle */
+.anchor-menu .anchor-menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: 14px 0;
+  border: 0;
+  background: none;
+  color: var(--text-light);
+  font-family: inherit;
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+  line-height: 1;
+  text-align: start;
+  cursor: pointer;
+}
+
+.anchor-menu .anchor-menu-toggle::after {
+  content: "\25BE";
+  color: rgb(255 255 255 / 80%);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.anchor-menu.is-open .anchor-menu-toggle::after {
+  transform: rotate(180deg);
+}
+
+.anchor-menu .anchor-menu-toggle:focus-visible,
+.anchor-menu .anchor-menu-link:focus-visible {
+  outline: 2px solid var(--text-light);
+  outline-offset: -2px;
+}
+
+/* links: collapsed dropdown on mobile */
+.anchor-menu .anchor-menu-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  visibility: hidden;
+}
+
+.anchor-menu.is-open .anchor-menu-list {
+  max-height: 400px;
+  visibility: visible;
+}
+
+.anchor-menu .anchor-menu-list li {
+  display: flex;
+  align-items: stretch;
+  white-space: nowrap;
+}
+
+.anchor-menu a.anchor-menu-link:any-link {
+  display: block;
+  padding: 14px 0;
+  color: rgb(255 255 255 / 90%);
+  font-size: var(--body-font-size-xs);
+  font-weight: 300;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.anchor-menu a.anchor-menu-link:hover {
+  color: var(--text-light);
+}
+
+.anchor-menu a.anchor-menu-link.active {
+  padding: 14px 12px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 15%);
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anchor-menu .anchor-menu-toggle::after {
+    transition: transform 0.3s;
+  }
+
+  .anchor-menu .anchor-menu-list {
+    transition: max-height 0.3s, visibility 0s linear 0.3s;
+  }
+
+  .anchor-menu.is-open .anchor-menu-list {
+    transition: max-height 0.3s, visibility 0s;
+  }
+
+  .anchor-menu a.anchor-menu-link:any-link {
+    transition: all var(--transition-fast);
+  }
+}
+
+@media (width >= 768px) {
+  main > .section.anchor-menu-section {
+    height: 60px;
+  }
+
+  main > .section.anchor-menu-section:has(+ .section.hero-service-container) {
+    margin-bottom: -60px;
+  }
+
+  .anchor-menu {
+    height: 100%;
+  }
+
+  .anchor-menu .anchor-menu-nav {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 40px;
+    height: 100%;
+  }
+
+  .anchor-menu .anchor-menu-title {
+    display: flex;
+    align-items: center;
+  }
+
+  .anchor-menu .anchor-menu-toggle {
+    display: none;
+  }
+
+  .anchor-menu .anchor-menu-list {
+    flex-direction: row;
+    justify-content: flex-end;
+    max-height: none;
+    overflow: auto hidden;
+    visibility: visible;
+    scrollbar-width: none;
+  }
+
+  .anchor-menu .anchor-menu-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .anchor-menu a.anchor-menu-link:any-link {
+    display: flex;
+    align-items: center;
+    padding: 22px 24px;
+    font-size: var(--body-font-size-base);
+  }
+
+  .anchor-menu a.anchor-menu-link:hover {
+    background: rgb(255 255 255 / 15%);
+  }
+
+  .anchor-menu a.anchor-menu-link.active {
+    padding: 22px 24px;
+    border-radius: 0;
+    background: rgb(255 255 255 / 25%);
+  }
+}
+
+/* in-page targets land right below the header + menu */
+main .section[data-anchor] {
+  scroll-margin-top: calc(var(--nav-height, 84px) + 52px);
+}
+
+@media (width >= 768px) {
+  main .section[data-anchor] {
+    scroll-margin-top: calc(var(--nav-height, 84px) + 60px);
+  }
+}

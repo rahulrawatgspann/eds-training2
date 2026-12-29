@@ -1,0 +1,20 @@
+{
+  "variantName": "callout",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link",
+    "purpose": "Centred rounded panel with a heading, short supporting text and a single call-to-action button"
+  },
+  "contentPattern": {
+    "structure": "row 1: heading and supporting text (richtext); row 2: button link with label"
+  },
+  "options": [],
+  "memberVariantIds": ["v_23818a6a9363"],
+  "usage": "Closing call to action on industry and case study pages (e.g. 'Ready to transform ...? Contact Us').",
+  "reuseGuidance": "Use for a short centred heading/text/button panel without a form. For CTAs with an email field use cta-form; for image-led banners use promo-banner."
+}

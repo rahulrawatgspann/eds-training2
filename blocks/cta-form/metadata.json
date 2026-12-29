@@ -1,0 +1,22 @@
+{
+  "variantName": "cta-form",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text + field + button",
+    "purpose": "Closing call-to-action banner with a heading, supporting text and an inline email capture form"
+  },
+  "contentPattern": {
+    "structure": "row 1: heading and text; row 2: optional button link; row 3: optional form box heading/text; row 4: email placeholder; row 5: submit label; row 6: disclaimer; row 7: optional form action URL"
+  },
+  "options": [
+    { "class": "split", "label": "Split" }
+  ],
+  "memberVariantIds": ["v_29b68e28eea2", "v_29b68e28eea2-1"],
+  "usage": "Default: centred CTA with email field on solution pages (e.g. 'Get Free Shelf Assessment'). Split: homepage closing CTA with a consultation button on the left and a 'Stay Informed' email box on the right.",
+  "reuseGuidance": "Use when a heading/text CTA includes an email field. For button-only CTAs use callout; for a bare subscribe bar use newsletter-signup; for multi-field lead forms use download-form. Without an action URL the form only confirms locally."
+}

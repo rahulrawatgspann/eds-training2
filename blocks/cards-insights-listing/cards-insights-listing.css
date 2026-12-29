@@ -1,0 +1,219 @@
+/* cards-insights-listing: source .resources-grid of .resource-card teasers (gspann.com/insights) */
+.cards-insights-listing {
+  margin: 48px 0 0;
+  border: 0 solid;
+  color: var(--text-color);
+}
+
+.cards-insights-listing .cards-insights-listing-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+/* source .resource-card */
+.cards-insights-listing .cards-insights-listing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--background-color);
+  box-shadow: var(--shadow-md);
+
+  /* source .animate-in end state, also the reduced-motion / no-JS state */
+  transform: translateY(0);
+}
+
+.cards-insights-listing .cards-insights-listing-card:hover {
+  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+}
+
+/* cards removed by the insights-filter block (li[hidden] / li[data-filtered-out]) */
+.cards-insights-listing .cards-insights-listing-card[hidden],
+.cards-insights-listing .cards-insights-listing-card[data-filtered-out] {
+  display: none;
+}
+
+/* source a.resource-card-link: the whole card is the link */
+.cards-insights-listing .cards-insights-listing-card-link {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.cards-insights-listing .cards-insights-listing-card-link:hover {
+  text-decoration: none;
+}
+
+/* the card clips overflow, so draw the focus ring inside it */
+.cards-insights-listing .cards-insights-listing-card-link:focus-visible {
+  border-radius: 12px;
+  outline-offset: -3px;
+}
+
+/* source .resource-card-image */
+.cards-insights-listing .cards-insights-listing-card-image {
+  position: relative;
+  flex-shrink: 0;
+  height: 220px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.cards-insights-listing .cards-insights-listing-card-image p,
+.cards-insights-listing .cards-insights-listing-card-image picture {
+  display: block;
+  height: 100%;
+  margin: 0;
+}
+
+.cards-insights-listing .cards-insights-listing-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* source .resource-card-content */
+.cards-insights-listing .cards-insights-listing-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 16px;
+}
+
+/* source .featured-pill-badge, over the image */
+.cards-insights-listing .cards-insights-listing-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: #f5a623;
+  color: #1a1a1a;
+  font-size: 11.2px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* source .resource-type-badge */
+.cards-insights-listing .cards-insights-listing-tag {
+  align-self: flex-start;
+  margin: 0 0 16px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background-color: #f3eefe;
+  color: #7c3aed;
+  font-size: 11.2px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cards-insights-listing .cards-insights-listing-card-body .prosemirror-editor:has(.cards-insights-listing-tag) {
+  align-self: flex-start;
+}
+
+/* source .resource-card-title (2-line clamp) */
+.cards-insights-listing .cards-insights-listing-card-body h3 {
+  display: -webkit-box;
+  margin: 0 0 14px;
+  overflow: hidden;
+  color: var(--heading-color);
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-base);
+  font-weight: 600;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* source .resource-card-excerpt (3-line clamp) */
+.cards-insights-listing .cards-insights-listing-excerpt {
+  display: -webkit-box;
+  margin: 0 0 20px;
+  overflow: hidden;
+  color: rgb(82 95 127);
+  font-size: var(--body-font-size-s);
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* source .resource-card-footer / .resource-card-readmore */
+.cards-insights-listing .cards-insights-listing-cta {
+  margin: auto 0 0;
+  padding-top: 20px;
+  font-size: var(--body-font-size-xs);
+  line-height: 25.6px;
+  text-align: right;
+}
+
+.cards-insights-listing .cards-insights-listing-card-body .prosemirror-editor:has(.cards-insights-listing-cta) {
+  margin-top: auto;
+}
+
+.cards-insights-listing .cards-insights-listing-readmore,
+.cards-insights-listing .cards-insights-listing-cta a:any-link {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cards-insights-listing .cards-insights-listing-arrow {
+  display: inline-block;
+}
+
+@media (width > 768px) {
+  .cards-insights-listing .cards-insights-listing-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .cards-insights-listing .cards-insights-listing-card-body {
+    padding: 24px;
+  }
+
+  .cards-insights-listing .cards-insights-listing-card-body h3 {
+    font-size: 21.6px;
+  }
+}
+
+@media (width > 1200px) {
+  .cards-insights-listing .cards-insights-listing-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* motion: Read More arrow nudge and scroll-in reveal, only when motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  .cards-insights-listing .cards-insights-listing-arrow {
+    transition: transform 0.2s ease;
+  }
+
+  .cards-insights-listing .cards-insights-listing-card:hover .cards-insights-listing-arrow,
+  .cards-insights-listing .cards-insights-listing-card:focus-within .cards-insights-listing-arrow {
+    transform: translateX(4px);
+  }
+
+  /* source .animate-ready -> .animate-in */
+  .cards-insights-listing.cards-insights-listing-animate .cards-insights-listing-card {
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .cards-insights-listing.cards-insights-listing-animate .cards-insights-listing-card:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}

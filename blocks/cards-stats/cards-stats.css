@@ -1,0 +1,335 @@
+/* cards-stats: row of key figures (source #impact .metrics-grid) */
+.cards-stats .cards-stats-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px;
+}
+
+.cards-stats .cards-stats-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  /* source end state of the scroll-in reveal (also shown when motion is reduced) */
+  transform: translateY(0);
+}
+
+.cards-stats .cards-stats-card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.cards-stats .cards-stats-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 0;
+  color: var(--heading-color);
+  font-family: var(--body-font-family);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cards-stats .cards-stats-number {
+  display: block;
+}
+
+.cards-stats .cards-stats-suffix {
+  display: block;
+  font-size: 22.4px;
+  line-height: 1;
+}
+
+main .cards-stats .cards-stats-label {
+  display: block;
+  margin: 16px 0 0;
+}
+
+/* default (light): centred white stat cards, source #impact .impact-metrics-grid */
+.cards-stats:not(.dark) {
+  border-top: 0 solid currentcolor;
+  color: var(--text-color);
+}
+
+.cards-stats:not(.dark) .cards-stats-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.cards-stats:not(.dark) .cards-stats-card {
+  padding: 32px;
+  border-radius: 16px;
+  background-color: var(--background-color);
+  box-shadow: 0 4px 20px rgb(0 0 0 / 5%);
+  text-align: center;
+}
+
+.cards-stats:not(.dark) .cards-stats-value {
+  justify-content: center;
+  color: var(--color-primary);
+  font-size: clamp(40px, 3.5vw, 50.4px);
+  line-height: 1;
+}
+
+.cards-stats:not(.dark) .cards-stats-suffix {
+  margin-left: 4px;
+  font-size: clamp(24px, 1.8vw, 25.92px);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+main .cards-stats:not(.dark) .cards-stats-label {
+  color: #555;
+  font-size: 12.8px;
+  line-height: 1.5;
+}
+
+/* dark: left-aligned stats with a short primary accent bar above each value */
+.cards-stats.dark {
+  border-top: 0 solid currentcolor;
+  color: var(--text-color);
+}
+
+.cards-stats.dark .cards-stats-list {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.cards-stats.dark .cards-stats-card {
+  padding: 24px 16px;
+  border: 1px solid transparent;
+  text-align: left;
+}
+
+.cards-stats.dark .cards-stats-card::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  width: 30px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--color-primary);
+}
+
+main .cards-stats.dark .cards-stats-label {
+  color: rgb(15 18 46 / 70%);
+  font-size: 12px;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+}
+
+/* dark variant inside the dark (#141b41) section: source .agentic-stats-grid */
+main .section.dark .cards-stats {
+  color: var(--text-light);
+}
+
+/* source .agentic-ai-stats: divider above the stats row when it follows other section content */
+main .section.dark .cards-stats-wrapper:not(:first-child) {
+  margin-top: 48px;
+  padding-top: 48px;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+}
+
+main .section.dark .cards-stats .cards-stats-list {
+  gap: 32px;
+}
+
+main .section.dark .cards-stats .cards-stats-card {
+  padding: 0;
+  border: 0;
+}
+
+main .section.dark .cards-stats .cards-stats-card::before {
+  content: none;
+}
+
+main .section.dark .cards-stats .cards-stats-value {
+  color: var(--text-light);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+main .section.dark .cards-stats .cards-stats-suffix {
+  margin-left: 4px;
+  font-size: 24px;
+}
+
+main .section.dark .cards-stats .cards-stats-label {
+  margin-top: 8px;
+  color: rgb(255 255 255 / 65%);
+  font-size: var(--body-font-size-s);
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+main .section.dark .cards-stats .cards-stats-label:has(a) {
+  margin-top: 12px;
+}
+
+main .section.dark .cards-stats a:any-link,
+main .section.dark .cards-stats a.button:any-link {
+  padding: 0;
+  border: 0;
+  background: none;
+
+  /* source uses #005dff here (3.2:1 on the navy band); a lighter blue keeps WCAG AA contrast */
+  color: rgb(77 141 255);
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+main .section.dark .cards-stats a:hover,
+main .section.dark .cards-stats a.button:hover,
+main .section.dark .cards-stats a:focus-visible {
+  color: var(--text-light);
+  text-decoration: underline;
+}
+
+main .section.dark .cards-stats a:focus-visible {
+  outline-color: var(--text-light);
+}
+
+/* scroll-in reveal (source .metric-item.animate-ready -> .animate-in); set by JS only */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .cards-stats .cards-stats-card.cards-stats-reveal {
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .cards-stats .cards-stats-card.cards-stats-reveal:not(.cards-stats-revealed) {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .cards-stats .cards-stats-card.cards-stats-reveal.cards-stats-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (width >= 600px) {
+  .cards-stats.dark .cards-stats-list,
+  main .section.dark .cards-stats .cards-stats-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 768px) {
+  .cards-stats:not(.dark) .cards-stats-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main .cards-stats:not(.dark) .cards-stats-label {
+    font-size: var(--body-font-size-xs);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-stats:not(.dark) .cards-stats-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cards-stats .cards-stats-value {
+    font-size: 5.5vw;
+  }
+
+  .cards-stats .cards-stats-suffix {
+    font-size: 3.3333vw;
+  }
+
+  .cards-stats.dark .cards-stats-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .cards-stats.dark .cards-stats-card {
+    padding: 40px 20px 20px 0;
+  }
+
+  .cards-stats.dark .cards-stats-card::before {
+    top: 24px;
+    left: 0;
+  }
+
+  main .cards-stats.dark .cards-stats-label {
+    font-size: 14px;
+  }
+
+  main .section.dark .cards-stats .cards-stats-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  main .section.dark .cards-stats .cards-stats-value {
+    font-size: 48px;
+  }
+}
+
+@media (width >= 1440px) {
+  .cards-stats .cards-stats-value {
+    font-size: 79.2px;
+  }
+
+  .cards-stats .cards-stats-suffix {
+    font-size: 48px;
+  }
+}
+
+/* default look inside the lavender band (about page): source .stats-bar, open left-aligned stats */
+main .section.light-lavender .cards-stats {
+  color: var(--text-color);
+}
+
+main .section.light-lavender .cards-stats .cards-stats-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+main .section.light-lavender .cards-stats .cards-stats-card {
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+
+main .section.light-lavender .cards-stats .cards-stats-value {
+  justify-content: flex-start;
+  margin: 0 0 8px;
+  color: var(--text-color);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+main .section.light-lavender .cards-stats .cards-stats-suffix {
+  margin-left: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+main .section.light-lavender .cards-stats .cards-stats-card .cards-stats-label {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--body-font-size-s);
+  line-height: 1.6;
+}
+
+@media (width >= 900px) {
+  main .section.light-lavender .cards-stats .cards-stats-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  main .section.light-lavender .cards-stats .cards-stats-value {
+    font-size: 48px;
+  }
+}

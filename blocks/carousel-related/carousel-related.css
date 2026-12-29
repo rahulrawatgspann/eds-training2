@@ -1,0 +1,402 @@
+/* carousel-related: source .section-header + .resource-carousel-inline (gspann.com #insights) */
+.carousel-related {
+  display: flow-root;
+  border: 0 solid;
+  color: var(--text-color);
+}
+
+/* header: intro (source .section-header), then the prev/next row (source .rc-nav-inline) */
+.carousel-related .carousel-related-header {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-bottom: 16px;
+}
+
+.carousel-related .carousel-related-header:has(.carousel-related-controls[hidden]) {
+  margin-bottom: 40px;
+}
+
+.carousel-related .carousel-related-intro {
+  max-width: 800px;
+}
+
+.carousel-related .carousel-related-intro-empty {
+  display: none;
+}
+
+.carousel-related .carousel-related-intro p {
+  max-width: 600px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+}
+
+.carousel-related .carousel-related-intro h1,
+.carousel-related .carousel-related-intro h2,
+.carousel-related .carousel-related-intro h3 {
+  margin: 0 0 16px;
+  color: var(--heading-color);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xl);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* source .section-tag: uppercase gradient text */
+.carousel-related .carousel-related-intro .carousel-related-eyebrow {
+  display: inline-block;
+  max-width: none;
+  margin: 0 0 16px;
+  background: var(--brand-gradient);
+  background-clip: text;
+  color: var(--text-color);
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  -webkit-text-fill-color: transparent;
+}
+
+.carousel-related .carousel-related-controls {
+  display: flex;
+  align-self: flex-end;
+  gap: 12px;
+}
+
+.carousel-related .carousel-related-controls[hidden] {
+  display: none;
+}
+
+/* source .rc-nav-btn */
+.carousel-related .carousel-related-prev,
+.carousel-related .carousel-related-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgb(197 202 211);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--heading-color);
+  cursor: pointer;
+}
+
+.carousel-related .carousel-related-prev svg,
+.carousel-related .carousel-related-next svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* source .rc-nav-btn:hover:not(.disabled), on the homepage and the industry pages */
+.carousel-related .carousel-related-prev:not([aria-disabled='true']):hover,
+.carousel-related .carousel-related-next:not([aria-disabled='true']):hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.carousel-related .carousel-related-prev[aria-disabled='true'],
+.carousel-related .carousel-related-next[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.3;
+}
+
+/* source .rc-track: the padding/negative margin keeps card shadows from being clipped */
+.carousel-related .carousel-related-track {
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 85%;
+  gap: 24px;
+  margin: -16px calc(-1 * var(--content-padding-x)) -44px;
+  padding: 16px var(--content-padding-x) 48px;
+  overflow-x: auto;
+  scroll-padding-inline: var(--content-padding-x);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel-related .carousel-related-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* source .resource-card */
+.carousel-related .carousel-related-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background-color: var(--background-color);
+  scroll-snap-align: start;
+  transform: translateY(0);
+}
+
+.carousel-related .carousel-related-card-image {
+  flex-shrink: 0;
+  height: 220px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.carousel-related .carousel-related-card-image p {
+  height: 100%;
+  margin: 0;
+}
+
+.carousel-related .carousel-related-card-image picture {
+  display: block;
+  height: 100%;
+}
+
+.carousel-related .carousel-related-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-related .carousel-related-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px;
+}
+
+/* source .resource-type-badge */
+.carousel-related .carousel-related-card-body .carousel-related-card-tag {
+  display: block;
+  align-self: flex-start;
+  margin: 0 0 16px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background-color: #f3eefe;
+  color: #7c3aed;
+  font-size: 11.2px;
+  font-weight: 700;
+  line-height: 16.64px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* source .resource-card-title (2-line clamp) */
+.carousel-related .carousel-related-card-body h3 {
+  display: -webkit-box;
+  margin: 0 0 14px;
+  overflow: hidden;
+  color: var(--heading-color);
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-base);
+  font-weight: 600;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* source .resource-card-excerpt (3-line clamp) */
+.carousel-related .carousel-related-card-body p {
+  display: -webkit-box;
+  margin: 0 0 20px;
+  overflow: hidden;
+  color: rgb(82 95 127);
+  font-size: var(--body-font-size-s);
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* source .resource-card-footer / .resource-card-readmore: flex row pushed to the end, text-align start */
+.carousel-related .carousel-related-card-body p:has(a) {
+  display: flex;
+  justify-content: flex-end;
+  margin: auto 0 0;
+  padding-top: 20px;
+  overflow: visible;
+  font-size: var(--body-font-size-xs);
+  line-height: 23.04px;
+  text-align: start;
+}
+
+.carousel-related .carousel-related-card-body .prosemirror-editor:has(a) {
+  margin-top: auto;
+}
+
+.carousel-related .carousel-related-card-body .prosemirror-editor:has(.carousel-related-card-tag) {
+  align-self: flex-start;
+}
+
+.carousel-related .carousel-related-card-body p:has(a) a:any-link {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* the whole card is the link target, as on the source */
+.carousel-related .carousel-related-card-body p:has(a) a:any-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* focus ring drawn on the card-sized link area */
+.carousel-related .carousel-related-card-body p:has(a) a:focus-visible {
+  outline: none;
+}
+
+.carousel-related .carousel-related-card-body p:has(a) a:focus-visible::after {
+  border-radius: 16px;
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* keep card fields clickable in the editors (DA quick-edit / Universal Editor) */
+.carousel-related .carousel-related-card:has(.prosemirror-editor) p:has(a) a:any-link::after,
+.carousel-related .carousel-related-card[data-aue-resource] p:has(a) a:any-link::after {
+  content: none;
+}
+
+.carousel-related .carousel-related-card-arrow {
+  display: inline-block;
+}
+
+@media (width >= 768px) {
+  .carousel-related .carousel-related-track {
+    grid-auto-columns: calc((100% - 24px) / 2);
+  }
+
+  .carousel-related .carousel-related-card-body {
+    padding: 24px;
+  }
+
+  .carousel-related .carousel-related-card-body h3 {
+    font-size: 21.6px;
+    line-height: 1.3;
+  }
+}
+
+@media (width >= 1200px) {
+  .carousel-related .carousel-related-track {
+    grid-auto-columns: calc((100% - 48px) / 3);
+  }
+}
+
+/* purple-shadow: borderless raised cards (source .resource-card box-shadow) */
+.carousel-related.purple-shadow .carousel-related-card {
+  border: 0;
+  box-shadow: var(--shadow-md);
+}
+
+.carousel-related.purple-shadow .carousel-related-card:hover,
+.carousel-related.purple-shadow .carousel-related-card:focus-within {
+  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+}
+
+.carousel-related .carousel-related-card:hover .carousel-related-card-arrow,
+.carousel-related .carousel-related-card:focus-within .carousel-related-card-arrow {
+  transform: translateX(4px);
+}
+
+/*
+ * purple-shadow in a light-grey section (industry pages, source .resource-carousel-section):
+ * the source .container carries the content padding, the header puts the
+ * prev/next row beside the intro on desktop and below it (left aligned) on mobile.
+ */
+.section.light-grey .carousel-related-wrapper:has(.carousel-related.purple-shadow) {
+  padding: 0;
+}
+
+.section.light-grey .carousel-related.purple-shadow {
+  padding: 0 var(--content-padding-x);
+}
+
+.section.light-grey .carousel-related.purple-shadow .carousel-related-header {
+  gap: 20px;
+  margin-bottom: 14px;
+}
+
+.section.light-grey .carousel-related.purple-shadow .carousel-related-header:has(.carousel-related-controls[hidden]) {
+  margin-bottom: 40px;
+}
+
+.section.light-grey .carousel-related.purple-shadow .carousel-related-controls {
+  align-self: flex-start;
+}
+
+.section.light-grey .carousel-related.purple-shadow .carousel-related-intro .carousel-related-eyebrow {
+  margin-bottom: 12px;
+  color: rgb(230 57 70);
+  letter-spacing: 1.5px;
+}
+
+.section.light-grey .carousel-related.purple-shadow .carousel-related-intro h1,
+.section.light-grey .carousel-related.purple-shadow .carousel-related-intro h2,
+.section.light-grey .carousel-related.purple-shadow .carousel-related-intro h3 {
+  margin-bottom: 12px;
+}
+
+.section.light-grey .carousel-related.purple-shadow .carousel-related-intro p:not(.carousel-related-eyebrow, .carousel-related-eyebrow p) {
+  color: rgb(82 95 127);
+  font-size: 16.8px;
+  line-height: 1.6;
+}
+
+
+@media (width >= 768px) {
+  .section.light-grey .carousel-related.purple-shadow .carousel-related-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .section.light-grey .carousel-related.purple-shadow .carousel-related-intro {
+    flex: 0 1 auto;
+  }
+
+  .section.light-grey .carousel-related.purple-shadow .carousel-related-controls {
+    flex-shrink: 0;
+    align-self: center;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .carousel-related .carousel-related-track {
+    scroll-behavior: smooth;
+  }
+
+  .carousel-related .carousel-related-prev,
+  .carousel-related .carousel-related-next {
+    transition: all 0.2s ease;
+  }
+
+  .carousel-related .carousel-related-card {
+    transition: box-shadow 0.25s ease;
+  }
+
+  .carousel-related .carousel-related-card-arrow {
+    transition: transform 0.2s ease;
+  }
+
+  /* scroll-in reveal (source .animate-ready -> .animate-in); hidden only after JS set it up */
+  .carousel-related .carousel-related-card.carousel-related-reveal {
+    transition: box-shadow 0.25s ease, opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .carousel-related .carousel-related-card.carousel-related-reveal:not(.carousel-related-revealed) {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .carousel-related .carousel-related-card.carousel-related-reveal.carousel-related-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,87 @@
+/* callout: source #connect .connect-cta-card */
+main .callout {
+  margin: 32px 0 0;
+  padding: 48px;
+  border: 0 solid;
+  border-radius: 16px;
+  background-image: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.callout .callout-inner,
+.callout .callout-content,
+.callout .callout-actions {
+  display: block;
+}
+
+.callout .callout-content h2,
+.callout .callout-content h3 {
+  margin: 0 0 16px;
+  color: var(--heading-color);
+  font-family: var(--heading-font-family);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.callout .callout-content p {
+  max-width: 600px;
+  margin: 0 auto 24px;
+  color: #64748b;
+  font-size: 17.6px;
+  line-height: 1.6;
+}
+
+.callout .callout-actions p {
+  margin: 0;
+}
+
+main .callout a.callout-button:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-primary);
+  box-shadow: 0 4px 14px rgb(0 93 255 / 25%);
+  color: var(--text-light);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+main .callout a.callout-button:hover {
+  background-color: var(--color-primary-dark);
+  box-shadow: 0 6px 20px rgb(0 93 255 / 35%);
+  color: var(--text-light);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+main .callout a.callout-button:focus-visible {
+  outline: 1px auto rgb(16 16 16);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main .callout a.callout-button:any-link {
+    transition: all var(--transition-normal);
+  }
+}
+
+@media (width >= 768px) {
+  .callout .callout-content h2,
+  .callout .callout-content h3 {
+    line-height: 1.4;
+  }
+
+  .callout .callout-content p {
+    line-height: 1.7;
+  }
+}

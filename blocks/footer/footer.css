@@ -1,20 +1,221 @@
+/* GSPANN footer: dark navy band, logo + 4 link columns, bottom bar with
+   social icons, legal links and copyright.
+   Mobile-first: base = single stacked column; 600 = two columns;
+   900 = three columns + horizontal bottom bar; 1200 = full desktop grid. */
+
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  background-color: rgb(15 18 46);
+  color: #fff;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 32px 0 20px;
 }
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+footer .footer-container {
+  box-sizing: border-box;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 12px;
 }
 
-footer .footer p {
+footer .footer p,
+footer .footer ul {
   margin: 0;
+  padding: 0;
+}
+
+footer .footer ul {
+  list-style: none;
+}
+
+/* link grid */
+footer .footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+footer .footer-logo {
+  display: flex;
+  align-items: flex-start;
+  grid-column: 1 / -1;
+  margin-bottom: 8px;
+}
+
+footer .footer-logo img {
+  display: block;
+  width: 128px;
+  height: auto;
+  max-width: 100%;
+}
+
+footer .footer .footer-heading {
+  margin: 0 0 12px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+footer .footer-links li {
+  margin-bottom: 12px;
+  padding: 4px 0;
+}
+
+footer .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: rgb(255 255 255 / 70%);
+  font-size: 15.2px;
+  line-height: 1.6;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+/* bottom bar */
+footer .footer-bottom {
+  display: flex;
+  flex-flow: column wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  text-align: center;
+}
+
+footer .footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+footer .footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 10%);
+  color: #fff;
+  transition: all 0.2s;
+}
+
+footer .footer-social img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+footer .footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+footer .footer-legal a {
+  color: rgb(255 255 255 / 60%);
+  font-size: 14px;
+  line-height: 1.6;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+footer .footer .footer-copyright {
+  color: rgb(255 255 255 / 50%);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* hover states */
+footer .footer-links a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+footer .footer-social a:hover {
+  background-color: rgb(0 93 255);
+  transform: translateY(-4px);
+}
+
+footer .footer-legal a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+@media (width >= 600px) {
+  footer {
+    padding: 40px 0 24px;
+  }
+
+  footer .footer-container {
+    padding: 0 20px;
+  }
+
+  footer .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 24px;
+    margin-bottom: 32px;
+  }
+
+  footer .footer-logo {
+    margin-bottom: 0;
+  }
+
+  footer .footer-bottom {
+    gap: 32px;
+    padding-top: 40px;
+  }
 }
 
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  footer {
+    padding: 60px 0 40px;
+  }
+
+  footer .footer-container {
+    padding: 0 24px;
+  }
+
+  footer .footer-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 24px;
+    margin-bottom: 60px;
+  }
+
+  footer .footer .footer-heading {
+    margin-bottom: 24px;
+  }
+
+  footer .footer-links li {
+    padding: 0;
+  }
+
+  footer .footer-links a {
+    display: inline;
+    min-height: 0;
+  }
+
+  footer .footer-bottom {
+    flex-direction: row;
+    text-align: start;
+  }
+}
+
+@media (width >= 1200px) {
+  footer .footer-grid {
+    grid-template-columns: 200px repeat(4, 1fr);
+    gap: 40px;
+  }
+
+  footer .footer-logo {
+    grid-column: auto;
   }
 }
