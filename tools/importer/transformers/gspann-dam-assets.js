@@ -44,6 +44,13 @@ function target(src, fallbackFolder) {
   const folder = folderFor(m[1], fallbackFolder);
   if (!folder) return null;
   u.hash = '';
+  // The CMS's SVG logos are raster images wrapped in SVG (often 50-400 KB), and
+  // Edge Delivery refuses to publish SVGs over 40 KB. Take a 2x PNG from the
+  // image CDN instead.
+  if (folder === 'images' && m[1] === 'svg' && u.hostname === 'cdn.sanity.io') {
+    u.search = '?fm=png&w=760';
+    return { from: u.href, to: `${DAM_ROOT}/${folder}/${name.replace(/\.svg$/, '.png')}` };
+  }
   return { from: u.href, to: `${DAM_ROOT}/${folder}/${name}` };
 }
 

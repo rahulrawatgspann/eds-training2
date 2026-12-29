@@ -660,6 +660,10 @@ var CustomImportScript = (() => {
     const folder = folderFor(m[1], fallbackFolder);
     if (!folder) return null;
     u.hash = "";
+    if (folder === "images" && m[1] === "svg" && u.hostname === "cdn.sanity.io") {
+      u.search = "?fm=png&w=760";
+      return { from: u.href, to: `${DAM_ROOT}/${folder}/${name.replace(/\.svg$/, ".png")}` };
+    }
     return { from: u.href, to: `${DAM_ROOT}/${folder}/${name}` };
   }
   function transform2(hookName, element, payload) {
