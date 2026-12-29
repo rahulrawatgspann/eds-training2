@@ -28,12 +28,27 @@
         "label": "Template",
         "options": [
           { "name": "Default", "value": "" },
-          { "name": "Article", "value": "article-page" },
           { "name": "Blog", "value": "blog" }
         ]
       },
-      { "component": "text", "name": "author", "label": "Author" },
-      { "component": "text", "name": "publication-date", "label": "Publication Date" }
+      {
+      "component": "text",
+      "name": "author",
+      "label": "Author",
+      "valueType": "string"
+      },
+      {
+        "component": "date-time",
+        "name": "publication-date",
+        "label": "Publication date",
+        "valueType": "date"
+      },
+      {
+        "component": "text",
+        "name": "related-tag",
+        "label": "Related articles tag",
+        "valueType": "string"
+      }
       ]
     }
   ]

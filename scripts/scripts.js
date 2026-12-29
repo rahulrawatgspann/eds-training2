@@ -13,6 +13,8 @@ import {
   getMetadata,
 } from './aem.js';
 
+const isInsideBlock = (el) => !!el.closest('main > div > div');
+
 /**
  * Moves all the attributes from a given elmenet to another given element.
  * @param {Element} from the element to copy attributes from
@@ -30,6 +32,28 @@ export function moveAttributes(from, to, attributes) {
       from.removeAttribute(attr);
     }
   });
+}
+
+function buildHeroBlock(main) {
+  const h1 = main.querySelector('h1');
+  const picture = main.querySelector('picture');
+  if (!h1 || !picture || isInsideBlock(h1) || isInsideBlock(picture)) return;
+  // eslint-disable-next-line no-bitwise
+  if (!(h1.compareDocumentPosition(picture) & Node.DOCUMENT_POSITION_PRECEDING)) return;
+  const section = document.createElement('div');
+  // Move (don't clone) the nodes so their data-aue-* attributes stay intact in UE.
+  section.append(buildBlock('hero', { elems: [picture, h1] }));
+  main.prepend(section);
+}
+
+function buildEmbedBlocks(main) {
+  main.querySelectorAll('a[href*="youtube.com/watch"], a[href*="youtu.be/"], a[href*="vimeo.com/"]')
+    .forEach((a) => {
+      const p = a.closest('p');
+      if (!p || isInsideBlock(p)) return;
+      if (p.textContent.trim() !== a.textContent.trim()) return; // link is part of a sentence
+      p.replaceWith(buildBlock('embed', { elems: [a] }));
+    });
 }
 
 /**
@@ -84,6 +108,8 @@ function buildAuthorBox(main) {
  */
 function buildAutoBlocks(main) {
   try {
+    buildHeroBlock(main);
+    buildEmbedBlocks(main);
     const template = getMetadata('template').toLowerCase();
 
     // only the page itself, not header, footer or fragments

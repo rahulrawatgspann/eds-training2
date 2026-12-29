@@ -1,3 +1,20 @@
+/* decorateTemplateAndTheme() puts the template name on <body>, so scope everything to it */
+body.article main .section > div {
+  max-width: 760px;
+}
+
+body.article main h1 {
+  margin-bottom: 8px;
+}
+
+body.article main .article-byline {
+  margin-top: 0;
+  color: #666;
+  font-size: var(--body-font-size-xs, 14px);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 /* two article blocks per row on desktop, within the same section */
 @media (width >= 900px) {
   main .section.article-container {

@@ -1,72 +1,40 @@
-import { createOptimizedPicture, getMetadata } from '../../scripts/aem.js';
-import { moveInstrumentation } from '../../scripts/scripts.js';
+import { buildBlock, getMetadata } from '../../scripts/aem.js';
 
-// turns a plain text field into the given element, keeping editor attributes
-function textElement(cell, tag, className) {
-  if (!cell) return null;
-  const source = cell.querySelector('p') || cell;
-  const element = document.createElement(tag);
-  element.className = className;
-  moveInstrumentation(source, element);
-  element.append(...source.childNodes);
-  return element;
-}
+/**
+ * Article template.
+ * Runs inside buildAutoBlocks(), before sections and blocks are decorated,
+ * so anything built here gets decorated and loaded like an authored block.
+ * Must stay synchronous: it re-runs whenever Universal Editor re-renders main.
+ * @param {Element} main
+ */
+export default function decorate(main) {
+  const h1 = main.querySelector('h1');
+  if (!h1 || main.querySelector('.article-byline')) return;
 
-function addByline(block) {
-  const text = [getMetadata('author'), getMetadata('publication-date')]
-    .filter(Boolean).join(' | ');
-  if (!text) return;
-
-  const byline = document.createElement('p');
-  byline.className = 'article-meta';
-  byline.textContent = text;
-
-  const heading = block.querySelector('h1, h2');
-  if (heading) heading.after(byline);
-  else block.prepend(byline);
-}
-
-export default function decorate(block) {
-  const [media, category, heading, author, date, body] = [...block.children]
-    .map((row) => row.firstElementChild);
-
-  const article = document.createElement('article');
-  article.className = 'article-card';
-
-  const header = document.createElement('header');
-  header.className = 'article-header';
-  const meta = document.createElement('div');
-  meta.className = 'article-meta';
-  meta.append(...[
-    textElement(author, 'span', 'article-author'),
-    textElement(date, 'span', 'article-date'),
-  ].filter(Boolean));
-  header.append(...[
-    textElement(category, 'p', 'article-category'),
-    textElement(heading, 'h2', 'article-title'),
-    meta,
-  ].filter(Boolean));
-
-  const img = media?.querySelector('img');
-  if (img) {
-    const picture = createOptimizedPicture(img.src, img.alt, false, [{ width: '1600' }]);
-    const optimized = picture.querySelector('img');
-    optimized.className = 'article-image';
-    moveInstrumentation(img, optimized);
-    img.closest('picture').replaceWith(picture);
-    media.className = 'article-media';
-    article.append(media);
+  // 1. Byline built from page metadata (author, publication-date).
+  const author = getMetadata('author');
+  const date = getMetadata('publication-date');
+  if (author || date) {
+    const byline = document.createElement('p');
+    byline.className = 'article-byline';
+    const parts = [];
+    if (author) parts.push(`By ${author}`);
+    if (date) {
+      const parsed = new Date(date);
+      parts.push(Number.isNaN(parsed.getTime())
+        ? date
+        : parsed.toLocaleDateString(document.documentElement.lang || 'en', { dateStyle: 'long' }));
+    }
+    byline.textContent = parts.join(' · ');
+    h1.after(byline);
   }
-  const content = document.createElement('div');
-  content.className = 'article-content';
-  content.append(header);
-  if (body) {
-    body.className = 'article-body';
-    content.append(body);
+
+  // 2. Auto block: append a "related-articles" block at the end of every article page,
+  //    driven by the "related-tag" metadata. Needs a matching /blocks/related-articles block.
+  const tag = getMetadata('related-tag');
+  if (tag && !main.querySelector('.related-articles')) {
+    const section = document.createElement('div');
+    section.append(buildBlock('related-articles', [['Tag', tag]]));
+    main.append(section);
   }
-  article.append(content);
-
-  block.replaceChildren(article);
-
-  if (document.body.classList.contains('article-page')) addByline(block);
 }
