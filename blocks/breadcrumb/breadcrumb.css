@@ -1,0 +1,85 @@
+/* stylelint-disable */
+
+.breadcrumb .m-0 {
+  margin: 0px
+}
+
+.breadcrumb .mx-2 {
+  margin-left: 0.5rem;
+  margin-right: 0.5rem
+}
+
+.breadcrumb .mx-auto {
+  margin-left: auto;
+  margin-right: auto
+}
+
+.breadcrumb .block {
+  display: block
+}
+
+.breadcrumb .flex {
+  display: flex
+}
+
+.breadcrumb .max-w-screen-xl {
+  max-width: 1280px
+}
+
+.breadcrumb .list-none {
+  list-style-type: none
+}
+
+.breadcrumb .flex-wrap {
+  flex-wrap: wrap
+}
+
+.breadcrumb .items-center {
+  align-items: center
+}
+
+.breadcrumb .p-0 {
+  padding: 0px
+}
+
+.breadcrumb .px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem
+}
+
+.breadcrumb .py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem
+}
+
+.breadcrumb .text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem
+}
+
+.breadcrumb .font-semibold {
+  font-weight: 600
+}
+
+.breadcrumb .text-blue-default {
+  --tw-text-opacity: 1;
+  color: rgb(55 129 137 / var(--tw-text-opacity, 1))
+}
+
+.breadcrumb .text-grey-15 {
+  --tw-text-opacity: 1;
+  color: rgb(156 160 160 / var(--tw-text-opacity, 1))
+}
+
+.breadcrumb .text-grey-dark {
+  --tw-text-opacity: 1;
+  color: rgb(7 17 18 / var(--tw-text-opacity, 1))
+}
+
+.breadcrumb .underline-offset-2 {
+  text-underline-offset: 2px
+}
+
+.breadcrumb .hover\:underline:hover {
+  text-decoration-line: underline
+}

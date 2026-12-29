@@ -1,0 +1,97 @@
+{
+  "definitions": [
+    {
+      "title": "Breadcrumb",
+      "id": "breadcrumb",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Breadcrumb",
+              "model": "breadcrumb",
+              "filter": "breadcrumb"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Breadcrumb Item",
+      "id": "breadcrumb-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Breadcrumb Item",
+              "model": "breadcrumb-item"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "breadcrumb",
+      "fields": [
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "homeLink",
+          "label": "Home Link",
+          "value": ""
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "homeLinkText",
+          "label": "Home Label",
+          "value": "Home"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "separator",
+          "label": "Separator",
+          "value": "/"
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "showCurrentPage",
+          "label": "Show Current Page",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "breadcrumb-item",
+      "fields": [
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "link",
+          "label": "Page Link",
+          "required": true
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "linkText",
+          "label": "Label",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "breadcrumb",
+      "components": [
+        "breadcrumb-item"
+      ]
+    }
+  ]
+}

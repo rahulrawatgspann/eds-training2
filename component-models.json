@@ -187,6 +187,58 @@
     ]
   },
   {
+    "id": "breadcrumb",
+    "fields": [
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "homeLink",
+        "label": "Home Link",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "homeLinkText",
+        "label": "Home Label",
+        "value": "Home"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "separator",
+        "label": "Separator",
+        "value": "/"
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "showCurrentPage",
+        "label": "Show Current Page",
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "breadcrumb-item",
+    "fields": [
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link",
+        "label": "Page Link",
+        "required": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkText",
+        "label": "Label",
+        "required": true
+      }
+    ]
+  },
+  {
     "id": "card",
     "fields": [
       {
