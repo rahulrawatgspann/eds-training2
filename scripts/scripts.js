@@ -66,8 +66,8 @@ async function loadFonts() {
 const SUPPLIER_BASE_PATH = '/index/vishal';
 const SUPPLIER_TABS = [
   { label: 'Moderna supplier page', url: '/index/vishal' },
-  { label: 'Supplier FAQ', url: '/index/vishal-faq' },
-  { label: 'AEM things', url: '/index/vishal-aem' },
+  { label: 'Supplier FAQ', url: '/index/vishal/faq' },
+  { label: 'AEM things', url: '/index/vishal/aem' },
 ];
 
 /**
@@ -75,10 +75,15 @@ const SUPPLIER_TABS = [
  * that getTabEntries() reads: label div, link div, <hr> between tabs.
  */
 function buildTabsBlock() {
-  const elems = [];
+  const block = document.createElement('div');
+  block.className = 'page-tabs';
+
+  // row 0 > cell > [label, link, hr, label, link, ...]
+  const row = document.createElement('div');
+  const cell = document.createElement('div');
 
   SUPPLIER_TABS.forEach((tab, index) => {
-    if (index > 0) elems.push(document.createElement('hr'));
+    if (index > 0) cell.append(document.createElement('hr'));
 
     const labelEl = document.createElement('div');
     labelEl.textContent = tab.label;
@@ -89,11 +94,12 @@ function buildTabsBlock() {
     a.textContent = tab.url;
     linkEl.append(a);
 
-    elems.push(labelEl, linkEl);
+    cell.append(labelEl, linkEl);
   });
 
-  // One row, one cell; the cell holds the label/link/hr elements directly.
-  return buildBlock('tabbed-page-navigation', [[{ elems }]]);
+  row.append(cell);
+  block.append(row);
+  return block;
 }
 
 /**
@@ -102,8 +108,11 @@ function buildTabsBlock() {
  */
 function buildAutoBlocks(main) {
   try {
+    // Skip header/footer fragments: only the page's own <main>.
+    if (!main.isConnected) return;
+
     const isSupplierPage = window.location.pathname.startsWith(SUPPLIER_BASE_PATH);
-    const alreadyAuthored = main.querySelector('.tabbed-page-navigation');
+    const alreadyAuthored = main.querySelector('.page-tabs');
 
     if (isSupplierPage && !alreadyAuthored) {
       const section = document.createElement('div');
