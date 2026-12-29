@@ -17,6 +17,14 @@ function isEnabled(row, fallback) {
   return fallback;
 }
 
+function isBooleanValue(row) {
+  return ['true', 'false'].includes(getCellText(row).toLowerCase());
+}
+
+function isSeparatorValue(value) {
+  return value !== '' && /^[^a-z0-9]+$/i.test(value);
+}
+
 function createSeparator(separator) {
   return span({
     class: 'mx-2 text-grey-15',
@@ -26,14 +34,24 @@ function createSeparator(separator) {
 
 export default function decorate(block) {
   const rows = [...block.children];
-  const [homeRow, homeLabelRow, separatorRow, currentPageRow] = rows.slice(0, 4);
-  const itemRows = rows.slice(4);
+  const settingsRows = rows.slice(0, 4);
+  const currentPageIndex = settingsRows.findIndex(isBooleanValue);
+  const settingsCount = currentPageIndex >= 0 ? currentPageIndex + 1 : 4;
+  const homeRow = rows[0];
+  const homeLabelRow = rows[1];
+  const separatorRow = rows[Math.max(0, settingsCount - 2)];
+  const currentPageRow = currentPageIndex >= 0 ? rows[currentPageIndex] : null;
+  const itemRows = rows.slice(settingsCount);
   const homeLink = homeRow?.querySelector('a');
-  const homeLabel = getCellText(homeLabelRow) || 'Home';
-  const separator = getCellText(separatorRow) || '/';
+  const authoredHomeLabel = getCellText(homeLabelRow);
+  const homeLabel = (isSeparatorValue(authoredHomeLabel) ? '' : authoredHomeLabel)
+    || homeLink?.textContent.trim()
+    || 'Home';
+  const authoredSeparator = getCellText(separatorRow);
+  const separator = isBooleanValue(separatorRow) ? '/' : authoredSeparator || '/';
   const showCurrentPage = isEnabled(currentPageRow, true);
   const currentPageHeading = document.querySelector('main h1');
-  const currentPageLabel = currentPageHeading?.textContent.trim();
+  const currentPageLabel = currentPageHeading?.textContent.trim() || document.title.trim();
   const list = ol({
     class: 'm-0 flex list-none flex-wrap items-center p-0 text-sm',
   });
@@ -48,6 +66,7 @@ export default function decorate(block) {
     homeLink.textContent = homeLabel;
     homeLink.classList.add('text-blue-default', 'underline-offset-2', 'hover:underline');
     homeItem.append(homeLink);
+    moveInstrumentation(homeRow, homeItem);
     list.append(homeItem);
     hasItem = true;
   }

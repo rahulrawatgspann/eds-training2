@@ -199,7 +199,7 @@
       {
         "component": "text",
         "valueType": "string",
-        "name": "homeLinkText",
+        "name": "homeLabel",
         "label": "Home Label",
         "value": "Home"
       },
