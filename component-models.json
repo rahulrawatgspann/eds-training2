@@ -142,6 +142,35 @@
     ]
   },
   {
+    "id": "blog-listing",
+    "fields": [
+      {
+        "component": "reference",
+        "name": "image",
+        "label": "Blog Image",
+        "valueType": "string"
+      },
+      {
+        "component": "richtext",
+        "name": "description",
+        "label": "Description",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "publishedDate",
+        "label": "Published Date",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "publishedBy",
+        "label": "Published By",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
     "id": "card",
     "fields": [
       {
