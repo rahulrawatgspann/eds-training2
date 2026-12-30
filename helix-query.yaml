@@ -6,7 +6,7 @@ indices:
       - '/**'
     exclude:
       - '/**.json'
-    target: /query-index.json
+    target: /index/sai/query-index.json
     properties:
       lastModified:
         select: none
