@@ -101,6 +101,40 @@ export default function parse(element, { document }) {
     cells.push([imageCell, textNodes.length ? withHint(document, 'text', textNodes) : '']);
   });
 
+  // The source loads the remaining insights on scroll from data in the page; the
+  // gspann-insights-data transformer stored it on the grid. Add a card for each one
+  // not already rendered, in the source's order.
+  let more = [];
+  try { more = JSON.parse(element.getAttribute('data-excat-insights') || '[]'); } catch (e) { more = []; }
+  const seen = new Set(cards.map((card) => {
+    const a = card.matches('a[href]') ? card : card.querySelector('a[href]');
+    try { return new URL(a.getAttribute('href'), 'https://www.gspann.com').pathname.replace(/\/$/, ''); } catch (e) { return ''; }
+  }));
+  more.forEach((item) => {
+    if (!item || !item.title || !item.href || seen.has(item.href)) return;
+    seen.add(item.href);
+    let imageCell = '';
+    if (item.image) {
+      const img = document.createElement('img');
+      img.src = resolveImageSrc(item.image);
+      img.alt = item.alt || item.title;
+      imageCell = withHint(document, 'image', img);
+    }
+    const textNodes = [];
+    if (item.type) textNodes.push(para(document, item.type.replace(/-/g, ' ').toUpperCase()));
+    const h3 = document.createElement('h3');
+    h3.textContent = item.title;
+    textNodes.push(h3);
+    if (item.excerpt) textNodes.push(para(document, item.excerpt));
+    const p = document.createElement('p');
+    const a = document.createElement('a');
+    a.href = item.href;
+    a.textContent = 'Read More';
+    p.append(a);
+    textNodes.push(p);
+    cells.push([imageCell, withHint(document, 'text', textNodes)]);
+  });
+
   const block = WebImporter.Blocks.createBlock(document, { name: 'cards-insights-listing', cells });
   element.replaceWith(block);
 }

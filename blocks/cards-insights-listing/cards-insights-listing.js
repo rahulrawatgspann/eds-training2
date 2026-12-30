@@ -81,6 +81,68 @@ function revealOnScroll(block, cards) {
   cards.forEach((card) => observer.observe(card));
 }
 
+const PAGE_SIZE = 12;
+
+/**
+ * Infinite scroll, as on the source: show 12 cards, then 12 more each time the end
+ * of the list comes into view. Works on the cards the insights-filter leaves visible
+ * (data-filtered-out) and starts again at 12 when a filter changes.
+ * In the Universal Editor every card stays visible so authors can edit them.
+ */
+function paginate(block, ul, cards) {
+  if (cards.length <= PAGE_SIZE) return;
+  if (block.closest('[data-aue-resource]') || block.querySelector('[data-aue-resource]')) return;
+  let limit = PAGE_SIZE;
+  const sentinel = document.createElement('div');
+  sentinel.className = 'cards-insights-listing-sentinel';
+  sentinel.setAttribute('aria-hidden', 'true');
+
+  const nearView = () => {
+    const { top } = sentinel.getBoundingClientRect();
+    return !sentinel.hidden && top < window.innerHeight + 400;
+  };
+  const update = () => {
+    const matching = cards.filter((card) => !card.hasAttribute('data-filtered-out'));
+    matching.forEach((card, i) => card.classList.toggle('cards-insights-listing-card-paged', i >= limit));
+    cards.filter((card) => card.hasAttribute('data-filtered-out'))
+      .forEach((card) => card.classList.remove('cards-insights-listing-card-paged'));
+    sentinel.hidden = matching.length <= limit;
+  };
+  const showMore = () => {
+    limit += PAGE_SIZE;
+    update();
+  };
+
+  // One batch each time the end of the list comes near: edge-triggered, so content
+  // added above the footer (the browser keeps the footer in place) does not load
+  // everything at once. A fast scroll (End key, jump to the footer) counts too,
+  // since the end of the list is then above the viewport.
+  let wasNear = false;
+  let queued = false;
+  const check = () => {
+    queued = false;
+    const near = nearView();
+    if (near && !wasNear) showMore();
+    wasNear = near;
+  };
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(check);
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue, { passive: true });
+
+  document.addEventListener('insights-filter:change', () => {
+    limit = PAGE_SIZE;
+    update();
+    wasNear = nearView();
+  });
+
+  ul.after(sentinel);
+  update();
+}
+
 export default function decorate(block) {
   const ul = document.createElement('ul');
   ul.className = 'cards-insights-listing-list';
@@ -110,5 +172,6 @@ export default function decorate(block) {
   const cards = [...ul.children];
   cards.forEach(linkCard);
   block.replaceChildren(ul);
+  paginate(block, ul, cards);
   revealOnScroll(block, cards);
 }

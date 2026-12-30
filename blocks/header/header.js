@@ -89,12 +89,23 @@ function toggleMenu(nav, force) {
 
 /**
  * Builds the brand (logo) area from the first fragment section.
+ * The logo image and the home link are authored as separate paragraphs (an image,
+ * then a link): AEM turns a paragraph holding only a linked image into a button
+ * and drops the image. The image is moved into the link here, and the link text
+ * becomes its accessible name. A logo already inside the link also works.
  * @param {Element} section fragment section
  */
 function buildBrand(section) {
   const brand = document.createElement('div');
   brand.className = 'nav-brand';
   const link = section.querySelector('a');
+  const logo = section.querySelector('picture') || section.querySelector('img');
+  if (link && logo && !link.contains(logo)) {
+    const label = link.textContent.trim();
+    if (label && !link.getAttribute('aria-label')) link.setAttribute('aria-label', label);
+    link.removeAttribute('title');
+    link.replaceChildren(logo);
+  }
   if (link) {
     link.className = 'nav-brand-link';
     if (!link.getAttribute('aria-label')) {

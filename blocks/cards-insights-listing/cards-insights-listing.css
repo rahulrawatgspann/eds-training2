@@ -32,10 +32,17 @@
   box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
 }
 
-/* cards removed by the insights-filter block (li[hidden] / li[data-filtered-out]) */
+/* cards removed by the insights-filter block (li[hidden] / li[data-filtered-out])
+   and cards not loaded yet by the infinite scroll (12 at a time) */
 .cards-insights-listing .cards-insights-listing-card[hidden],
-.cards-insights-listing .cards-insights-listing-card[data-filtered-out] {
+.cards-insights-listing .cards-insights-listing-card[data-filtered-out],
+.cards-insights-listing .cards-insights-listing-card.cards-insights-listing-card-paged {
   display: none;
+}
+
+/* infinite-scroll trigger below the list */
+.cards-insights-listing .cards-insights-listing-sentinel {
+  height: 1px;
 }
 
 /* source a.resource-card-link: the whole card is the link */

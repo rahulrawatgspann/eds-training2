@@ -145,10 +145,10 @@ var CustomImportScript = (() => {
       });
       const href = link && link.getAttribute("href");
       if (href && !/^(javascript:|#$)/i.test(href)) {
-        const more = card.querySelector(".resource-card-readmore");
+        const more2 = card.querySelector(".resource-card-readmore");
         let label = "";
-        if (more) {
-          const clone = more.cloneNode(true);
+        if (more2) {
+          const clone = more2.cloneNode(true);
           clone.querySelectorAll(".arrow").forEach((el) => el.remove());
           label = clean(clone).replace(/[\s→]+$/, "");
         }
@@ -161,6 +161,44 @@ var CustomImportScript = (() => {
       }
       if (!imageCell && !textNodes.length) return;
       cells.push([imageCell, textNodes.length ? withHint2(document, "text", textNodes) : ""]);
+    });
+    let more = [];
+    try {
+      more = JSON.parse(element.getAttribute("data-excat-insights") || "[]");
+    } catch (e) {
+      more = [];
+    }
+    const seen = new Set(cards.map((card) => {
+      const a = card.matches("a[href]") ? card : card.querySelector("a[href]");
+      try {
+        return new URL(a.getAttribute("href"), "https://www.gspann.com").pathname.replace(/\/$/, "");
+      } catch (e) {
+        return "";
+      }
+    }));
+    more.forEach((item) => {
+      if (!item || !item.title || !item.href || seen.has(item.href)) return;
+      seen.add(item.href);
+      let imageCell = "";
+      if (item.image) {
+        const img = document.createElement("img");
+        img.src = resolveImageSrc(item.image);
+        img.alt = item.alt || item.title;
+        imageCell = withHint2(document, "image", img);
+      }
+      const textNodes = [];
+      if (item.type) textNodes.push(para(document, item.type.replace(/-/g, " ").toUpperCase()));
+      const h3 = document.createElement("h3");
+      h3.textContent = item.title;
+      textNodes.push(h3);
+      if (item.excerpt) textNodes.push(para(document, item.excerpt));
+      const p = document.createElement("p");
+      const a = document.createElement("a");
+      a.href = item.href;
+      a.textContent = "Read More";
+      p.append(a);
+      textNodes.push(p);
+      cells.push([imageCell, withHint2(document, "text", textNodes)]);
     });
     const block = WebImporter.Blocks.createBlock(document, { name: "cards-insights-listing", cells });
     element.replaceWith(block);
@@ -397,6 +435,10 @@ var CustomImportScript = (() => {
     const folder = folderFor(m[1], fallbackFolder);
     if (!folder) return null;
     u.hash = "";
+    if (folder === "images" && m[1] === "svg" && u.hostname === "cdn.sanity.io") {
+      u.search = "?fm=png&w=760";
+      return { from: u.href, to: `${DAM_ROOT}/${folder}/${name.replace(/\.svg$/, ".png")}` };
+    }
     return { from: u.href, to: `${DAM_ROOT}/${folder}/${name}` };
   }
   function transform2(hookName, element, payload) {
@@ -534,6 +576,62 @@ var CustomImportScript = (() => {
     }
   }
 
+  // tools/importer/transformers/gspann-insights-data.js
+  var ATTR = "data-excat-insights";
+  function flightText(document) {
+    let text = "";
+    document.querySelectorAll("script").forEach((script) => {
+      const m = (script.textContent || "").match(/^\s*self\.__next_f\.push\((\[[\s\S]*\])\)\s*;?\s*$/);
+      if (!m) return;
+      try {
+        const chunk = JSON.parse(m[1]);
+        if (typeof chunk[1] === "string") text += chunk[1];
+      } catch (e) {
+      }
+    });
+    return text;
+  }
+  var plain = (text) => (text || "").replace(/^\$\$/, "$").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  var isInsight = (o) => o && typeof o === "object" && typeof o.slug === "string" && typeof o.title === "string" && typeof o.type === "string" && "resourceType" in o;
+  function findInsights(text) {
+    let best = [];
+    const walk = (value) => {
+      if (Array.isArray(value)) {
+        if (value.length > best.length && value.every(isInsight)) best = value;
+        value.forEach(walk);
+      } else if (value && typeof value === "object") {
+        Object.values(value).forEach(walk);
+      }
+    };
+    text.split("\n").forEach((line) => {
+      if (line.indexOf("resourceType") === -1) return;
+      const m = line.match(/^[0-9a-z]+:([\[{][\s\S]*)$/);
+      if (!m) return;
+      try {
+        walk(JSON.parse(m[1]));
+      } catch (e) {
+      }
+    });
+    return best;
+  }
+  function transform5(hookName, element, payload) {
+    if (hookName !== "beforeTransform") return;
+    const document = element && element.ownerDocument || payload.document;
+    const grid = document.querySelector("section.all-resources-section div.resources-grid");
+    if (!grid || grid.hasAttribute(ATTR)) return;
+    const insights = findInsights(flightText(document));
+    if (!insights.length) return;
+    const list = insights.map((o) => ({
+      href: `/insights/${o.type}/${o.slug}`,
+      title: plain(o.title),
+      excerpt: plain(o.excerpt),
+      image: o.image || "",
+      alt: plain(o.imageAlt || o.title),
+      type: o.type
+    }));
+    grid.setAttribute(ATTR, JSON.stringify(list));
+  }
+
   // tools/importer/import-insights-listing.js
   var PAGE_TEMPLATE = {
     "name": "insights-listing",
@@ -647,7 +745,7 @@ var CustomImportScript = (() => {
   var fragmentTransformers = [];
   var lateTransformers = [...sectionTransformers, ...fragmentTransformers];
   var correctionTransformers = [];
-  var transformers = [transform, transform3, ...lateTransformers, ...correctionTransformers];
+  var transformers = [transform5, transform, transform3, ...lateTransformers, ...correctionTransformers];
   var earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
   var CATALOG = Boolean(PAGE_TEMPLATE.pageCleanup || PAGE_TEMPLATE.blocks.some((b) => b.pageInstances));
   function executeTransformers(hookName, element, payload, list = transformers) {

@@ -8,6 +8,7 @@ import gspannCleanupTransformer from './transformers/gspann-cleanup.js';
 import gspannDamAssetsTransformer from './transformers/gspann-dam-assets.js';
 import gspannLinksTransformer from './transformers/gspann-links.js';
 import gspannSectionsTransformer from './transformers/gspann-sections.js';
+import gspannInsightsDataTransformer from './transformers/gspann-insights-data.js';
 
 const PAGE_TEMPLATE = {
   "name": "insights-listing",
@@ -127,7 +128,8 @@ const fragmentTransformers = [];
 const lateTransformers = [...sectionTransformers, ...fragmentTransformers];
 // Page corrections (gspann-page-corrections.js, when it exists) run last.
 const correctionTransformers = [];
-const transformers = [gspannCleanupTransformer, gspannLinksTransformer, ...lateTransformers, ...correctionTransformers];
+// gspann-insights-data reads the page's <script> data, so it runs first, in preprocess.
+const transformers = [gspannInsightsDataTransformer, gspannCleanupTransformer, gspannLinksTransformer, ...lateTransformers, ...correctionTransformers];
 const earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
 // Catalog selectors (pageInstances, pageCleanup) count the <script> and <hr> elements the importer
 // removes before transform, so a catalog template finds its targets in preprocess.
