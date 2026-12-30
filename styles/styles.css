@@ -582,7 +582,7 @@ video {
   --heading-font-size-s: 24px;
   --heading-font-size-xs: 22px;
   /* nav height */
-  --nav-height: 64px;
+  --nav-height: 84px;
 }
 
 @media (width >= 900px) {
@@ -1001,10 +1001,6 @@ main .section.light,
    CUSTOM TAILWIND UTILITIES
    ========================================= */
 
-.collapse {
-  visibility: collapse;
-}
-
 .relative {
   position: relative;
 }
@@ -1100,10 +1096,6 @@ main .section.light,
 
 .cursor-pointer {
   cursor: pointer;
-}
-
-.resize {
-  resize: both;
 }
 
 .snap-x {
