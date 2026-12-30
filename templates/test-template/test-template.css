@@ -1,0 +1,12 @@
+.test-template .test-template-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 900px) {
+  .test-template .test-template-main {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+}

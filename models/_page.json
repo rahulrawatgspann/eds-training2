@@ -35,6 +35,10 @@
             {
               "name": "Blog Page",
               "value": "blog-page"
+            },
+            {
+              "name": "Test Template",
+              "value": "test-template"
             }
           ]
         },
