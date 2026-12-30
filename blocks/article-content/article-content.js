@@ -1,6 +1,11 @@
 export default function decorate(block) {
   [...block.children].forEach((item) => {
-    item.classList.add('article-content-item', 'mx-auto', 'w-full', 'max-w-[720px]');
+    item.classList.add(
+      'article-content-item',
+      'mx-auto',
+      'w-full',
+      'max-w-4xl',
+    );
 
     const image = item.querySelector('picture img, img');
 
@@ -14,11 +19,17 @@ export default function decorate(block) {
     item.classList.add('mb-6');
 
     item.querySelectorAll('p').forEach((paragraph) => {
-      paragraph.classList.add('mb-4', 'text-base', 'leading-7', 'text-grey-dark');
+      paragraph.classList.add('mb-4', 'text-lg', 'leading-7');
     });
 
-    item.querySelectorAll('h2, h3').forEach((heading) => {
-      heading.classList.add('mt-8', 'mb-4', 'text-2xl', 'font-semibold', 'leading-tight', 'text-blue-80');
+    item.querySelectorAll('h2, h3, h4').forEach((heading) => {
+      heading.classList.add(
+        'mt-8',
+        'mb-4',
+        'text-2xl',
+        'font-semibold',
+        'leading-tight',
+      );
     });
 
     item.querySelectorAll('ul').forEach((list) => {

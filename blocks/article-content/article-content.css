@@ -34,8 +34,8 @@
   width: 100%
 }
 
-.article-content .max-w-\[720px\] {
-  max-width: 720px
+.article-content .max-w-4xl {
+  max-width: 56rem
 }
 
 .article-content .list-decimal {
@@ -64,9 +64,9 @@
   line-height: 2rem
 }
 
-.article-content .text-base {
-  font-size: 1rem;
-  line-height: 1.5rem
+.article-content .text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem
 }
 
 .article-content .font-semibold {
@@ -79,14 +79,4 @@
 
 .article-content .leading-tight {
   line-height: 1.25
-}
-
-.article-content .text-blue-80 {
-  --tw-text-opacity: 1;
-  color: rgb(29 67 71 / var(--tw-text-opacity, 1))
-}
-
-.article-content .text-grey-dark {
-  --tw-text-opacity: 1;
-  color: rgb(7 17 18 / var(--tw-text-opacity, 1))
 }

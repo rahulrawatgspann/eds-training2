@@ -27,7 +27,7 @@ function isSeparatorValue(value) {
 
 function createSeparator(separator) {
   return span({
-    class: 'mx-2 text-grey-15',
+    class: 'mx-2',
     'aria-hidden': 'true',
   }, separator);
 }
@@ -51,9 +51,9 @@ export default function decorate(block) {
   const separator = isBooleanValue(separatorRow) ? '/' : authoredSeparator || '/';
   const showCurrentPage = isEnabled(currentPageRow, true);
   const currentPageHeading = document.querySelector('main h1');
-  const currentPageLabel = currentPageHeading?.textContent.trim() || document.title.trim();
+  const currentPageLabel = document.title.trim() || currentPageHeading?.textContent.trim();
   const list = ol({
-    class: 'm-0 flex list-none flex-wrap items-center p-0 text-sm',
+    class: 'm-0 flex list-none flex-wrap items-center p-0 text-lg',
   });
   const breadcrumb = nav({
     class: 'mx-auto max-w-screen-xl py-3',
@@ -64,7 +64,7 @@ export default function decorate(block) {
   if (homeLink && homeLabel) {
     const homeItem = li({ class: 'flex items-center' });
     homeLink.textContent = homeLabel;
-    homeLink.classList.add('text-blue-default', 'underline-offset-2', 'hover:underline');
+    homeLink.classList.add('font-semibold', 'text-inherit', 'hover:underline');
     homeItem.append(homeLink);
     moveInstrumentation(homeRow, homeItem);
     list.append(homeItem);
@@ -81,7 +81,7 @@ export default function decorate(block) {
     const item = li({ class: 'flex items-center' });
     if (hasItem) item.append(createSeparator(separator));
     item.append(itemLink);
-    itemLink.classList.add('text-blue-default', 'underline-offset-2', 'hover:underline');
+    itemLink.classList.add('text-inherit', 'hover:underline');
     moveInstrumentation(row, item);
     list.append(item);
     hasItem = true;
@@ -91,7 +91,6 @@ export default function decorate(block) {
     const currentItem = li({ class: 'flex items-center' });
     if (hasItem) currentItem.append(createSeparator(separator));
     currentItem.append(span({
-      class: 'font-semibold text-grey-dark',
       'aria-current': 'page',
     }, currentPageLabel));
     list.append(currentItem);

@@ -4,8 +4,8 @@
   margin: 0px
 }
 
-.blog-hero .mt-12 {
-  margin-top: 3rem
+.blog-hero .mt-8 {
+  margin-top: 2rem
 }
 
 .blog-hero .block {
@@ -100,11 +100,6 @@
 
 .blog-hero .leading-tight {
   line-height: 1.25
-}
-
-.blog-hero .text-blue-80 {
-  --tw-text-opacity: 1;
-  color: rgb(29 67 71 / var(--tw-text-opacity, 1))
 }
 
 .blog-hero .filter {

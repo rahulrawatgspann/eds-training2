@@ -47,32 +47,17 @@
   padding-bottom: 0.75rem
 }
 
-.breadcrumb .text-sm {
-  font-size: 0.875rem;
-  line-height: 1.25rem
+.breadcrumb .text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem
 }
 
 .breadcrumb .font-semibold {
   font-weight: 600
 }
 
-.breadcrumb .text-blue-default {
-  --tw-text-opacity: 1;
-  color: rgb(55 129 137 / var(--tw-text-opacity, 1))
-}
-
-.breadcrumb .text-grey-15 {
-  --tw-text-opacity: 1;
-  color: rgb(156 160 160 / var(--tw-text-opacity, 1))
-}
-
-.breadcrumb .text-grey-dark {
-  --tw-text-opacity: 1;
-  color: rgb(7 17 18 / var(--tw-text-opacity, 1))
-}
-
-.breadcrumb .underline-offset-2 {
-  text-underline-offset: 2px
+.breadcrumb .text-inherit {
+  color: inherit
 }
 
 .breadcrumb .hover\:underline:hover {

@@ -69,7 +69,7 @@ function decorateMetadata(row) {
   let author;
   let publishDate;
   if (authorText) {
-    author = div({ class: 'text-base font-semibold text-blue-80' });
+    author = div({ class: 'text-base font-semibold' });
     if (authorElements.length) author.append(...authorElements);
     else author.append(span(authorText));
   }
@@ -77,7 +77,7 @@ function decorateMetadata(row) {
   if (publishDateText) {
     const formattedDate = formatPublicationDate(publishDateText);
     publishDate = time({
-      class: 'text-base text-blue-80',
+      class: 'text-base',
       ...(formattedDate.datetime ? { datetime: formattedDate.datetime } : {}),
     }, formattedDate.text);
     if (publishDateElement) moveInstrumentation(publishDateElement, publishDate);
@@ -111,7 +111,6 @@ export default function decorate(block) {
       'text-4xl',
       'font-semibold',
       'leading-tight',
-      'text-blue-80',
       'md:text-5xl',
     );
     contentCell.querySelectorAll('p').forEach((paragraph) => {
@@ -119,7 +118,6 @@ export default function decorate(block) {
         'm-0',
         'text-lg',
         'leading-relaxed',
-        'text-blue-80',
       );
     });
     moveInstrumentation(contentRow, articleHeader);
@@ -142,7 +140,7 @@ export default function decorate(block) {
     optimizedImage.classList.add('block', 'w-full', 'rounded-lg', 'object-cover');
     moveInstrumentation(image, optimizedImage);
     const figure = domEl('figure', {
-      class: 'm-0 mt-12 w-full max-w-4xl overflow-hidden',
+      class: 'm-0 mt-8 w-full max-w-4xl overflow-hidden',
     }, picture);
     moveInstrumentation(imageRow, figure);
     hero.append(figure);
