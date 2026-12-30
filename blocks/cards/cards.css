@@ -10,18 +10,66 @@
 .cards > ul > li {
   border: 1px solid #dadada;
   background-color: var(--background-color);
+  overflow: hidden;
 }
 
 .cards .cards-card-body {
   margin: 16px;
 }
 
+.cards .cards-card-content .cards-card-category {
+  color: var(--link-color);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.cards .cards-card-heading {
+  margin-top: 0;
+}
+
+.cards .cards-card-content > :last-child {
+  margin-bottom: 0;
+}
+
+.cards .cards-card-cta {
+  margin-top: 1rem;
+}
+
+.cards .cards-card-cta a {
+  color: var(--link-color);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.cards .cards-card-cta a:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 3px;
+}
+
 .cards .cards-card-image {
   line-height: 0;
+}
+
+.cards .cards-card-image[hidden] {
+  display: none;
 }
 
 .cards > ul > li img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.cards > ul > li.featured {
+  border-top: 4px solid var(--link-color);
+}
+
+.cards > ul > li.compact .cards-card-body {
+  margin: 12px;
+}
+
+.cards > ul > li.compact img {
+  aspect-ratio: 16 / 10;
 }
