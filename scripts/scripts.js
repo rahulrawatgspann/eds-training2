@@ -11,6 +11,8 @@ import {
   loadCSS,
   buildBlock,
 } from './aem.js';
+import decorateProductLandingTemplate from '../templates/product-landing-page/landing-page.js';
+import '../templates/product-landing-page/landing-page.css';
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -163,7 +165,6 @@ export function decorateMain(main) {
   decorateBlocks(main);
   decorateButtons(main);
 }
-
 /**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
@@ -171,12 +172,11 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
-
   const main = doc.querySelector('main');
 
   if (main) {
+    decorateProductLandingTemplate(main);
     buildAutoBlocks(main);
-
     decorateMain(main);
 
     document.body.classList.add('appear');

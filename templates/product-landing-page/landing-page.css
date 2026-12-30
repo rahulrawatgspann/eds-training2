@@ -1,0 +1,25 @@
+.product-landing-page {
+    width: 100%;
+    overflow-x: hidden;
+  }
+  
+  .product-landing-page-content {
+    width: 100%;
+    margin: 0 auto;
+  }
+  
+  .product-page-section {
+    width: 100%;
+    padding: 2rem 1.5rem;
+  }
+  
+  .product-page-hero-section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+  
+  @media (min-width: 768px) {
+    .product-page-section {
+      padding: 3rem 4rem;
+    }
+  }
