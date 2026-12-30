@@ -20,11 +20,6 @@ const fileMappings = [
     output: './blocks/carousel/carousel.css',
     wrapper: 'carousel-wrapper',
   },
-  {
-    content: ['./blocks/auto-hero/auto-hero.js'],
-    output: './blocks/auto-hero/auto-hero.css',
-    wrapper: 'auto-hero-wrapper',
-  },
 ];
 const watch = process.argv[2];
 // Loop through each file mapping and run Tailwind CSS CLI

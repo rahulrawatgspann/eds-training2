@@ -352,27 +352,5 @@
         "value": ""
       }
     ]
-  },
-  {
-    "id": "auto-hero",
-    "fields": [
-      {
-        "component": "reference",
-        "name": "image",
-        "label": "Hero Image",
-        "valueType": "string"
-      },
-      {
-        "component": "text",
-        "name": "imageAlt",
-        "label": "Image Alt Text"
-      },
-      {
-        "component": "richtext",
-        "name": "content",
-        "label": "Hero Content"
-      }
-    ]
   }
-  
 ]
