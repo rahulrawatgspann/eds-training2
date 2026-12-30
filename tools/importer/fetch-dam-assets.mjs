@@ -18,16 +18,16 @@ import { dirname, join, resolve } from 'node:path';
 const root = process.cwd();
 const force = process.argv.includes('--force');
 const reportsDir = join(root, 'tools/importer/reports');
+const contentDir = resolve(root, 'content');
 const DAM_PREFIX = '/content/dam/eds-traning/';
 
-function walk(dir, out = []) {
-  if (!existsSync(dir)) return out;
-  for (const name of readdirSync(dir)) {
+function walk(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((name) => {
     const p = join(dir, name);
-    if (statSync(p).isDirectory()) walk(p, out);
-    else if (name.endsWith('.report.json')) out.push(p);
-  }
-  return out;
+    if (statSync(p).isDirectory()) return walk(p);
+    return name.endsWith('.report.json') ? [p] : [];
+  });
 }
 
 function assetsOf(report) {
@@ -45,36 +45,52 @@ function assetsOf(report) {
 
 const wanted = new Map();
 const conflicts = [];
-for (const file of walk(reportsDir)) {
+walk(reportsDir).forEach((file) => {
   const report = JSON.parse(readFileSync(file, 'utf8'));
-  for (const map of assetsOf(report)) {
-    for (const [dam, src] of Object.entries(map)) {
-      if (!dam.startsWith(DAM_PREFIX)) continue;
-      if (wanted.has(dam) && wanted.get(dam) !== src) conflicts.push({ dam, a: wanted.get(dam), b: src });
-      else wanted.set(dam, src);
-    }
-  }
-}
+  assetsOf(report).forEach((map) => {
+    Object.entries(map)
+      .filter(([dam]) => dam.startsWith(DAM_PREFIX))
+      .forEach(([dam, src]) => {
+        if (wanted.has(dam) && wanted.get(dam) !== src) {
+          conflicts.push({ dam, a: wanted.get(dam), b: src });
+        } else {
+          wanted.set(dam, src);
+        }
+      });
+  });
+});
 
-let fetched = 0; let kept = 0; const failed = [];
-for (const [dam, src] of wanted) {
+async function download(dam, src) {
   const target = resolve(root, 'content', `.${dam}`);
-  if (!target.startsWith(resolve(root, 'content'))) { failed.push({ dam, error: 'bad path' }); continue; }
-  if (existsSync(target) && !force) { kept += 1; continue; }
+  if (!target.startsWith(contentDir)) return { status: 'failed', dam, error: 'bad path' };
+  if (existsSync(target) && !force) return { status: 'kept' };
   try {
-    // eslint-disable-next-line no-await-in-loop
     const res = await fetch(src, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; site-migration)' } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    // eslint-disable-next-line no-await-in-loop
     const buf = Buffer.from(await res.arrayBuffer());
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, buf);
-    fetched += 1;
+    return { status: 'fetched' };
   } catch (e) {
-    failed.push({ dam, src, error: e.message });
+    return {
+      status: 'failed', dam, src, error: e.message,
+    };
   }
 }
 
+// Download one asset at a time (sequential promise chain) to stay gentle on the source CDN.
+const results = await [...wanted].reduce(
+  (chain, [dam, src]) => chain.then(async (acc) => [...acc, await download(dam, src)]),
+  Promise.resolve([]),
+);
+
+const fetched = results.filter((r) => r.status === 'fetched').length;
+const kept = results.filter((r) => r.status === 'kept').length;
+const failed = results
+  .filter((r) => r.status === 'failed')
+  .map(({ status, ...rest }) => rest);
+
+// eslint-disable-next-line no-console -- CLI output
 console.log(JSON.stringify({
   assets: wanted.size, fetched, kept, failed, conflicts,
 }, null, 2));

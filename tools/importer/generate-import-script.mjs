@@ -1,13 +1,15 @@
 // Usage: node gen-import.mjs <projectRoot> <template>
 import fs from 'node:fs';
 import path from 'node:path';
+
 const [root, name] = process.argv.slice(2);
 const pt = JSON.parse(fs.readFileSync(path.join(root, 'tools/importer/page-templates.json'), 'utf8'));
 const tpl = pt.templates.find((t) => t.name === name);
 if (!tpl) throw new Error(`no template ${name}`);
 const blocks = [...new Set((tpl.blocks || []).map((b) => b.name))];
 const camel = (s) => s.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
-for (const b of blocks) if (!fs.existsSync(path.join(root, `tools/importer/parsers/${b}.js`))) throw new Error(`missing parser ${b}`);
+const missingParser = blocks.find((b) => !fs.existsSync(path.join(root, `tools/importer/parsers/${b}.js`)));
+if (missingParser) throw new Error(`missing parser ${missingParser}`);
 const tdir = path.join(root, 'tools/importer/transformers');
 const tfiles = fs.readdirSync(tdir).filter((f) => f.endsWith('.js')).sort();
 const sectionsFile = tfiles.find((f) => f.endsWith('-sections.js'));
@@ -225,4 +227,5 @@ export default {
 `;
 const out = path.join(root, `tools/importer/import-${name}.js`);
 fs.writeFileSync(out, src);
+// eslint-disable-next-line no-console -- CLI output
 console.log(JSON.stringify({ out, blocks, transformers: tfiles }));
