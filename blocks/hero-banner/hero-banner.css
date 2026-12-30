@@ -1,0 +1,105 @@
+.hero-banner-container .hero-banner-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.hero-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 32px 24px;
+}
+
+.hero-banner .hero-banner-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-banner .hero-banner-content > :first-child,
+.hero-banner .hero-banner-content > .prosemirror-editor:first-child :is(h1, h2, h3, h4, h5, h6, p, ul, ol) {
+  margin-top: 0;
+}
+
+.hero-banner .hero-banner-content > :last-child,
+.hero-banner .hero-banner-content > .prosemirror-editor:last-child :is(h1, h2, h3, h4, h5, h6, p, ul, ol) {
+  margin-bottom: 0;
+}
+
+.hero-banner .hero-banner-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.hero-banner .hero-banner-media picture,
+.hero-banner .hero-banner-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (width >= 900px) {
+  .hero-banner {
+    padding: 40px 32px;
+  }
+}
+
+/* photo-background: rounded photo banner with heading anchored bottom-left */
+.hero-banner-container .hero-banner-wrapper:has(> .hero-banner.photo-background) {
+  max-width: 1900px;
+  margin: 0 auto;
+  padding: 24px;
+  background-color: var(--background-color);
+}
+
+.hero-banner.photo-background {
+  align-items: flex-end;
+  min-height: 575px;
+  padding: 24px 24px 48px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.hero-banner.photo-background .hero-banner-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 30%);
+}
+
+.hero-banner.photo-background .hero-banner-content {
+  max-width: 768px;
+  margin: 0;
+}
+
+main .hero-banner.photo-background .hero-banner-content h1 {
+  margin: 0 0 8px;
+  color: rgb(246 247 243);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 52px;
+  letter-spacing: 0.2px;
+}
+
+@media (width >= 576px) {
+  .hero-banner.photo-background {
+    min-height: 520px;
+    padding: 40px 24px 64px;
+  }
+
+  main .hero-banner.photo-background .hero-banner-content h1 {
+    font-size: 60px;
+    line-height: 64px;
+  }
+}
+
+@media (width >= 992px) {
+  .hero-banner.photo-background {
+    min-height: 480px;
+    padding: 40px 24px;
+  }
+}

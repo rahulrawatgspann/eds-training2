@@ -51,7 +51,11 @@
         "cards",
         "columns",
         "fragment",
-        "quote"
+        "quote",
+        "hero-banner",
+        "cards-article",
+        "cards-icon",
+        "columns-content"
       ]
     }
   ]

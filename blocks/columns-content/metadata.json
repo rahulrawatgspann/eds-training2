@@ -1,0 +1,35 @@
+{
+  "variantName": "columns-content",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + text"
+  },
+  "contentPattern": "Columns: one or more rows, each with N cells. Cells hold text (heading, paragraphs, links) and/or an image.",
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "wide-right",
+      "label": "Wide Right"
+    },
+    {
+      "class": "purple-2",
+      "label": "Purple 2"
+    }
+  ],
+  "memberVariantIds": [
+    "v_5726950d6f6e",
+    "v_28c930253717",
+    "v_15ef9c4bfd42",
+    "v_8242e3ac3ddb-4"
+  ],
+  "usage": "Two-column text layouts, heading + wide text intros (wide-right), text beside photo (purple-2) and image + caption tile grids (alt).",
+  "reuseGuidance": "Use for side-by-side content. For repeated teaser items with borders use a cards variant instead."
+}

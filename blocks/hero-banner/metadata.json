@@ -1,0 +1,25 @@
+{
+  "variantName": "hero-banner",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": ""
+  },
+  "contentPattern": "Single row: optional image cell plus a rich text cell with the page heading (and optional text).",
+  "options": [
+    {
+      "class": "photo-background",
+      "label": "Photo Background"
+    }
+  ],
+  "memberVariantIds": [
+    "v_fe7b5462cff8",
+    "v_fe7b5462cff8-7"
+  ],
+  "usage": "Page title banners: plain colored title strip (default) or rounded photo banner with heading overlay (photo-background).",
+  "reuseGuidance": "Use as the first block of a page for its title. Keep shared hero for legacy pages."
+}

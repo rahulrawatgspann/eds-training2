@@ -1,0 +1,947 @@
+{
+  "templates": [
+    {
+      "name": "homepage",
+      "urls": [
+        "https://www.nrg.com"
+      ],
+      "description": "Site home page with a hero and mixed promotional sections",
+      "blocks": []
+    },
+    {
+      "name": "landing-page",
+      "urls": [
+        "https://www.nrg.com/en/about/about-us"
+      ],
+      "description": "Section landing page: hero banner followed by card grids, text-and-media columns and promo bands",
+      "blocks": [
+        {
+          "name": "hero-banner",
+          "instances": [
+            "#hero-container > .hero"
+          ],
+          "pageInstances": {
+            "https://www.nrg.com/en/about/about-us": [
+              "#root-container > div > div:nth-child(2)"
+            ]
+          }
+        },
+        {
+          "name": "columns-content",
+          "instances": [
+            "#body-container > div:nth-child(1) .two-column-container",
+            "#body-container > div[class~=\"2-column-container\"]",
+            "#body-container .mediumpromo"
+          ],
+          "pageInstances": {
+            "https://www.nrg.com/en/about/about-us": [
+              "#body-container > div:nth-child(1)",
+              "#body-container > div.\\32 -column-container.responsivegrid",
+              "#body-container > div:nth-child(5) > div > div > div > div > div:nth-child(1)",
+              "#body-container > div:nth-child(5) > div > div > div > div > div:nth-child(2)",
+              "#body-container > div:nth-child(5) > div > div > div > div > div:nth-child(3)"
+            ]
+          }
+        },
+        {
+          "name": "cards-icon",
+          "instances": [
+            "#body-container > div:nth-child(2) [class~=\"4-to-2-column-container\"]",
+            "#body-container > div:nth-child(6) [class~=\"3-column-container\"]"
+          ],
+          "pageInstances": {
+            "https://www.nrg.com/en/about/about-us": [
+              "#body-container > div:nth-child(2) > div > div > div > div > div.\\34 -to-2-column-container.responsivegrid.section",
+              "#body-container > div:nth-child(6) > div > div > div > div > div.\\33 -column-container.responsivegrid.section"
+            ]
+          }
+        },
+        {
+          "name": "cards-article",
+          "instances": [
+            "#body-container > div[class~=\"4-to-2-column-container\"]"
+          ],
+          "pageInstances": {
+            "https://www.nrg.com/en/about/about-us": [
+              "#body-container > div.\\34 -to-2-column-container.responsivegrid"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "hero",
+          "name": "hero",
+          "selector": [
+            "#root-container > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > div.aem-container.responsivegrid.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(2)",
+            "#hero-container"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-banner"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "intro",
+          "name": "intro",
+          "selector": [
+            "#body-container > div:nth-child(1)"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-content"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "by-the-numbers",
+          "name": "by-the-numbers",
+          "selector": [
+            "#body-container > div:nth-child(2)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-icon"
+          ],
+          "defaultContent": [
+            "#body-container > div:nth-child(2) > div > div > div > div > div:nth-child(1)",
+            "#body-container > div:nth-child(2) > div > div > div > div > div:nth-child(3)"
+          ]
+        },
+        {
+          "id": "our-brands",
+          "name": "our-brands",
+          "selector": [
+            "#body-container > div[class~=\"2-column-container\"]"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-content"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "brand-logos",
+          "name": "brand-logos",
+          "selector": [
+            "#body-container > div[class~=\"4-to-2-column-container\"]"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-article"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "focus-areas",
+          "name": "focus-areas",
+          "selector": [
+            "#body-container > div:nth-child(5)"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-content"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "get-to-know-us",
+          "name": "get-to-know-us",
+          "selector": [
+            "#body-container > div:nth-child(6)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-icon"
+          ],
+          "defaultContent": [
+            "#body-container > div:nth-child(6) > div > div > div > div > div.content-block.section"
+          ]
+        }
+      ],
+      "pageCleanup": {
+        "https://www.nrg.com/en/about/about-us": [
+          "#onetrust-banner-sdk",
+          "#onetrust-style",
+          "#onetrust-consent-sdk"
+        ]
+      }
+    },
+    {
+      "name": "article",
+      "urls": [
+        "https://www.nrg.com/en/about/about-us/awards",
+        "https://www.nrg.com/en/about/careers/life-at-nrg",
+        "https://www.nrg.com/en/about/careers/military-veteran-opportunities",
+        "https://www.nrg.com/en/about/careers/our-hiring-process",
+        "https://www.nrg.com/en/about/media-library",
+        "https://www.nrg.com/en/about/newsroom",
+        "https://www.nrg.com/en/about/newsroom/2018/2018-nrg-analyst-day-recap",
+        "https://www.nrg.com/en/about/newsroom/2018/2018-nrg-analyst-day-recap0",
+        "https://www.nrg.com/en/about/newsroom/2018/2018-nrg-analyst-day-recap0/cypress-creek-renewables-and-nrg-innovate-the-future-of-solar-po",
+        "https://www.nrg.com/en/about/newsroom/2018/nrg-s-customer-driven-power-pivot--3-things-you-need-to-know",
+        "https://www.nrg.com/en/about/newsroom/2020/a-positive-year-in-review",
+        "https://www.nrg.com/en/about/newsroom/2020/from-sustainability-commitment-to-energy-plan-reality",
+        "https://www.nrg.com/en/about/newsroom/2020/nrg-energy-statement-on-house-energy-and-commerce-committee",
+        "https://www.nrg.com/en/about/newsroom/2020/nrg-energy-supports-houston-area-urban-league--toward-combatting",
+        "https://www.nrg.com/en/about/newsroom/2020/nrg-snapshot---april-edition",
+        "https://www.nrg.com/en/about/newsroom/2020/nrg-snapshot-august-edition",
+        "https://www.nrg.com/en/about/newsroom/2020/nrg-snapshot-july-edition",
+        "https://www.nrg.com/en/about/newsroom/2020/nrg-snapshot-june-edition",
+        "https://www.nrg.com/en/about/newsroom/2020/nrg-snapshot-october-edition",
+        "https://www.nrg.com/en/about/newsroom/2020/nrg-snapshot-september-edition",
+        "https://www.nrg.com/en/about/newsroom/2020/nrg-snapshot-special-edition-covid-19",
+        "https://www.nrg.com/en/about/newsroom/2020/nrg-snapshot-year-in-review",
+        "https://www.nrg.com/en/about/newsroom/2020/nrg-statement-on-inequality",
+        "https://www.nrg.com/en/about/newsroom/2020/petra-nova-status-update",
+        "https://www.nrg.com/en/about/newsroom/2021/nrg-ceo-testimony-on-winter-storm-uri",
+        "https://www.nrg.com/en/about/newsroom/2021/nrg-helps-consumers-prepare-as-fuel-costs-rise",
+        "https://www.nrg.com/en/about/newsroom/2021/nrg-releases-annual-positivenrg-year-in-review",
+        "https://www.nrg.com/en/about/newsroom/2021/nrg-snapshot-january-edition",
+        "https://www.nrg.com/en/about/newsroom/2021/nrg-snapshot-october-edition",
+        "https://www.nrg.com/en/about/newsroom/2021/nrg-snapshot-september-edition",
+        "https://www.nrg.com/en/about/newsroom/2021/nrg-snapshot-year-in-review",
+        "https://www.nrg.com/en/about/newsroom/2021/nrg-statement-on-texas-cold-weather-event",
+        "https://www.nrg.com/en/about/newsroom/2021/xprize-announces-the-two-winners-of--20m-nrg-cosia-carbon-xprize",
+        "https://www.nrg.com/en/about/newsroom/2022/nrg-releases-2021-positivenrg-social-impact-report",
+        "https://www.nrg.com/en/about/newsroom/2022/nrg-snapshot-january-edition",
+        "https://www.nrg.com/en/about/newsroom/2023/chris-moser-statement-on-texas-market-redesign",
+        "https://www.nrg.com/en/about/newsroom/2023/nrg-and-the-city-of-houston-join-forces-to-plant-100000-trees-ac",
+        "https://www.nrg.com/en/about/newsroom/2023/nrg-energy-celebrates-15th-annual-week-of-volunteerism",
+        "https://www.nrg.com/en/about/newsroom/2024/nrg-and-reliant-support-houston-area-food-banks",
+        "https://www.nrg.com/en/about/newsroom/2025/new-study-shows-massachusetts-customers-continued-to-save-millio",
+        "https://www.nrg.com/en/about/newsroom/2026/02102026",
+        "https://www.nrg.com/en/about/newsroom/2026/nrg-energy-mobilizes-employees-for-back-to-school-campaign",
+        "https://www.nrg.com/en/about/newsroom/2026/nrg-set-to-triple-size-of-community-garden-in-freestone-county",
+        "https://www.nrg.com/en/about/newsroom/2026/nrg-supports-governor-abbott-s-vision-for-responsible-growth-in-",
+        "https://www.nrg.com/en/about/newsroom/2026/nrgs-12gw-texas-generation-project-advances-through-ercots-batch",
+        "https://www.nrg.com/en/about/newsroom/2026/smart-home-technology-cuts-energy-bills-by-an-average-of--210-an",
+        "https://www.nrg.com/en/about/our-leadership",
+        "https://www.nrg.com/en/about/our-leadership/bill-evans",
+        "https://www.nrg.com/en/about/our-leadership/brad-bentley",
+        "https://www.nrg.com/en/about/our-leadership/brian-curci",
+        "https://www.nrg.com/en/about/our-leadership/bruce-chung",
+        "https://www.nrg.com/en/about/our-leadership/caroline-golin",
+        "https://www.nrg.com/en/about/our-leadership/gin-kirkland-kinney",
+        "https://www.nrg.com/en/about/our-leadership/robert-j-gaudette",
+        "https://www.nrg.com/en/about/our-leadership/scott-hart",
+        "https://www.nrg.com/en/about/social-responsibility/choice-and-education",
+        "https://www.nrg.com/en/about/social-responsibility/community",
+        "https://www.nrg.com/en/about/social-responsibility/resilience-and-sustainability",
+        "https://www.nrg.com/en/about/social-responsibility/well-being",
+        "https://www.nrg.com/en/authors",
+        "https://www.nrg.com/en/authors/alyssa-rubin",
+        "https://www.nrg.com/en/authors/andrew-vance",
+        "https://www.nrg.com/en/authors/bernie-kinsella",
+        "https://www.nrg.com/en/authors/bill-barnes",
+        "https://www.nrg.com/en/authors/dak-liyanearachchi",
+        "https://www.nrg.com/en/authors/gin-kinney",
+        "https://www.nrg.com/en/authors/greg-kandankulam",
+        "https://www.nrg.com/en/authors/lyesha-fletcher",
+        "https://www.nrg.com/en/authors/mansur-masood",
+        "https://www.nrg.com/en/authors/nrg-editorial-voices",
+        "https://www.nrg.com/en/authors/robert-gaudette",
+        "https://www.nrg.com/en/authors/robert-ott",
+        "https://www.nrg.com/en/authors/scott-hart",
+        "https://www.nrg.com/en/business/brokers/matrix-pricing-and-contracting-resources",
+        "https://www.nrg.com/en/business/brokers/webinars/california-direct-access-webinar",
+        "https://www.nrg.com/en/business/electricity/fixed-plan",
+        "https://www.nrg.com/en/business/electricity/hybrid-plan",
+        "https://www.nrg.com/en/business/electricity/index-plan",
+        "https://www.nrg.com/en/business/load-management/demand-response",
+        "https://www.nrg.com/en/business/load-management/demand-response/greenroots",
+        "https://www.nrg.com/en/business/load-management/responsive-economic-dispatch",
+        "https://www.nrg.com/en/business/natural-gas/fixed-plan",
+        "https://www.nrg.com/en/business/natural-gas/hybrid-plan",
+        "https://www.nrg.com/en/business/natural-gas/index-plan",
+        "https://www.nrg.com/en/business/sales-team",
+        "https://www.nrg.com/en/business/sustainability/carbon-offsets",
+        "https://www.nrg.com/en/business/sustainability/renewable-energy",
+        "https://www.nrg.com/en/business/third-party-operations-and-maintenance",
+        "https://www.nrg.com/en/case-studies/american-bath-group",
+        "https://www.nrg.com/en/case-studies/dallas-independent-school-district",
+        "https://www.nrg.com/en/case-studies/houston",
+        "https://www.nrg.com/en/case-studies/houston-methodist",
+        "https://www.nrg.com/en/case-studies/mahantango-enterprises",
+        "https://www.nrg.com/en/case-studies/oberlin-college",
+        "https://www.nrg.com/en/case-studies/plum-point-energy-station",
+        "https://www.nrg.com/en/case-studies/restoring-power-and-reliability-to-a-top-tier-power-plant",
+        "https://www.nrg.com/en/case-studies/ultra-poly",
+        "https://www.nrg.com/en/case-studies/western-pennsylvania-energy-consortium",
+        "https://www.nrg.com/en/contact-us",
+        "https://www.nrg.com/en/insights",
+        "https://www.nrg.com/en/insights/energy-education",
+        "https://www.nrg.com/en/insights/energy-education/2020-regulatory-within-reach-vlog",
+        "https://www.nrg.com/en/insights/energy-education/3-challenges-every-large-business-must-overcome-in-today-s-energ",
+        "https://www.nrg.com/en/insights/energy-education/5-ways-energy-brokers-can-thrive-in-deregulated-markets",
+        "https://www.nrg.com/en/insights/energy-education/a-conversation-about-nrgs-infrastructure-preparations-for-extrem",
+        "https://www.nrg.com/en/insights/energy-education/a-demand-response-program-with-year-round-incentives",
+        "https://www.nrg.com/en/insights/energy-education/a-relaxing-retirement-not-exactly",
+        "https://www.nrg.com/en/insights/energy-education/a-tale-of-two-markets--incentivizing-long-term-clean-energy-inve",
+        "https://www.nrg.com/en/insights/energy-education/ais-place-in-the-energy-revolution",
+        "https://www.nrg.com/en/insights/energy-education/are-you-ready-to-make-full-use-of-your-facility-s-flexible-resou",
+        "https://www.nrg.com/en/insights/energy-education/becoming-fluent-in-electric-vehicle-charging-",
+        "https://www.nrg.com/en/insights/energy-education/better-energy-solutions-for-your-business---and-budget",
+        "https://www.nrg.com/en/insights/energy-education/beyond-the-lowest-rate-building-energy-strategies-for-long-term-",
+        "https://www.nrg.com/en/insights/energy-education/bridge-the-gap-with-your-electricity",
+        "https://www.nrg.com/en/insights/energy-education/can-a-clean-electricity-standard-rival-the-efficiency-of-a-carbo",
+        "https://www.nrg.com/en/insights/energy-education/clean-competitive-customer-focused",
+        "https://www.nrg.com/en/insights/energy-education/consider-the-full-impact-of-energy-legislation",
+        "https://www.nrg.com/en/insights/energy-education/defining-extreme-weather-with-our-nrg-load-forecasting-team",
+        "https://www.nrg.com/en/insights/energy-education/demand-response-a-guide-for-sustainability-managers",
+        "https://www.nrg.com/en/insights/energy-education/demand-side-management-and-how-it-is-used-in-electricity-markets",
+        "https://www.nrg.com/en/insights/energy-education/dissecting-the-state-of-distributed-energy-resources-study",
+        "https://www.nrg.com/en/insights/energy-education/distributed-energy-resources-in-pjm--what-s-the-smart-play-for-b",
+        "https://www.nrg.com/en/insights/energy-education/electricity-markets-what-s-the-difference-between-a-wholesale-en",
+        "https://www.nrg.com/en/insights/energy-education/empower-customers-to-shop-and-let-industry-bear-the-risk-of-ener",
+        "https://www.nrg.com/en/insights/energy-education/energy-contracts-10-things-to-consider",
+        "https://www.nrg.com/en/insights/energy-education/energy-is-complex-the-right-partner-can-bring-simplicity-and-val",
+        "https://www.nrg.com/en/insights/energy-education/energy-policy-pulse",
+        "https://www.nrg.com/en/insights/energy-education/energy-policy-pulse--march-april-2024",
+        "https://www.nrg.com/en/insights/energy-education/energy-policy-pulse-january-february-2024",
+        "https://www.nrg.com/en/insights/energy-education/energy-policy-pulse-november-december-2023",
+        "https://www.nrg.com/en/insights/energy-education/energy-solutions-designed-for-a-volatile-market",
+        "https://www.nrg.com/en/insights/energy-education/exploring-load-growth",
+        "https://www.nrg.com/en/insights/energy-education/finding-the-right-energy-strategy-for-winter",
+        "https://www.nrg.com/en/insights/energy-education/five-types-of-businesses-suited-to-demand-response",
+        "https://www.nrg.com/en/insights/energy-education/generation",
+        "https://www.nrg.com/en/insights/energy-education/generation-fueling-electric-generation",
+        "https://www.nrg.com/en/insights/energy-education/how-nrgs-power-strategy-teams-prepare-for-extreme-weather",
+        "https://www.nrg.com/en/insights/energy-education/how-regulation-is-empowering-customers",
+        "https://www.nrg.com/en/insights/energy-education/how-texas-businesses-can-reduce-their-demand-charges-through-4cp",
+        "https://www.nrg.com/en/insights/energy-education/how-to-best-prepare-for-winter-start-now",
+        "https://www.nrg.com/en/insights/energy-education/how-to-make-renewable-power-part-of-your-energy-mix",
+        "https://www.nrg.com/en/insights/energy-education/how-to-make-the-right-energy-choices-in-today-s-wholesale-energy",
+        "https://www.nrg.com/en/insights/energy-education/how-to-prepare-for-a-winter-that-looks-gentle-but-can-bare-its-t",
+        "https://www.nrg.com/en/insights/energy-education/how-to-think-about-your-energy-plan-following-winter-storm-uri",
+        "https://www.nrg.com/en/insights/energy-education/hurricane-preparedness-week",
+        "https://www.nrg.com/en/insights/energy-education/industry-focus-on-quality-in-carbon-offsets-purchases",
+        "https://www.nrg.com/en/insights/energy-education/inside-the-noc",
+        "https://www.nrg.com/en/insights/energy-education/key-texas-energy-trends-to-watch-in-2026",
+        "https://www.nrg.com/en/insights/energy-education/looking-for-an-energy-plan--how-about-an-energy-solution-",
+        "https://www.nrg.com/en/insights/energy-education/lubbock-puts-the-freedom-to-choose-directly-in-the-hands-of-ener",
+        "https://www.nrg.com/en/insights/energy-education/making-cents-of-regulatory-changes-and-their-impact-on-a-busines",
+        "https://www.nrg.com/en/insights/energy-education/managing-natural-gas-consumption-can-be-an-effective-cost-control-tool",
+        "https://www.nrg.com/en/insights/energy-education/navigating-the-impact-of-load-growth",
+        "https://www.nrg.com/en/insights/energy-education/nrg-strategic-client-services-delivering-unmatched-value-to-your",
+        "https://www.nrg.com/en/insights/energy-education/peak-energy-demand-periods-are-a-test-of-planning--not-just-powe",
+        "https://www.nrg.com/en/insights/energy-education/people-preparation-and-process",
+        "https://www.nrg.com/en/insights/energy-education/plan-to-reduce",
+        "https://www.nrg.com/en/insights/energy-education/power-play",
+        "https://www.nrg.com/en/insights/energy-education/prepare-your-business-now-for-summer-heat-and-high-energy-prices",
+        "https://www.nrg.com/en/insights/energy-education/preparing-for-hurricane-season-2023",
+        "https://www.nrg.com/en/insights/energy-education/protecting-and-advancing-a-fair-competitive-marketplace",
+        "https://www.nrg.com/en/insights/energy-education/protecting-energy-choice",
+        "https://www.nrg.com/en/insights/energy-education/purchasing-strategies-for-new-england-market-dynamics",
+        "https://www.nrg.com/en/insights/energy-education/redefining-the-customer-care-experience",
+        "https://www.nrg.com/en/insights/energy-education/scarcity-pricing-and-the-summer-energy-market",
+        "https://www.nrg.com/en/insights/energy-education/six-myths-about-energy-choice",
+        "https://www.nrg.com/en/insights/energy-education/tackling-demand-response-head-on",
+        "https://www.nrg.com/en/insights/energy-education/tapping-into-the-benefits-of-energy-curtailment",
+        "https://www.nrg.com/en/insights/energy-education/the-building-blocks-of-electricity",
+        "https://www.nrg.com/en/insights/energy-education/the-evolving-energy-landscape-calls-for-an-evolving-energy-purch",
+        "https://www.nrg.com/en/insights/energy-education/the-large-costs-of-even-the-smallest-power-outages-and-tools-to-prevent-them",
+        "https://www.nrg.com/en/insights/energy-education/the-new-england-energy-market-challenges",
+        "https://www.nrg.com/en/insights/energy-education/the-one-big-beautiful-bill-act-what-it-means-for-the-energy-mark",
+        "https://www.nrg.com/en/insights/energy-education/thought-about-summer-electricity-prices--we-have-",
+        "https://www.nrg.com/en/insights/energy-education/top-5-benefits-of-a-dedicated-energy-strategist",
+        "https://www.nrg.com/en/insights/energy-education/transforming-the-future-of-solar",
+        "https://www.nrg.com/en/insights/energy-education/transmission-and-distribution",
+        "https://www.nrg.com/en/insights/energy-education/transmission-congestion---constraints",
+        "https://www.nrg.com/en/insights/energy-education/understanding-carbon-offsets",
+        "https://www.nrg.com/en/insights/energy-education/understanding-energy-pricing",
+        "https://www.nrg.com/en/insights/energy-education/what-can-go-wrong-with-your-furnace-and-what-you-can-do-about-it",
+        "https://www.nrg.com/en/insights/energy-education/what-texas-businesses-need-to-know-about-scarcity-pricing-this-s",
+        "https://www.nrg.com/en/insights/energy-education/what-to-consider-when-considering-an-electricity-plan",
+        "https://www.nrg.com/en/insights/energy-education/when-the-car-you-want-is-a-rainbow-colored-unicorn",
+        "https://www.nrg.com/en/insights/energy-education/who-s-selling-you-energy",
+        "https://www.nrg.com/en/insights/energy-education/why-distributed-energy-is-right-for-your-business-",
+        "https://www.nrg.com/en/insights/energy-education/why-every-business-needs-backup-power",
+        "https://www.nrg.com/en/insights/energy-education/winter-storm-2021-faqs",
+        "https://www.nrg.com/en/insights/innovation",
+        "https://www.nrg.com/en/insights/innovation/2024-look-ahead",
+        "https://www.nrg.com/en/insights/innovation/a-powerful-purpose",
+        "https://www.nrg.com/en/insights/innovation/beat-the-heat-with-cool-buying-strategies-for-summer",
+        "https://www.nrg.com/en/insights/innovation/blending-empathy-with-automation",
+        "https://www.nrg.com/en/insights/innovation/celebrating-companies-evolving-energy",
+        "https://www.nrg.com/en/insights/innovation/celebrating-new-power-for-texas-at-th-wharton-generating-station",
+        "https://www.nrg.com/en/insights/innovation/competition-as-a-catalyst-for-positive-change",
+        "https://www.nrg.com/en/insights/innovation/creating-resilience-while-ensuring-comfort-through-energy-manage",
+        "https://www.nrg.com/en/insights/innovation/cummins-and-nrg-a-partnership-forged-in-power",
+        "https://www.nrg.com/en/insights/innovation/demand-response-what-customers-need-to-know",
+        "https://www.nrg.com/en/insights/innovation/empowering-our-customers-through-the-energy-transition",
+        "https://www.nrg.com/en/insights/innovation/energy-demand-reduction-strategies-can-save-michigan-millions",
+        "https://www.nrg.com/en/insights/innovation/energy-department-invests-up-to-50-million-to-improve-the-resilience-and-security-of-the-nations-critical-energy-infrastructure",
+        "https://www.nrg.com/en/insights/innovation/energy-rising-harvard-business-review-panel-explores-growing-impact-and-higher-profile-of-energy-among-c-suite-executives",
+        "https://www.nrg.com/en/insights/innovation/excellence-in-energy-awards",
+        "https://www.nrg.com/en/insights/innovation/for-texas-businesses-an-energy-solution-that-can-deliver-signifi",
+        "https://www.nrg.com/en/insights/innovation/highlighting-our-demand-response-customers",
+        "https://www.nrg.com/en/insights/innovation/how-blockchain-could-give-us-a-smarter-energy-grid",
+        "https://www.nrg.com/en/insights/innovation/how-digital-energy-currencies-may-impact-the-market",
+        "https://www.nrg.com/en/insights/innovation/how-iot-is-transforming-the-energy-industry",
+        "https://www.nrg.com/en/insights/innovation/how-the-road-to-renewables-can-boost-profits",
+        "https://www.nrg.com/en/insights/innovation/how-to-think-about-your-energy-plan-in-uncertain-times",
+        "https://www.nrg.com/en/insights/innovation/its-a-bird-its-a-plane-no-its-an-84-foot-wind-turbine",
+        "https://www.nrg.com/en/insights/innovation/lubbock-texas-empowers-citizens-with-energy-choice",
+        "https://www.nrg.com/en/insights/innovation/meet-regional-natural-gas-operations",
+        "https://www.nrg.com/en/insights/innovation/meet-the-experts-inside-nrgs-central-repair-shop",
+        "https://www.nrg.com/en/insights/innovation/mg-letter-to-stakeholders",
+        "https://www.nrg.com/en/insights/innovation/moving-community-solar-forward-in-massachusetts",
+        "https://www.nrg.com/en/insights/innovation/navigating-the-one-big-beautiful-bill-act",
+        "https://www.nrg.com/en/insights/innovation/navigating-the-one-big-beautiful-bill-act-part-2",
+        "https://www.nrg.com/en/insights/innovation/navigating-the-one-big-beautiful-bill-act-part-3",
+        "https://www.nrg.com/en/insights/innovation/new-us-project-to-use-artificial-intelligence-to-minimize-electric-grid-failures",
+        "https://www.nrg.com/en/insights/innovation/next-big-idea-in-energy---asset-backed-demand-response",
+        "https://www.nrg.com/en/insights/innovation/nrg-closes-on-up-to-1500-mw-of-wind-and-solar-assets",
+        "https://www.nrg.com/en/insights/innovation/nrg-employees-volunteer-in-support-of-winter-storm-relief",
+        "https://www.nrg.com/en/insights/innovation/nrg-energy-center-phoenix-an-oasis-in-the-desert",
+        "https://www.nrg.com/en/insights/innovation/nrg-on-energy-podcast-august-2025-part-1",
+        "https://www.nrg.com/en/insights/innovation/nrg-on-energy-podcast-august-2025-part-2",
+        "https://www.nrg.com/en/insights/innovation/nrg-on-energy-podcast-july-2025",
+        "https://www.nrg.com/en/insights/innovation/nrg-on-energy-podcast-june-2025",
+        "https://www.nrg.com/en/insights/innovation/nrg-on-energy-podcast-may-2025",
+        "https://www.nrg.com/en/insights/innovation/nrg-princeton-headquarters-awarded-leed-platinum-certification",
+        "https://www.nrg.com/en/insights/innovation/nrg-s-customer-driven-power-pivot--3-things-you-need-to-know",
+        "https://www.nrg.com/en/insights/innovation/nrg-stories",
+        "https://www.nrg.com/en/insights/innovation/nrgs-bold-leap-into-the-future-of-ai-technology-governance",
+        "https://www.nrg.com/en/insights/innovation/our-mission-our-customers-and-the-year-ahead",
+        "https://www.nrg.com/en/insights/innovation/powering-customers-forward-in-an-era-of-data-digitization-and-de",
+        "https://www.nrg.com/en/insights/innovation/powering-progress-together-celebrating-our-demand-response-partn",
+        "https://www.nrg.com/en/insights/innovation/powering-texas-new-nrg-peaker-units-bring-needed-power-to-texans",
+        "https://www.nrg.com/en/insights/innovation/princeton-hospital-a-need-for-reliability",
+        "https://www.nrg.com/en/insights/innovation/putting-your-best-foot-forward-at-nyfw",
+        "https://www.nrg.com/en/insights/innovation/redefining-power-cecp",
+        "https://www.nrg.com/en/insights/innovation/smart-transformers-prepared-for-smart-electricity-grids",
+        "https://www.nrg.com/en/insights/innovation/strategic-load-management",
+        "https://www.nrg.com/en/insights/innovation/supply-mix-a-key-ingredient-to-progress",
+        "https://www.nrg.com/en/insights/innovation/take-control-of-your-online-energy-account",
+        "https://www.nrg.com/en/insights/innovation/taking-energy-brokers-and-their-clients-to-the-next-level",
+        "https://www.nrg.com/en/insights/innovation/the-customer-led-transition",
+        "https://www.nrg.com/en/insights/innovation/the-evolution-of-smart-home-in-2024",
+        "https://www.nrg.com/en/insights/innovation/the-next-evolution-of-grid-flexibility",
+        "https://www.nrg.com/en/insights/innovation/the-power-of-a-digital-transformation",
+        "https://www.nrg.com/en/insights/innovation/the-real-impact-of-battery-storage",
+        "https://www.nrg.com/en/insights/innovation/the-relationship-between-weather-and-energy-prices",
+        "https://www.nrg.com/en/insights/innovation/the-value-of-layering-your-energy-procurement",
+        "https://www.nrg.com/en/insights/innovation/this-year-ask-for-more",
+        "https://www.nrg.com/en/insights/innovation/this-year-staying-focused-and-paving-the-way-for-our-customers",
+        "https://www.nrg.com/en/insights/innovation/three-reasons-why-demand-response-is-good-for-the-grid-and-your-",
+        "https://www.nrg.com/en/insights/innovation/toshiba-and-nrg-energy-deliver-battery-energy-storage-system-for",
+        "https://www.nrg.com/en/insights/innovation/turns-tough-power-sectors-wastewater-streams-into-solved-problem",
+        "https://www.nrg.com/en/insights/innovation/understanding-and-leveraging-your-curtailment",
+        "https://www.nrg.com/en/insights/innovation/welcoming-new-facilities-to-the-nrg-family",
+        "https://www.nrg.com/en/insights/innovation/why-businesses-need-to-consider-energy-from-the-start-in-their-s",
+        "https://www.nrg.com/en/insights/innovation/why-we-conserve-energy",
+        "https://www.nrg.com/en/insights/people-and-community",
+        "https://www.nrg.com/en/insights/people-and-community/100-years-of-power--100-years-of-people-",
+        "https://www.nrg.com/en/insights/people-and-community/2018-takes-the-lead-in-safety-and-environmental-goals-",
+        "https://www.nrg.com/en/insights/people-and-community/3-ways-nrg-is-raising-the-bar-in-customer-experience",
+        "https://www.nrg.com/en/insights/people-and-community/5-ways-we-uplifted-our-communities-in-2025",
+        "https://www.nrg.com/en/insights/people-and-community/6-numbers-that-defined-our-year-of-giving",
+        "https://www.nrg.com/en/insights/people-and-community/a-people-first-culture",
+        "https://www.nrg.com/en/insights/people-and-community/a-single-leaf-alone-provides-no-shade",
+        "https://www.nrg.com/en/insights/people-and-community/bold-values-for-a-better-customer-experience",
+        "https://www.nrg.com/en/insights/people-and-community/celebrating-a-culture-of-customer-care",
+        "https://www.nrg.com/en/insights/people-and-community/celebrating-black-excellence-amplifying-our-partners-voices",
+        "https://www.nrg.com/en/insights/people-and-community/celebrating-black-history-month",
+        "https://www.nrg.com/en/insights/people-and-community/celebrating-inspiration-and-achievement-in-energy",
+        "https://www.nrg.com/en/insights/people-and-community/celebrating-our-best-and-brightest-customer-driven-colleagues",
+        "https://www.nrg.com/en/insights/people-and-community/connected-through-community",
+        "https://www.nrg.com/en/insights/people-and-community/customer-focus-a-state-of-mind",
+        "https://www.nrg.com/en/insights/people-and-community/elevating-excellence-nrgs-customer-focused-approach-earns-top-ho",
+        "https://www.nrg.com/en/insights/people-and-community/empowering-others-and-embracing-equity-with-the-women-of-nrg",
+        "https://www.nrg.com/en/insights/people-and-community/empowering-progress-inspiring-change",
+        "https://www.nrg.com/en/insights/people-and-community/explore-how-nrgs-unique-company-culture-drives-innovation",
+        "https://www.nrg.com/en/insights/people-and-community/exploring-ivanpah-its-power-and-its-people",
+        "https://www.nrg.com/en/insights/people-and-community/fostering-psychological-safety",
+        "https://www.nrg.com/en/insights/people-and-community/get-to-know-hans-rottmann",
+        "https://www.nrg.com/en/insights/people-and-community/getting-to-know-our-customer-experience-team",
+        "https://www.nrg.com/en/insights/people-and-community/houstonstrong-supporting-our-customers-and-communities-before-and-after-harvey",
+        "https://www.nrg.com/en/insights/people-and-community/how-gin-kinney-and-her-team-are-shaping-nrgs-culture",
+        "https://www.nrg.com/en/insights/people-and-community/how-nrg-moms-drive-a-purpose-filled-work-culture",
+        "https://www.nrg.com/en/insights/people-and-community/how-nrgs-unique-work-culture-celebrates-the-importance-of-father",
+        "https://www.nrg.com/en/insights/people-and-community/hurricane-harvey-after-the-storm",
+        "https://www.nrg.com/en/insights/people-and-community/hurricane-season-is-here-know-how-to-be-prepared-",
+        "https://www.nrg.com/en/insights/people-and-community/investing-in-bright-communities",
+        "https://www.nrg.com/en/insights/people-and-community/its-almost-time-for-the-5th-annual-excellence-in-energy-awards",
+        "https://www.nrg.com/en/insights/people-and-community/making-a-difference-one-impact-at-a-time-",
+        "https://www.nrg.com/en/insights/people-and-community/making-deals-and-strides-for-women-in-energy",
+        "https://www.nrg.com/en/insights/people-and-community/managing-to-make-a-difference-for-business-accounts",
+        "https://www.nrg.com/en/insights/people-and-community/meet-paul-cheety",
+        "https://www.nrg.com/en/insights/people-and-community/meet-the-architect-of-smoother-customer-experiences",
+        "https://www.nrg.com/en/insights/people-and-community/meet-the-strategist-who-shapes-the-first-step-of-every-customer-",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-business-marketing-team-wins-highly-coveted-award",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-business-wins-prestigious-energy-marketing-conference-award",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-employee-spotlight--get-to-know-bill-barnes",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-honored-at-the-galveston-bay-foundation-s-guardian-gala",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-people-power--get-to-know-al-lussier",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-people-power--get-to-know-greg-kandankulam",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-people-power-customer-experience-spotlight-with-olga-wiggins",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-people-power-get-to-know-allie-chough",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-people-power-get-to-know-andrew-lather",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-people-power-get-to-know-cyndy-reynolds",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-people-power-get-to-know-donell-kinnard",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-people-power-get-to-know-ellie-schweiker",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-people-power-get-to-know-holly-fuller",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-people-power-get-to-know-jamie-guinn",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-people-power-get-to-know-kelly-lulek",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-people-power-get-to-know-kimberly-carpenter",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-people-power-get-to-know-marissa-park",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-people-power-get-to-know-mason-willis",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-people-power-get-to-know-rachel-gallagher",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-people-power-meet-kevin-surgent",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-quarterly-update-stay-informed-on-our-biggest-stories",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-spotlight-get-to-know-david-sopko",
+        "https://www.nrg.com/en/insights/people-and-community/nrg-visits-beantown-for-the-ldc-gas-forum-northeast",
+        "https://www.nrg.com/en/insights/people-and-community/nrgg-cedar-bayou-ecocenter-supports-effort-to-protect-marshland",
+        "https://www.nrg.com/en/insights/people-and-community/nrgs-cycling-team-celebrates-20-years-of-pedaling-with-purpose",
+        "https://www.nrg.com/en/insights/people-and-community/nrgs-excellence-in-energy-awards-six-years-strong",
+        "https://www.nrg.com/en/insights/people-and-community/our-commitment-to-care",
+        "https://www.nrg.com/en/insights/people-and-community/pedaling-for-our-veterans--honoring-their-service-through-action",
+        "https://www.nrg.com/en/insights/people-and-community/people-are-our-power",
+        "https://www.nrg.com/en/insights/people-and-community/power-value-employee-spotlight",
+        "https://www.nrg.com/en/insights/people-and-community/power-values-2020-employee-spotlights",
+        "https://www.nrg.com/en/insights/people-and-community/power2serve",
+        "https://www.nrg.com/en/insights/people-and-community/prioritizing-mental-health",
+        "https://www.nrg.com/en/insights/people-and-community/protecting-what-matters-most",
+        "https://www.nrg.com/en/insights/people-and-community/q-and-a-with-nrgs-amanda-wisinski-on-introduceagirltoengineeringday",
+        "https://www.nrg.com/en/insights/people-and-community/recipients-of-nrgs-annual-chairmans-scholarship",
+        "https://www.nrg.com/en/insights/people-and-community/redefining-energy-customer-experience-with-nrgs-award-winning-te",
+        "https://www.nrg.com/en/insights/people-and-community/spotlighting-impact-meet-the-volunteer-of-the-year-and-community",
+        "https://www.nrg.com/en/insights/people-and-community/stacking-hands-and-keeping-texas-strong",
+        "https://www.nrg.com/en/insights/people-and-community/supporting-women-across-the-organization--what-we-can-do-as-lead",
+        "https://www.nrg.com/en/insights/people-and-community/taking-action-and-powering-hope-for-breast-cancer-awareness-and-",
+        "https://www.nrg.com/en/insights/people-and-community/taking-pride-in-your-whole-self",
+        "https://www.nrg.com/en/insights/people-and-community/team-rubicon-serves-flood-victims-powered-by-nrg",
+        "https://www.nrg.com/en/insights/people-and-community/the-art-and-innovation-of-customer-delight",
+        "https://www.nrg.com/en/insights/people-and-community/the-fourth-annual-excellence-in-energy-awards-are-approaching",
+        "https://www.nrg.com/en/insights/people-and-community/the-power-of-connection-elevating-the-customer-experience",
+        "https://www.nrg.com/en/insights/people-and-community/the-power-of-giving0",
+        "https://www.nrg.com/en/insights/people-and-community/the-power-of-pride",
+        "https://www.nrg.com/en/insights/people-and-community/the-significance-of-excellent-customer-experience",
+        "https://www.nrg.com/en/insights/people-and-community/uniting-for-a-cause--making-a-million-meals-matter",
+        "https://www.nrg.com/en/insights/people-and-community/weathering-the-storm--together",
+        "https://www.nrg.com/en/insights/people-and-community/what-is-in-a-name",
+        "https://www.nrg.com/en/insights/people-and-community/where-customer-experience-meets-global-recognition",
+        "https://www.nrg.com/en/insights/people-and-community/where-purpose-powers-progress",
+        "https://www.nrg.com/en/insights/people-and-community/why-mental-health-first-aiders-are-essential-in-the-workplace",
+        "https://www.nrg.com/en/insights/podcasts",
+        "https://www.nrg.com/en/insights/sustainability",
+        "https://www.nrg.com/en/insights/sustainability/15-years-of-reforesting-and-recognizing-our-demand-response-cust",
+        "https://www.nrg.com/en/insights/sustainability/beyond-renewables-bright-solutions-that-make-reaching-your-energy-goals-a-breeze",
+        "https://www.nrg.com/en/insights/sustainability/building-a-resilient-renewable-energy-strategy-in-a-shifting-pol",
+        "https://www.nrg.com/en/insights/sustainability/catching-rays-nrg-brings-solar-to-minnesota",
+        "https://www.nrg.com/en/insights/sustainability/commitment-to-customers-transparency-and-decarbonization",
+        "https://www.nrg.com/en/insights/sustainability/common-misconceptions-of-demand-response",
+        "https://www.nrg.com/en/insights/sustainability/earth-day-is-everyone-s-day0",
+        "https://www.nrg.com/en/insights/sustainability/ecospotlight-caring-and-sturgeon-at-chalk-point-power-plant",
+        "https://www.nrg.com/en/insights/sustainability/empowering-customers-for-a-sustainable-energy-future",
+        "https://www.nrg.com/en/insights/sustainability/four-ways-your-business-can-benefit-from-the-inflation-reduction",
+        "https://www.nrg.com/en/insights/sustainability/future-proofing-the-fleet-plant-retrofits-progress-nrgs-sustainable-energy-future",
+        "https://www.nrg.com/en/insights/sustainability/how-bundling-recs-and-carbon-offsets-can-support-your-energy-str",
+        "https://www.nrg.com/en/insights/sustainability/investing-in-our-planet-together",
+        "https://www.nrg.com/en/insights/sustainability/joining-the-north-carolina-solar-boom",
+        "https://www.nrg.com/en/insights/sustainability/las-vegas-doubles-down-on-solar-and-sustainability",
+        "https://www.nrg.com/en/insights/sustainability/learning-the-language-of-sustainability-planning-and-climate-rep",
+        "https://www.nrg.com/en/insights/sustainability/mapping-our-stakeholders",
+        "https://www.nrg.com/en/insights/sustainability/moving-nrg-home-solar-forward",
+        "https://www.nrg.com/en/insights/sustainability/navigating-the-energy-transition--where-energy-works-for-you",
+        "https://www.nrg.com/en/insights/sustainability/nrg-completes-solar-facility-for-cisco-in-california",
+        "https://www.nrg.com/en/insights/sustainability/nrg-home-solar",
+        "https://www.nrg.com/en/insights/sustainability/nrg-update-on-ivanpah-ppa-buyout",
+        "https://www.nrg.com/en/insights/sustainability/nrgs-vision-and-the-journey-ahead",
+        "https://www.nrg.com/en/insights/sustainability/plant-retrofits-progress-nrgs-sustainable-energy-future",
+        "https://www.nrg.com/en/insights/sustainability/red-wing-shoe-company-embarks-on-25-year-solar-energy-partnership-with-nrg",
+        "https://www.nrg.com/en/insights/sustainability/reimagining-energy-for-a-sustainable-future",
+        "https://www.nrg.com/en/insights/sustainability/reporting-for-results",
+        "https://www.nrg.com/en/insights/sustainability/scaling-up-solar-with-a-portfolio-approach-the-whole-foods-market-case",
+        "https://www.nrg.com/en/insights/sustainability/setting-realistic-energy-goals-in-your-sustainability-plan",
+        "https://www.nrg.com/en/insights/sustainability/strategic-sustainability-navigating-compliance-and-seizing-growt",
+        "https://www.nrg.com/en/insights/sustainability/sustainability-in-2026--from-intention-to-action",
+        "https://www.nrg.com/en/insights/sustainability/sustainability-letter",
+        "https://www.nrg.com/en/insights/sustainability/sustainability-won-t-wait--why-businesses-must-prioritize-progre",
+        "https://www.nrg.com/en/insights/sustainability/the-bridge-to-sustainability",
+        "https://www.nrg.com/en/insights/sustainability/the-path-to-one-and-a-half",
+        "https://www.nrg.com/en/insights/sustainability/the-texas-renewable-energy-landscape-from-aspiration-to-execution",
+        "https://www.nrg.com/en/insights/sustainability/weather-the-storm-with-distributed-energy",
+        "https://www.nrg.com/en/insights/sustainability/whats-next-for-energy-trends-and-the-sustainability-landscape",
+        "https://www.nrg.com/en/insights/sustainability/why-we-re-uniting-our-net-zero-goals-and-our-financing-strategy",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2022-pjm-buying-in-a-high-priced-market",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2022-pjm-selling-in-a-high-priced-market",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2022-winter-market-outlook-for-brokers",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2022-winter-market-outlook-for-your-business",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2023-ercot-regional-market-update-for-brokers",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2023-ercot-regional-market-update-for-your-business",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2023-pjm-market-update-for-brokers",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2023-pjm-market-update-for-your-business",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2023-summer-market-outlook-for-brokers",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2023-summer-market-outlook-for-your-business",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2023-winter-market-outlook-for-brokers",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2023-winter-market-outlook-for-your-business",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2024-ercot-regional-market-update",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2024-maximizing-your-energy-usage-efficiency",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2024-new-england-market-update",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2024-new-york-market-update",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2024-nycs-local-law-97-cracking-the-code-to-compliance-success",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2024-pjm-bra-insights--combat-rising-energy-costs",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2024-pjm-market-update-for-your-business",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2024-u-s--summer-market-update",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2024-u-s--winter-market-outlook",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2025-boston-s-sustainable-future--berdo-insights",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2025-ercot-market-update",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2025-new-york-market-update",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2025-pjm-market-update",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2025-u-s--summer-market-outlook",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2025-u-s--winter-market-outlook",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2026-california-market-update",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2026-ercot-energy-market-update",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2026-mid-atlantic-energy-market-outlook",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2026-new-england-energy-market-update",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2026-new-york-energy-market-update",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2026-pjm-market-update",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/2026-us-winter-energy-market-outlook",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/a-year-in-energy-an-nrg-update-for-your-region",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/before-your-first-berdo-filing--last-minute-steps-to-reduce-comp",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/fundamentals-to-forecasts--your-guide-to-smarter-energy-planning",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/leading-the-pack--indiana-s-market-insights-to-keep-you-ahead",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/power-down--save-up--miso-strategies-for-rising-energy-prices",
+        "https://www.nrg.com/en/insights/white-papers-and-webinars/winter-2026-in-the-southeast-what-businesses-should-know",
+        "https://www.nrg.com/en/residential/backup-power",
+        "https://www.nrg.com/en/residential/electric-vehicles",
+        "https://www.nrg.com/en/residential/home-services",
+        "https://www.nrg.com/en/residential/protection-plans",
+        "https://www.nrg.com/en/residential/smart-technology",
+        "https://www.nrg.com/en/residential/sustainable-living",
+        "https://www.nrg.com/en/resources/energy-tools",
+        "https://www.nrg.com/en/resources/energy-tools/daily-market-updates",
+        "https://www.nrg.com/en/resources/energy-tools/energy-conversion-calculator",
+        "https://www.nrg.com/en/resources/energy-tools/nymex-settlement-history",
+        "https://www.nrg.com/en/resources/energy-tools/tracking-the-market",
+        "https://www.nrg.com/en/resources/outages",
+        "https://www.nrg.com/en/sitemap",
+        "https://www.nrg.com/en/sustainability/reporting"
+      ],
+      "description": "Long-form article page: title banner, body text with media, related cards and newsletter signup",
+      "blocks": []
+    },
+    {
+      "name": "newsroom-archive-2015",
+      "urls": [
+        "https://www.nrg.com/en/about/newsroom/2015"
+      ],
+      "description": "Yearly newsroom listing page with a list of news links",
+      "blocks": []
+    },
+    {
+      "name": "newsroom-archive-2016",
+      "urls": [
+        "https://www.nrg.com/en/about/newsroom/2016"
+      ],
+      "description": "Yearly newsroom listing page with a list of news links",
+      "blocks": []
+    },
+    {
+      "name": "newsroom-archive-2017",
+      "urls": [
+        "https://www.nrg.com/en/about/newsroom/2017"
+      ],
+      "description": "Yearly newsroom listing page with a list of news links",
+      "blocks": []
+    },
+    {
+      "name": "newsroom-archive-2018",
+      "urls": [
+        "https://www.nrg.com/en/about/newsroom/2018"
+      ],
+      "description": "Yearly newsroom listing page with a list of news links",
+      "blocks": []
+    },
+    {
+      "name": "newsroom-archive-2019",
+      "urls": [
+        "https://www.nrg.com/en/about/newsroom/2019"
+      ],
+      "description": "Yearly newsroom listing page with a list of news links",
+      "blocks": []
+    },
+    {
+      "name": "newsroom-archive-2020",
+      "urls": [
+        "https://www.nrg.com/en/about/newsroom/2020"
+      ],
+      "description": "Yearly newsroom listing page with a list of news links",
+      "blocks": []
+    },
+    {
+      "name": "newsroom-archive-2021",
+      "urls": [
+        "https://www.nrg.com/en/about/newsroom/2021"
+      ],
+      "description": "Yearly newsroom listing page with a list of news links",
+      "blocks": []
+    },
+    {
+      "name": "newsroom-archive-2022",
+      "urls": [
+        "https://www.nrg.com/en/about/newsroom/2022"
+      ],
+      "description": "Yearly newsroom listing page with a list of news links",
+      "blocks": []
+    },
+    {
+      "name": "newsroom-archive-2023",
+      "urls": [
+        "https://www.nrg.com/en/about/newsroom/2023"
+      ],
+      "description": "Yearly newsroom listing page with a list of news links",
+      "blocks": []
+    },
+    {
+      "name": "newsroom-archive-2024",
+      "urls": [
+        "https://www.nrg.com/en/about/newsroom/2024"
+      ],
+      "description": "Yearly newsroom listing page with a list of news links",
+      "blocks": []
+    },
+    {
+      "name": "newsroom-archive-2025",
+      "urls": [
+        "https://www.nrg.com/en/about/newsroom/2025"
+      ],
+      "description": "Yearly newsroom listing page with a list of news links",
+      "blocks": []
+    },
+    {
+      "name": "giving-overview",
+      "urls": [
+        "https://www.nrg.com/en/about/social-responsibility/giving"
+      ],
+      "description": "Overview page with hero, feature columns and card links",
+      "blocks": []
+    },
+    {
+      "name": "content-page",
+      "urls": [
+        "https://www.nrg.com/en/about/social-responsibility/giving/employee-goodwill-programs",
+        "https://www.nrg.com/en/about/social-responsibility/giving/grant-requests",
+        "https://www.nrg.com/en/business",
+        "https://www.nrg.com/en/business/4cp-alerts",
+        "https://www.nrg.com/en/business/brokers",
+        "https://www.nrg.com/en/business/small-business",
+        "https://www.nrg.com/en/business/wholesale-solutions",
+        "https://www.nrg.com/en/generation/asset-map",
+        "https://www.nrg.com/en/insights/newsletter-subscribe",
+        "https://www.nrg.com/en/sustainability/our-impact"
+      ],
+      "description": "General content page with title banner, text sections, columns and cards",
+      "blocks": []
+    },
+    {
+      "name": "webinar-listing",
+      "urls": [
+        "https://www.nrg.com/en/business/brokers/webinars"
+      ],
+      "description": "Listing page of webinar cards under a title banner",
+      "blocks": []
+    },
+    {
+      "name": "sales-profile",
+      "urls": [
+        "https://www.nrg.com/en/business/sales-team/adam-gianamore",
+        "https://www.nrg.com/en/business/sales-team/andrea-raef",
+        "https://www.nrg.com/en/business/sales-team/andrew-vance",
+        "https://www.nrg.com/en/business/sales-team/anthony-guibert",
+        "https://www.nrg.com/en/business/sales-team/anthony-parham",
+        "https://www.nrg.com/en/business/sales-team/bill-beavers",
+        "https://www.nrg.com/en/business/sales-team/clint-wheeler",
+        "https://www.nrg.com/en/business/sales-team/cyndy-reynolds",
+        "https://www.nrg.com/en/business/sales-team/debbie-johnson",
+        "https://www.nrg.com/en/business/sales-team/evan-bronson",
+        "https://www.nrg.com/en/business/sales-team/hans-rottmann",
+        "https://www.nrg.com/en/business/sales-team/jean-carlo-enriquez",
+        "https://www.nrg.com/en/business/sales-team/jennifer-lovric",
+        "https://www.nrg.com/en/business/sales-team/joseph-wright",
+        "https://www.nrg.com/en/business/sales-team/joshua-young",
+        "https://www.nrg.com/en/business/sales-team/laina-crow",
+        "https://www.nrg.com/en/business/sales-team/lisa-soto",
+        "https://www.nrg.com/en/business/sales-team/marlena-fox",
+        "https://www.nrg.com/en/business/sales-team/melissa-smith-wright",
+        "https://www.nrg.com/en/business/sales-team/michael-smith",
+        "https://www.nrg.com/en/business/sales-team/paige-cameron",
+        "https://www.nrg.com/en/business/sales-team/patrick-brian",
+        "https://www.nrg.com/en/business/sales-team/paul-wilhite",
+        "https://www.nrg.com/en/business/sales-team/ron-aberizk",
+        "https://www.nrg.com/en/business/sales-team/sandra-saenz-chapa",
+        "https://www.nrg.com/en/business/sales-team/sharon-dupuis",
+        "https://www.nrg.com/en/business/sales-team/stephen-girard",
+        "https://www.nrg.com/en/business/sales-team/steven-carvalho",
+        "https://www.nrg.com/en/business/sales-team/tara-mckee",
+        "https://www.nrg.com/en/business/sales-team/tracy-ross",
+        "https://www.nrg.com/en/business/sales-team/victoria-dyckman"
+      ],
+      "description": "Staff profile page: profile header with photo and contact details, bio text",
+      "blocks": []
+    },
+    {
+      "name": "sales-profile-extended",
+      "urls": [
+        "https://www.nrg.com/en/business/sales-team/brad-orosey",
+        "https://www.nrg.com/en/business/sales-team/denise-parr",
+        "https://www.nrg.com/en/business/sales-team/elizabeth-friel",
+        "https://www.nrg.com/en/business/sales-team/erin-scheetz",
+        "https://www.nrg.com/en/business/sales-team/tim-lawrence"
+      ],
+      "description": "Staff profile page with photo header, bio and an extra content section",
+      "blocks": []
+    },
+    {
+      "name": "sales-profile-alt",
+      "urls": [
+        "https://www.nrg.com/en/business/sales-team/jake-krahe"
+      ],
+      "description": "Staff profile page with an alternate header layout",
+      "blocks": []
+    },
+    {
+      "name": "service-overview",
+      "urls": [
+        "https://www.nrg.com/en/business/strategic-energy-services"
+      ],
+      "description": "Service overview page with hero, tabs and feature columns",
+      "blocks": []
+    },
+    {
+      "name": "webinar-hub",
+      "urls": [
+        "https://www.nrg.com/en/business/webinars"
+      ],
+      "description": "Webinar hub page with hero, featured video and webinar cards",
+      "blocks": []
+    },
+    {
+      "name": "campaign-page",
+      "urls": [
+        "https://www.nrg.com/en/campaigns/natural-gas-strategies-and-solutions-for-changing-markets/customer"
+      ],
+      "description": "Campaign landing page with hero, form embed and promo sections",
+      "blocks": []
+    },
+    {
+      "name": "interactive-article",
+      "urls": [
+        "https://www.nrg.com/en/insights/energy-education/the-evolving-grid"
+      ],
+      "description": "Article page with an interactive chart or data module",
+      "blocks": []
+    },
+    {
+      "name": "legal-page",
+      "urls": [
+        "https://www.nrg.com/en/legal",
+        "https://www.nrg.com/en/legal/carbon-offset-compliance",
+        "https://www.nrg.com/en/legal/coal-combustion-residuals",
+        "https://www.nrg.com/en/legal/load-shed",
+        "https://www.nrg.com/en/legal/pipeline-projects",
+        "https://www.nrg.com/en/legal/privacy-rights-and-requests/privacy-policy",
+        "https://www.nrg.com/en/legal/quality-assurance-specifications"
+      ],
+      "description": "Legal page: title banner and long-form policy text with tables",
+      "blocks": []
+    },
+    {
+      "name": "legal-page-alt",
+      "urls": [
+        "https://www.nrg.com/en/legal/changes-in-law"
+      ],
+      "description": "Legal page with an alternate sidebar or list layout",
+      "blocks": []
+    },
+    {
+      "name": "policy-page",
+      "urls": [
+        "https://www.nrg.com/en/legal/cookies-policy",
+        "https://www.nrg.com/en/legal/generating-units",
+        "https://www.nrg.com/en/legal/privacy-rights-and-requests/delete-personal-information-request",
+        "https://www.nrg.com/en/legal/privacy-rights-and-requests/your-states-privacy-rights-and-requests",
+        "https://www.nrg.com/en/legal/regulatory-filings"
+      ],
+      "description": "Policy page with title banner, long-form text and data tables",
+      "blocks": []
+    },
+    {
+      "name": "privacy-page",
+      "urls": [
+        "https://www.nrg.com/en/legal/privacy-rights-and-requests",
+        "https://www.nrg.com/en/legal/privacy-rights-and-requests/do-not-sell-my-personal-information-request",
+        "https://www.nrg.com/en/legal/privacy-rights-and-requests/employee-and-contractor-privacy-policy",
+        "https://www.nrg.com/en/legal/terms-of-use"
+      ],
+      "description": "Privacy page with title banner, long-form text and an embedded form",
+      "blocks": []
+    },
+    {
+      "name": "promo-landing",
+      "urls": [
+        "https://www.nrg.com/en/lp/baaja"
+      ],
+      "description": "Standalone promotional landing page",
+      "blocks": []
+    },
+    {
+      "name": "account-help",
+      "urls": [
+        "https://www.nrg.com/en/online-account-management",
+        "https://www.nrg.com/en/online-account-management/how-to-pay-your-bill",
+        "https://www.nrg.com/en/online-account-management/how-to-pay-your-bill/bank",
+        "https://www.nrg.com/en/online-account-management/how-to-pay-your-bill/by-mail"
+      ],
+      "description": "Account help page with title banner, icon cards and steps",
+      "blocks": []
+    },
+    {
+      "name": "account-faq",
+      "urls": [
+        "https://www.nrg.com/en/online-account-management/how-to-pay-your-bill/frequently-asked-questions",
+        "https://www.nrg.com/en/online-account-management/how-to-pay-your-bill/oam"
+      ],
+      "description": "FAQ page with title banner and accordion",
+      "blocks": []
+    },
+    {
+      "name": "supplier-overview",
+      "urls": [
+        "https://www.nrg.com/en/suppliers",
+        "https://www.nrg.com/en/suppliers/security-qualifications"
+      ],
+      "description": "Supplier overview page with hero, columns and cards",
+      "blocks": []
+    },
+    {
+      "name": "supplier-detail",
+      "urls": [
+        "https://www.nrg.com/en/suppliers/contracting-orders-invoices-and-payments",
+        "https://www.nrg.com/en/suppliers/frequently-asked-questions",
+        "https://www.nrg.com/en/suppliers/registration-process",
+        "https://www.nrg.com/en/suppliers/safety-qualifications",
+        "https://www.nrg.com/en/suppliers/supplier-diversity",
+        "https://www.nrg.com/en/suppliers/supplier-portal"
+      ],
+      "description": "Supplier detail page with section navigation sidebar and text",
+      "blocks": []
+    },
+    {
+      "name": "sustainability-hub",
+      "urls": [
+        "https://www.nrg.com/en/sustainability"
+      ],
+      "description": "Hub page with hero, stat callouts, tabs and card grid",
+      "blocks": []
+    }
+  ],
+  "metadata": {
+    "projectType": "xwalk"
+  }
+}

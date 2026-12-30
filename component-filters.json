@@ -16,13 +16,35 @@
       "cards",
       "columns",
       "fragment",
-      "quote"
+      "quote",
+      "hero-banner",
+      "cards-article",
+      "cards-icon",
+      "columns-content"
+    ]
+  },
+  {
+    "id": "cards-article",
+    "components": [
+      "cards-article-card"
+    ]
+  },
+  {
+    "id": "cards-icon",
+    "components": [
+      "cards-icon-card"
     ]
   },
   {
     "id": "cards",
     "components": [
       "card"
+    ]
+  },
+  {
+    "id": "columns-content",
+    "components": [
+      "column"
     ]
   },
   {

@@ -1,4 +1,5 @@
-.cards > ul {
+/* descendant selectors (editor-safe); lists inside a card's text are left alone */
+.cards ul:not(.cards-card-body ul) {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -7,7 +8,7 @@
   gap: 24px;
 }
 
-.cards > ul > li {
+.cards li:not(.cards-card-body li) {
   border: 1px solid #dadada;
   background-color: var(--background-color);
 }
@@ -20,8 +21,20 @@
   line-height: 0;
 }
 
-.cards > ul > li img {
+.cards .cards-card-image img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+/* icon cards: an SVG icon keeps its own small size instead of filling the card */
+.cards .cards-card-image:has(img[src*=".svg"]) {
+  margin: 16px 16px 0;
+}
+
+.cards .cards-card-image img[src*=".svg"] {
+  width: 48px;
+  height: 48px;
+  aspect-ratio: auto;
+  object-fit: contain;
 }

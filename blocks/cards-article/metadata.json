@@ -1,0 +1,25 @@
+{
+  "variantName": "cards-article",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link"
+  },
+  "contentPattern": "Collection: one row per card. Cell 1 image; cell 2 rich text with optional eyebrow paragraph (category | type | date), heading (optionally linked) and short description.",
+  "options": [
+    {
+      "class": "grey-2",
+      "label": "Grey 2"
+    }
+  ],
+  "memberVariantIds": [
+    "v_7acd6583a379",
+    "v_5ed79f763b2a"
+  ],
+  "usage": "Article / blog teaser grids and resource link cards (newsroom, author pages, related resources).",
+  "reuseGuidance": "Use for image-led editorial teaser cards. Use cards-icon for icon-led feature cards; use cards for generic cards."
+}

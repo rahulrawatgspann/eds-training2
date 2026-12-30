@@ -1,0 +1,30 @@
+{
+  "variantName": "cards-icon",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "text"
+  },
+  "contentPattern": "Collection: one row per card. Cell 1 icon image (often SVG); cell 2 rich text with heading/label, text and optional link.",
+  "options": [
+    {
+      "class": "icon-top",
+      "label": "Icon Top"
+    },
+    {
+      "class": "boxed-light",
+      "label": "Boxed Light"
+    }
+  ],
+  "memberVariantIds": [
+    "v_93e4b26596d6",
+    "v_376aed748c4f",
+    "v_bbc66817e979"
+  ],
+  "usage": "Icon feature lists, stat/fact grids (icon-top) and outlined navigation boxes with a CTA link (boxed-light).",
+  "reuseGuidance": "Use when each item is led by a small icon rather than a photo. Use cards-article for photo teasers."
+}
