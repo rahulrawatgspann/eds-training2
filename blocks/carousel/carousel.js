@@ -20,7 +20,8 @@ function optimizeSlideImages(slide) {
 
 function createSlide(row, index, total) {
   const slide = document.createElement('li');
-  slide.className = 'box-border flex min-w-0 shrink-0 grow-0 basis-full snap-start flex-col overflow-hidden rounded-lg border-2 border-solid border-[#b0b0b0] bg-[var(--background-color)]'; slide.setAttribute('role', 'group');
+  slide.className = 'relative box-border flex min-w-0 shrink-0 grow-0 basis-full snap-start flex-col overflow-hidden rounded-lg border border-solid border-[#b0b0b0] bg-[var(--background-color)]';
+  slide.setAttribute('role', 'group');
   slide.setAttribute('aria-roledescription', 'slide');
   slide.setAttribute('aria-label', `${index + 1} of ${total}`);
   moveInstrumentation(row, slide);
@@ -67,6 +68,11 @@ function createSlide(row, index, total) {
     link.className = `inline-flex items-center justify-center rounded-3xl border border-solid border-[var(--link-color)] px-[18px] py-2 text-base font-semibold text-[var(--link-color)] no-underline hover:bg-[var(--link-color)] hover:text-white hover:no-underline focus-visible:bg-[var(--link-color)] focus-visible:text-white ${FOCUS}`;
   });
 
+  if (image.querySelector('picture')) {
+    content.className = 'flex flex-col items-start p-4 min-[600px]:absolute min-[600px]:inset-x-0 min-[600px]:bottom-0 min-[600px]:bg-gradient-to-t min-[600px]:from-black/80 min-[600px]:via-black/50 min-[600px]:to-transparent min-[600px]:p-5 min-[600px]:pt-16';
+    content.querySelectorAll('h3, p').forEach((el) => el.classList.add('min-[600px]:text-white'));
+  }
+
   if (content.hasChildNodes()) {
     slide.append(content);
   }
@@ -74,7 +80,7 @@ function createSlide(row, index, total) {
   optimizeSlideImages(slide);
   slide.querySelectorAll('.carousel-slide-field picture, .carousel-slide-field img').forEach((el) => {
     el.classList.add('block', 'w-full');
-    if (el.tagName === 'IMG') el.classList.add('h-[35vh]', 'min-h-[160px]', 'max-h-[360px]', 'object-cover');
+    if (el.tagName === 'IMG') el.classList.add('aspect-[16/9]', 'max-h-[70vh]', 'object-contain', 'bg-black');
   });
   return slide;
 }
@@ -97,7 +103,7 @@ export default function decorate(block) {
   if (!slides.length) return;
 
   const carousel = document.createElement('div');
-  carousel.className = 'relative mx-auto box-border w-full max-w-[1000px] rounded-xl border-2 border-solid border-[var(--link-color)] bg-[var(--light-color)] p-4'; carousel.setAttribute('role', 'region');
+  carousel.className = 'relative mx-auto box-border w-full max-w-[1200px] rounded-xl border-2 border-solid border-[var(--link-color)] bg-[var(--light-color)] p-4'; carousel.setAttribute('role', 'region');
   carousel.setAttribute('aria-roledescription', 'carousel');
   carousel.setAttribute('aria-label', 'Content carousel');
 
@@ -107,7 +113,7 @@ export default function decorate(block) {
   viewport.setAttribute('aria-label', 'Carousel slides');
 
   const track = document.createElement('ul');
-  track.className = 'm-0 flex list-none gap-4 px-0.5 pb-4 pt-2 min-[600px]:gap-6';
+  track.className = 'm-0 flex list-none gap-4 p-0 min-[600px]:gap-6';
   slides.forEach((slide) => track.append(slide));
   viewport.append(track);
 

@@ -62,11 +62,11 @@ async function loadFonts() {
 /* ---------- Auto block: tabbed page navigation ---------- */
 
 // TODO: replace with your real paths.
-const SUPPLIER_BASE_PATH = '/index/vishal';
+const SUPPLIER_BASE_PATH = '/index/vishal/training-page';
 const SUPPLIER_TABS = [
-  { label: 'Moderna supplier page', url: '/index/vishal' },
-  { label: 'Supplier FAQ', url: '/index/vishal/faq' },
-  { label: 'AEM things', url: '/index/vishal/aem' },
+  { label: 'Moderna supplier page', url: '/index/vishal/training-page' },
+  { label: 'Supplier FAQ', url: '/index/vishal/training-page/faq' },
+  { label: 'AEM things', url: '/index/vishal/training-page/aem' },
 ];
 
 /**
