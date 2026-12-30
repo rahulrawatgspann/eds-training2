@@ -1,22 +1,21 @@
 export default function decorate(block) {
   const segments = window.location.pathname.split('/').filter(Boolean);
-  if (segments[0]?.toLowerCase() === 'index') segments.shift();
   const currentTitle = document.querySelector('main h1')?.textContent.trim();
+  let path = '';
   const items = [{
     label: 'Home',
     href: '/',
     current: segments.length === 0,
   }];
-  let path = '';
 
-  segments.forEach((segment, index) => {
+  segments.forEach((segment, pageIndex) => {
     path += `/${segment}`;
     items.push({
-      label: index === segments.length - 1 && currentTitle
+      label: pageIndex === segments.length - 1 && currentTitle
         ? currentTitle
         : segment.replace(/[-_]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()),
       href: `${path}/`,
-      current: index === segments.length - 1,
+      current: pageIndex === segments.length - 1,
     });
   });
 
