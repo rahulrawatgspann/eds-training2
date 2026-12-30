@@ -1,0 +1,19 @@
+{
+  "variantName": "cards-service-tile",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + heading"
+  },
+  "contentPattern": "One row per tile. Cell 1: icon image (optional). Cell 2: rich text with the service name as heading or paragraph and a link to the service page; the whole tile becomes clickable and shows an arrow affordance.",
+  "options": [],
+  "memberVariantIds": [
+    "v_b5fe6be96a09"
+  ],
+  "usage": "Homepage grid of service tiles (icon, service name, arrow link).",
+  "reuseGuidance": "Use for navigation tiles that link to service/landing pages; use cards-icon for descriptive feature items."
+}

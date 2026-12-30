@@ -1,0 +1,18 @@
+{
+  "variantName": "callout",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link",
+    "purpose": "Filled rounded text panel for notes such as About the Client, Related Capabilities or a closing contact CTA"
+  },
+  "contentPattern": "One row, one rich-text cell: heading, paragraph(s) or list, and optional CTA link(s). Extra rows/cells are merged into the same panel.",
+  "options": [],
+  "memberVariantIds": ["v_23818a6a9363"],
+  "usage": "Case study, industry and service pages (101 pages).",
+  "reuseGuidance": "Use for any boxed text panel; text alignment and colors come from the design pass."
+}

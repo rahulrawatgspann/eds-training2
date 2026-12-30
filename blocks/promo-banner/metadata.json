@@ -1,0 +1,18 @@
+{
+  "variantName": "promo-banner",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + link + image + text",
+    "purpose": "Webinar or event promotion strip with eyebrow, heading, CTA and a speaker photo with name and role"
+  },
+  "contentPattern": "Row 1: rich text with eyebrow paragraph, heading and CTA link. Row 2: speaker image. Row 3: rich text with speaker name (strong) and role.",
+  "options": [],
+  "memberVariantIds": ["v_41dd34a9b801"],
+  "usage": "Homepage on-demand webinar promotion.",
+  "reuseGuidance": "Use for single promotional strips featuring a person; omit rows 2-3 for a text-only promo."
+}

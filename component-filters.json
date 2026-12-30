@@ -16,13 +16,78 @@
       "cards",
       "columns",
       "fragment",
-      "quote"
+      "quote",
+      "callout",
+      "cards-article",
+      "cards-certification",
+      "cards-icon",
+      "cards-industry",
+      "cards-location",
+      "cards-service-tile",
+      "cards-stats",
+      "columns-feature",
+      "cta-signup",
+      "filter-bar",
+      "hero-banner",
+      "hero-prompt",
+      "lead-form",
+      "logo-marquee",
+      "newsletter-signup",
+      "promo-banner"
+    ]
+  },
+  {
+    "id": "cards-article",
+    "components": [
+      "cards-article-card"
+    ]
+  },
+  {
+    "id": "cards-certification",
+    "components": [
+      "cards-certification-card"
+    ]
+  },
+  {
+    "id": "cards-icon",
+    "components": [
+      "cards-icon-card"
+    ]
+  },
+  {
+    "id": "cards-industry",
+    "components": [
+      "cards-industry-card"
+    ]
+  },
+  {
+    "id": "cards-location",
+    "components": [
+      "cards-location-card"
+    ]
+  },
+  {
+    "id": "cards-service-tile",
+    "components": [
+      "cards-service-tile-card"
+    ]
+  },
+  {
+    "id": "cards-stats",
+    "components": [
+      "cards-stats-card"
     ]
   },
   {
     "id": "cards",
     "components": [
       "card"
+    ]
+  },
+  {
+    "id": "columns-feature",
+    "components": [
+      "column"
     ]
   },
   {
@@ -38,6 +103,18 @@
       "image",
       "button",
       "title"
+    ]
+  },
+  {
+    "id": "filter-bar",
+    "components": [
+      "filter-bar-item"
+    ]
+  },
+  {
+    "id": "logo-marquee",
+    "components": [
+      "logo-marquee-item"
     ]
   }
 ]

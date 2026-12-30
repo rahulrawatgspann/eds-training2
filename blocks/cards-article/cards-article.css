@@ -1,0 +1,1026 @@
+/* cards-article: structural layout only; brand styling comes from the design pass */
+.cards-article .cards-article-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.cards-article .cards-article-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+}
+
+.cards-article .cards-article-card-image {
+  line-height: 0;
+}
+
+.cards-article .cards-article-card-image picture,
+.cards-article .cards-article-card-image img {
+  display: block;
+  width: 100%;
+}
+
+.cards-article .cards-article-card-image img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.cards-article .cards-article-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.cards-article .cards-article-card-body > :first-child {
+  margin-top: 0;
+}
+
+.cards-article .cards-article-card-tag {
+  align-self: flex-start;
+  margin: 0 0 16px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cards-article .cards-article-card-body h2,
+.cards-article .cards-article-card-body h3,
+.cards-article .cards-article-card-body h4 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.cards-article .cards-article-card-cta {
+  margin-top: auto;
+  padding-top: 16px;
+  text-align: right;
+}
+
+/* featured badge */
+.cards-article .cards-article-card-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background-color: #f5b400;
+  color: #000;
+}
+
+/* ---------------------------------------------------------------
+ * image-link: source .industries-grid / .industry-card. Whole card is
+ * the CTA link (stretched overlay), image on top, text below.
+ * ------------------------------------------------------------- */
+.cards-article.image-link {
+  --cards-article-primary: #005dff;
+
+  color: rgb(26 26 46);
+  border-color: currentcolor;
+  font-family: Inter, var(--body-font-family);
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+.cards-article.image-link .cards-article-list {
+  gap: 16px;
+}
+
+/* m-industry-card-hover: shadow .2 -> .3, image zoom, label zoom; 0.3s */
+.cards-article.image-link .cards-article-card {
+  border-radius: 20px;
+  background-color: #fff;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 20%);
+
+  /* source animate-in end state is an explicit translateY(0) (also suppresses lift) */
+  transform: translateY(0);
+  transition: box-shadow 0.3s ease;
+}
+
+.cards-article.image-link .cards-article-card-image {
+  overflow: hidden;
+}
+
+.cards-article.image-link .cards-article-card-image p {
+  margin: 0;
+}
+
+.cards-article.image-link .cards-article-card-image img {
+  height: 180px;
+  aspect-ratio: auto;
+  transition: transform 0.3s ease;
+}
+
+.cards-article.image-link .cards-article-card-body {
+  padding: 20px;
+}
+
+.cards-article.image-link .cards-article-card-body h2,
+.cards-article.image-link .cards-article-card-body h3,
+.cards-article.image-link .cards-article-card-body h4 {
+  margin: 0 0 12px;
+  color: rgb(15 18 46);
+  font-family: Inter, var(--body-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.cards-article.image-link .cards-article-card-body p {
+  margin: 0 0 16px;
+  color: rgb(102 102 102);
+  font-size: 15.2px;
+  line-height: 24.32px;
+}
+
+.cards-article.image-link .cards-article-card-body .cards-article-card-cta {
+  margin: auto 0 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 25.6px;
+
+  /* keeps the 25.6px line when only the 23.04px link sits in it (quirks-mode previews) */
+  min-height: 25.6px;
+  text-align: left;
+}
+
+main .cards-article.image-link .cards-article-card-cta a:any-link {
+  color: var(--cards-article-primary);
+  font-size: 14.4px;
+  font-weight: 600;
+  line-height: 23.04px;
+  text-decoration: none;
+}
+
+/* stretched link: the whole card is clickable like the source <a> card */
+.cards-article.image-link .cards-article-card-cta a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.cards-article.image-link .cards-article-card-cta-label {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+/* scroll-in entrance (JS adds .cards-article-reveal only when it can reveal) */
+@media (prefers-reduced-motion: no-preference) {
+  .cards-article.image-link.cards-article-reveal .cards-article-card {
+    transition: box-shadow 0.3s ease, opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .cards-article.image-link.cards-article-reveal .cards-article-card:not(.cards-article-card-in) {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-article.image-link .cards-article-card,
+  .cards-article.image-link .cards-article-card-image img,
+  .cards-article.image-link .cards-article-card-cta-label {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------
+ * light: source .leadership-grid / .leader-card (about page). Portrait,
+ * serif name, role line, bio and a "Get In Touch ->" link; card lifts on
+ * hover and the arrow slides.
+ * ------------------------------------------------------------- */
+
+/* The source container is 1280px with 12px / 24px gutters. The cards keep the
+ * global section width here so they line up with the section heading above. */
+
+.cards-article.light {
+  --cards-article-text: rgb(26 26 46);
+  --cards-article-role: rgb(85 85 85);
+  --cards-article-bio: rgb(68 68 68);
+  --cards-article-link: #005dff;
+  --cards-article-serif: "Source Serif 4", "Source Serif Pro", georgia, "Times New Roman", serif;
+  --cards-article-sans: inter, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
+
+  color: var(--cards-article-text);
+  border-color: currentcolor;
+  font-family: var(--cards-article-sans);
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+/* m-leader-card-hover rest state */
+.cards-article.light .cards-article-card {
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cards-article.light .cards-article-card-image p {
+  margin: 0;
+}
+
+.cards-article.light .cards-article-card-image img {
+  height: 300px;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.cards-article.light .cards-article-card-body h2,
+.cards-article.light .cards-article-card-body h3,
+.cards-article.light .cards-article-card-body h4 {
+  display: block;
+  overflow: visible;
+  margin: 0 0 6px;
+  color: var(--cards-article-text);
+  font-family: var(--cards-article-serif);
+  font-size: 21.6px;
+  font-weight: 600;
+  line-height: 29.16px;
+  -webkit-line-clamp: unset;
+}
+
+.cards-article.light .cards-article-card-body p {
+  margin: 0 0 20px;
+  color: var(--cards-article-bio);
+  font-size: 14.4px;
+  line-height: 25.2px;
+}
+
+.cards-article.light .cards-article-card-body .cards-article-card-role {
+  color: var(--cards-article-role);
+  font-size: 15.2px;
+  line-height: 24.32px;
+}
+
+.cards-article.light .cards-article-card-body .cards-article-card-cta {
+  margin: auto 0 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 25.6px;
+  text-align: left;
+}
+
+/* quick-edit canvas wraps each paragraph; keep the CTA pinned to the card bottom */
+.cards-article.light .cards-article-card-body .prosemirror-editor:has(.cards-article-card-cta) {
+  margin-top: auto;
+}
+
+main .cards-article.light .cards-article-card-cta a:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-color: currentcolor;
+  color: var(--cards-article-link);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25.6px;
+  text-decoration: none;
+}
+
+main .cards-article.light .cards-article-card-cta a:hover {
+  color: var(--cards-article-link);
+  text-decoration: none;
+}
+
+.cards-article.light .cards-article-card-cta-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-article.light .cards-article-card,
+  .cards-article.light .cards-article-card-cta-arrow {
+    transition: none;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-article.light .cards-article-list {
+    gap: 32px;
+  }
+
+  .cards-article.light .cards-article-card-image img {
+    height: 280px;
+  }
+
+  .cards-article.light .cards-article-card-body h2,
+  .cards-article.light .cards-article-card-body h3,
+  .cards-article.light .cards-article-card-body h4 {
+    line-height: 30.24px;
+  }
+
+  .cards-article.light .cards-article-card-body .cards-article-card-role {
+    line-height: 25.84px;
+  }
+}
+
+/* ---------------------------------------------------------------
+ * accent-bar: source .agentic-ai-grid. The block carries its own navy
+ * surface (same #141b41 as cards-stats.dark) so the translucent cards
+ * stay legible on the white page.
+ * ------------------------------------------------------------- */
+.cards-article.accent-bar {
+  --cards-article-surface: #141b41;
+  --cards-article-accent-start: #005dff;
+  --cards-article-accent-end: #694cff;
+
+  padding: 32px 12px;
+  background-color: var(--cards-article-surface);
+  color: #fff;
+  font-family: Inter, var(--body-font-family);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* read as one dark panel with the cards-stats.dark block that follows */
+.cards-article-wrapper:has(+ .cards-stats-wrapper .cards-stats.dark) .cards-article.accent-bar {
+  padding-bottom: 0;
+}
+
+/* m-agentic-card-hover: rest .04 / .08 -> hover .07 / .16, background 0.2s ease */
+.cards-article.accent-bar .cards-article-card {
+  padding: 28px 28px 28px 32px;
+  border: 1px solid rgb(255 255 255 / 8%);
+  background-color: rgb(255 255 255 / 4%);
+  color: inherit;
+  box-shadow: none;
+  transition: background-color 0.2s ease;
+}
+
+.cards-article.accent-bar .cards-article-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--cards-article-accent-start), var(--cards-article-accent-end));
+}
+
+/* the source pads the card itself (28px 28px 28px 32px), not an inner body */
+.cards-article.accent-bar .cards-article-card-body {
+  padding: 0;
+}
+
+.cards-article.accent-bar .cards-article-card-body h2,
+.cards-article.accent-bar .cards-article-card-body h3,
+.cards-article.accent-bar .cards-article-card-body h4 {
+  display: block;
+  overflow: visible;
+  margin: 0 0 12px;
+  color: #fff;
+  font-family: Inter, var(--body-font-family);
+  font-size: 18.4px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.cards-article.accent-bar .cards-article-card-body p {
+  margin: 0;
+  color: rgb(255 255 255 / 72%);
+  font-size: 15.2px;
+  line-height: 1.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-article.accent-bar .cards-article-card {
+    transition: none;
+  }
+}
+
+/* top-border: text cards with a coloured top border */
+.cards-article.top-border .cards-article-card {
+  border: 1px solid #e5e5e5;
+  border-top: 4px solid currentcolor;
+  box-shadow: none;
+}
+
+.cards-article.top-border .cards-article-card-body ul {
+  padding-left: 1.25em;
+  list-style: none;
+}
+
+.cards-article.top-border .cards-article-card-body li {
+  position: relative;
+}
+
+.cards-article.top-border .cards-article-card-body li::before {
+  content: '\00D7';
+  position: absolute;
+  left: -1.25em;
+}
+
+/* ---------------------------------------------------------------
+ * carousel: source .resource-carousel-inline / .rc-track / .resource-card.
+ * Whole card is the CTA link (stretched overlay); arrows sit top-right
+ * above the track.
+ * ------------------------------------------------------------- */
+.cards-article.carousel {
+  --cards-article-primary: #005dff;
+  --cards-article-link: #2563eb;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: rgb(26 26 46);
+  border-color: currentcolor;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+.cards-article.carousel .cards-article-list {
+  display: flex;
+  overflow: auto hidden;
+  padding: 0 0 4px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.cards-article.carousel .cards-article-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* m-resource-card-hover rest state */
+.cards-article.carousel .cards-article-card {
+  flex: 0 0 85%;
+  scroll-snap-align: start;
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+
+  /* source animate-in end state is an explicit translateY(0) (also suppresses lift) */
+  transform: translateY(0);
+  transition: box-shadow 0.25s ease;
+}
+
+.cards-article.carousel .cards-article-card-image p {
+  margin: 0;
+}
+
+.cards-article.carousel .cards-article-card-image img {
+  height: 220px;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.cards-article.carousel .cards-article-card-body {
+  padding: 16px;
+}
+
+.cards-article.carousel .cards-article-card-body p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 20px;
+  color: rgb(82 95 127);
+  font-size: 15.2px;
+  line-height: 25.08px;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.cards-article.carousel .cards-article-card-body .cards-article-card-tag {
+  display: block;
+  width: fit-content;
+  margin: 0 0 16px;
+  padding: 7.68px 14px;
+  border-radius: 6px;
+  background-color: #f3eefe;
+  color: #7c3aed;
+  font-size: 11.2px;
+  font-weight: 700;
+  line-height: 16.64px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cards-article.carousel .cards-article-card-body h2,
+.cards-article.carousel .cards-article-card-body h3,
+.cards-article.carousel .cards-article-card-body h4 {
+  margin: 0 0 14px;
+  color: rgb(15 18 46);
+  font-family: "Source Serif 4", "Source Serif Pro", georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20.8px;
+}
+
+.cards-article.carousel .cards-article-card-body .cards-article-card-cta {
+  display: block;
+  overflow: visible;
+  margin: auto 0 0;
+  padding: 20px 0 0;
+  color: var(--cards-article-link);
+  font-size: 16px;
+  line-height: 25.6px;
+
+  /* keeps the 25.6px line when only the 23.04px link sits in it (quirks-mode previews) */
+  min-height: calc(20px + 25.6px);
+  text-align: right;
+}
+
+/* quick-edit canvas wraps each paragraph; keep the CTA pinned to the card bottom */
+.cards-article.carousel .cards-article-card-body .prosemirror-editor:has(.cards-article-card-cta) {
+  margin-top: auto;
+}
+
+main .cards-article.carousel .cards-article-card-cta a:any-link {
+  color: var(--cards-article-link);
+  font-size: 14.4px;
+  font-weight: 600;
+  line-height: 23.04px;
+  text-decoration: none;
+}
+
+/* stretched link: the whole card is clickable like the source <a> card */
+.cards-article.carousel .cards-article-card-cta a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.cards-article.carousel .cards-article-card-cta-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+/* scroll-in entrance (JS adds .cards-article-reveal only when it can reveal) */
+@media (prefers-reduced-motion: no-preference) {
+  .cards-article.carousel.cards-article-reveal .cards-article-card {
+    transition: box-shadow 0.25s ease, opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .cards-article.carousel.cards-article-reveal .cards-article-card:not(.cards-article-card-in) {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-article.carousel .cards-article-list {
+    scroll-behavior: auto;
+  }
+
+  .cards-article.carousel .cards-article-card,
+  .cards-article.carousel .cards-article-card-cta-arrow,
+  .cards-article.carousel .cards-article-prev,
+  .cards-article.carousel .cards-article-next {
+    transition: none;
+  }
+}
+
+.cards-article .cards-article-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.cards-article .cards-article-nav[hidden] {
+  display: none;
+}
+
+.cards-article .cards-article-prev,
+.cards-article .cards-article-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cards-article .cards-article-prev::before,
+.cards-article .cards-article-next::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
+}
+
+.cards-article .cards-article-prev::before {
+  transform: translateX(2px) rotate(-135deg);
+}
+
+.cards-article .cards-article-next::before {
+  transform: translateX(-2px) rotate(45deg);
+}
+
+.cards-article .cards-article-prev:disabled,
+.cards-article .cards-article-next:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* prev/next arrows: top-right above the track */
+.cards-article.carousel .cards-article-nav {
+  margin: 0 0 16px;
+}
+
+.cards-article.carousel .cards-article-prev,
+.cards-article.carousel .cards-article-next {
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.cards-article.carousel .cards-article-prev:focus-visible,
+.cards-article.carousel .cards-article-next:focus-visible {
+  outline: 2px solid var(--cards-article-primary);
+  outline-offset: 2px;
+}
+
+.cards-article.carousel .cards-article-prev:hover:not(:disabled),
+.cards-article.carousel .cards-article-next:hover:not(:disabled) {
+  border-color: var(--cards-article-primary);
+  color: var(--cards-article-primary);
+}
+
+@media (width >= 600px) {
+  .cards-article .cards-article-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cards-article.accent-bar {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  /* accent-bar stays single-column until the 900px two-column layout */
+  .cards-article.accent-bar .cards-article-list {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-article.carousel .cards-article-card {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-article .cards-article-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cards-article.accent-bar .cards-article-list,
+  .cards-article.image-link .cards-article-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cards-article.accent-bar {
+    padding: 40px;
+  }
+
+  .cards-article.image-link .cards-article-list {
+    gap: 40px;
+  }
+
+  .cards-article.image-link .cards-article-card-image img {
+    height: 240px;
+  }
+
+  .cards-article.image-link .cards-article-card-body {
+    padding: 32px;
+  }
+
+  .cards-article.accent-bar .cards-article-card-body h2,
+  .cards-article.accent-bar .cards-article-card-body h3,
+  .cards-article.accent-bar .cards-article-card-body h4 {
+    line-height: 1.4;
+  }
+
+  .cards-article.carousel .cards-article-card {
+    flex-basis: calc((100% - 48px) / 3);
+  }
+}
+
+/* ---------------------------------------------------------------
+ * featured-badge: source .resources-grid / .resource-card (insights
+ * listing). The whole card is one link (JS wraps it); "Featured" pill on
+ * the image; first 12 cards reveal on scroll, later cards lift on hover.
+ * ------------------------------------------------------------- */
+main .section > .cards-article-wrapper:has(> .cards-article.featured-badge) {
+  max-width: 1280px;
+  padding: 0 12px;
+}
+
+.cards-article.featured-badge {
+  --cards-article-text: rgb(26 26 46);
+  --cards-article-heading: rgb(15 18 46);
+  --cards-article-muted: rgb(82 95 127);
+  --cards-article-link: #2563eb;
+  --cards-article-tag-bg: #f3eefe;
+  --cards-article-tag-text: #7c3aed;
+  --cards-article-badge-bg: #f5a623;
+  --cards-article-badge-text: #1a1a1a;
+
+  margin: 48px 0 0;
+  color: var(--cards-article-text);
+  border-color: currentcolor;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+/* m-resource-card-hover rest state */
+.cards-article.featured-badge .cards-article-card {
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+/* filter-bar hides non-matching cards with [hidden]: it must win over display: flex */
+.cards-article.featured-badge .cards-article-card[hidden] {
+  display: none;
+}
+
+/* source animate-in cards: explicit translateY(0) end state (suppresses the lift) */
+.cards-article.featured-badge .cards-article-card-batch {
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+main .cards-article.featured-badge a.cards-article-card-link:any-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  border-color: currentcolor;
+  color: var(--cards-article-text);
+  text-decoration: none;
+  overflow-wrap: normal;
+}
+
+main .cards-article.featured-badge a.cards-article-card-link:hover {
+  color: var(--cards-article-text);
+  text-decoration: none;
+}
+
+/* the card clips overflow, so keep the focus ring inside the card */
+.cards-article.featured-badge .cards-article-card-link:focus-visible {
+  outline-offset: -2px;
+}
+
+.cards-article.featured-badge .cards-article-card-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.cards-article.featured-badge .cards-article-card-image p {
+  margin: 0;
+}
+
+.cards-article.featured-badge .cards-article-card-image img {
+  height: 220px;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.cards-article.featured-badge .cards-article-card-badge {
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: var(--cards-article-badge-bg);
+  color: var(--cards-article-badge-text);
+  font-size: 11.2px;
+  font-weight: 700;
+  line-height: 11.2px;
+  letter-spacing: 0.08em;
+}
+
+.cards-article.featured-badge .cards-article-card-body {
+  padding: 16px;
+}
+
+.cards-article.featured-badge .cards-article-card-body p {
+  margin: 0 0 20px;
+  color: var(--cards-article-muted);
+  font-size: 15.2px;
+  line-height: 25.08px;
+}
+
+.cards-article.featured-badge .cards-article-card-body p:not(.cards-article-card-tag, .cards-article-card-cta) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.cards-article.featured-badge .cards-article-card-body .cards-article-card-tag {
+  width: fit-content;
+  margin: 0 0 16px;
+  padding: 7.68px 14px;
+  border-radius: 6px;
+  background-color: var(--cards-article-tag-bg);
+  color: var(--cards-article-tag-text);
+  font-size: 11.2px;
+  font-weight: 700;
+  line-height: 16.64px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cards-article.featured-badge .cards-article-card-body h2,
+.cards-article.featured-badge .cards-article-card-body h3,
+.cards-article.featured-badge .cards-article-card-body h4 {
+  margin: 0 0 14px;
+  color: var(--cards-article-heading);
+  font-family: "Source Serif 4", "Source Serif Pro", georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20.8px;
+}
+
+.cards-article.featured-badge .cards-article-card-body .cards-article-card-cta {
+  margin: auto 0 0;
+  padding: 20px 0 0;
+  color: var(--cards-article-link);
+  font-size: 16px;
+  line-height: 25.6px;
+
+  /* keeps the 25.6px line when only the 23.04px link sits in it (quirks-mode previews) */
+  min-height: calc(20px + 25.6px);
+  text-align: right;
+}
+
+/* quick-edit canvas wraps each paragraph; keep the CTA pinned to the card bottom */
+.cards-article.featured-badge .cards-article-card-body .prosemirror-editor:has(.cards-article-card-cta) {
+  margin-top: auto;
+}
+
+.cards-article.featured-badge .cards-article-card-cta-label {
+  color: var(--cards-article-link);
+  font-size: 14.4px;
+  font-weight: 600;
+  line-height: 23.04px;
+}
+
+.cards-article.featured-badge .cards-article-card-cta-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+/* scroll-in entrance (JS adds .cards-article-reveal only when it can reveal) */
+@media (prefers-reduced-motion: no-preference) {
+  .cards-article.featured-badge.cards-article-reveal .cards-article-card-batch:not(.cards-article-card-in) {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-article.featured-badge .cards-article-card,
+  .cards-article.featured-badge .cards-article-card-cta-arrow {
+    transition: none;
+  }
+}
+
+@media (width >= 900px) {
+  main .section > .cards-article-wrapper:has(> .cards-article.featured-badge) {
+    padding: 0 24px;
+  }
+
+  .cards-article.featured-badge .cards-article-list {
+    gap: 32px;
+  }
+
+  .cards-article.featured-badge .cards-article-card-body {
+    padding: 24px;
+  }
+
+  .cards-article.featured-badge .cards-article-card-body h2,
+  .cards-article.featured-badge .cards-article-card-body h3,
+  .cards-article.featured-badge .cards-article-card-body h4 {
+    font-size: 21.6px;
+    line-height: 28.08px;
+  }
+}
+
+/* m-agentic-card-hover end state (kept last for specificity ordering) */
+.cards-article.accent-bar .cards-article-card:hover {
+  border-color: rgb(255 255 255 / 16%);
+  background-color: rgb(255 255 255 / 7%);
+}
+
+/* m-industry-card-hover end state; keyboard focus mirrors hover */
+.cards-article.image-link .cards-article-card:hover {
+  box-shadow: 0 20px 40px rgb(0 0 0 / 30%);
+}
+
+.cards-article.image-link .cards-article-card:hover .cards-article-card-image img {
+  transform: scale(1.05);
+}
+
+.cards-article.image-link .cards-article-card:hover .cards-article-card-cta-label {
+  transform: scale(1.1);
+}
+
+/* focus ring on the whole card (the link covers it); native ring stays as fallback */
+@supports selector(:has(*)) {
+  .cards-article.image-link .cards-article-card:has(a:focus-visible) {
+    outline: 2px solid var(--cards-article-primary);
+    outline-offset: 4px;
+    box-shadow: 0 20px 40px rgb(0 0 0 / 30%);
+  }
+
+  .cards-article.image-link .cards-article-card:has(a:focus-visible) .cards-article-card-image img {
+    transform: scale(1.05);
+  }
+
+  .cards-article.image-link .cards-article-card:has(a:focus-visible) .cards-article-card-cta-label {
+    transform: scale(1.1);
+  }
+
+  .cards-article.image-link .cards-article-card-cta a:focus-visible {
+    outline: none;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-article.carousel .cards-article-card-body {
+    padding: 24px;
+  }
+
+  .cards-article.carousel .cards-article-card-body h2,
+  .cards-article.carousel .cards-article-card-body h3,
+  .cards-article.carousel .cards-article-card-body h4 {
+    font-size: 21.6px;
+    line-height: 28.08px;
+  }
+}
+
+/* m-resource-card-hover end state; keyboard focus mirrors hover */
+.cards-article.carousel .cards-article-card:hover {
+  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+}
+
+.cards-article.carousel .cards-article-card:hover .cards-article-card-cta-arrow {
+  transform: translateX(4px);
+}
+
+@supports selector(:has(*)) {
+  .cards-article.carousel .cards-article-card:has(a:focus-visible) {
+    outline: 2px solid var(--cards-article-link);
+    outline-offset: -2px;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+  }
+
+  .cards-article.carousel .cards-article-card:has(a:focus-visible) .cards-article-card-cta-arrow {
+    transform: translateX(4px);
+  }
+
+  .cards-article.carousel .cards-article-card-cta a:focus-visible {
+    outline: none;
+  }
+}
+
+/* m-resource-card-hover end state; keyboard focus mirrors the shadow and arrow */
+.cards-article.featured-badge .cards-article-card:hover,
+.cards-article.featured-badge .cards-article-card:focus-within {
+  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+}
+
+.cards-article.featured-badge .cards-article-card:not(.cards-article-card-batch):hover {
+  transform: translateY(-6px);
+}
+
+.cards-article.featured-badge .cards-article-card:hover .cards-article-card-cta-arrow,
+.cards-article.featured-badge .cards-article-card-link:focus-visible .cards-article-card-cta-arrow {
+  transform: translateX(4px);
+}
+
+/* m-leader-card-hover end state: lift + deeper shadow, arrow slides */
+.cards-article.light.block .cards-article-card:hover {
+  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+  transform: translateY(-6px);
+}
+
+.cards-article.light .cards-article-card:hover .cards-article-card-cta-arrow {
+  transform: translateX(4px);
+}

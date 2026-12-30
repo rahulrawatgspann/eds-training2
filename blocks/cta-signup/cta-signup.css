@@ -1,0 +1,342 @@
+/* cta-signup: structural styles only; brand styling comes from the design pass */
+.cta-signup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 48px 24px;
+  text-align: center;
+  background: linear-gradient(135deg, #10163a 0%, #2a1a4a 50%, #141a3a 100%);
+  color: #fff;
+}
+
+.cta-signup .cta-signup-content {
+  max-width: 900px;
+}
+
+.cta-signup .cta-signup-content > :first-child {
+  margin-top: 0;
+}
+
+.cta-signup .cta-signup-form-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.cta-signup .cta-signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.cta-signup .cta-signup-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 12px 16px;
+  font: inherit;
+}
+
+.cta-signup .cta-signup-button {
+  flex: 0 0 auto;
+  margin: 0;
+  cursor: pointer;
+}
+
+.cta-signup .cta-signup-button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.cta-signup .cta-signup-note,
+.cta-signup .cta-signup-note p {
+  margin: 0;
+  font-size: var(--body-font-size-xs, 12px);
+}
+
+.cta-signup .cta-signup-status:empty {
+  display: none;
+}
+
+.cta-signup .cta-signup-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (width >= 600px) {
+  .cta-signup .cta-signup-form {
+    flex-direction: row;
+  }
+}
+
+/* ==========================================================
+   form-right: text + CTA on the left, newsletter card on the right
+   Values from the source capture (gspann.com #contact).
+   ========================================================== */
+
+/* full-bleed band: lift the section's 1200px content cap for this variant */
+main .section > .cta-signup-wrapper:has(.cta-signup.form-right) {
+  max-width: none;
+  padding: 0;
+}
+
+.cta-signup.form-right {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) 12px;
+  align-items: center;
+  gap: 40px 0;
+  padding: 32px 0;
+  background-image: linear-gradient(135deg, rgb(20 27 65) 0%, rgb(30 39 73) 100%);
+  color: rgb(26 26 46);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: start;
+}
+
+.cta-signup.form-right .cta-signup-content,
+.cta-signup.form-right .cta-signup-form-wrapper {
+  grid-column: 2;
+  box-sizing: border-box;
+  min-width: 0;
+  text-align: center;
+}
+
+.cta-signup.form-right .cta-signup-content {
+  max-width: none;
+}
+
+/* left column */
+.cta-signup.form-right .cta-signup-content h2 {
+  margin: 0 0 16px;
+  color: #fff;
+  font-family: "Source Serif 4", serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.cta-signup.form-right .cta-signup-content p {
+  margin: 0;
+  color: rgb(255 255 255 / 70%);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* paragraph holding the CTA link (EDS adds .button-wrapper when authored bold) */
+.cta-signup.form-right .cta-signup-content p:where(:has(a), .button-wrapper) {
+  margin: 24px 0 0;
+}
+
+main .cta-signup.form-right .cta-signup-content a:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 14px 32px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #005dff;
+  box-shadow: 0 4px 14px rgb(0 93 255 / 25%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+main .cta-signup.form-right .cta-signup-content a:any-link:hover {
+  background-color: #0048cc;
+  box-shadow: 0 6px 20px rgb(0 93 255 / 35%);
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+/* newsletter card */
+.cta-signup.form-right .cta-signup-form-wrapper {
+  display: block;
+  max-width: none;
+  padding: 40px;
+  border-radius: 16px;
+  background-color: rgb(255 255 255 / 5%);
+}
+
+.cta-signup.form-right .cta-signup-form-content h3 {
+  margin: 0 0 16px;
+  color: #fff;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cta-signup.form-right .cta-signup-form-content p {
+  margin: 0 0 24px;
+  color: rgb(255 255 255 / 80%);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.cta-signup.form-right .cta-signup-form {
+  gap: 8px;
+}
+
+.cta-signup.form-right .cta-signup-input {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 8px;
+  background-color: rgb(255 255 255 / 10%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+  transition-property: color, background-color, border-color, outline-color;
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cta-signup.form-right .cta-signup-input::placeholder {
+  color: rgb(255 255 255 / 60%);
+  opacity: 1;
+}
+
+/* source keeps the UA focus ring and swaps the border to the primary color */
+.cta-signup.form-right .cta-signup-input:focus {
+  border-color: #005dff;
+}
+
+.cta-signup.form-right .cta-signup-button.button {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #005dff;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition-property: color, background-color, border-color, outline-color;
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cta-signup.form-right .cta-signup-button.button:hover {
+  border-color: transparent;
+  background-color: #0048cc;
+  color: #fff;
+}
+
+.cta-signup.form-right .cta-signup-button.button:disabled {
+  background-color: #005dff;
+  color: #fff;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.cta-signup.form-right .cta-signup-note {
+  margin: 16px 0 0;
+}
+
+.cta-signup.form-right .cta-signup-note p {
+  margin: 0;
+  color: rgb(255 255 255 / 60%);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cta-signup.form-right .cta-signup-status {
+  margin: 12px 0 0;
+  color: rgb(255 255 255 / 80%);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (width >= 600px) {
+  .cta-signup.form-right {
+    grid-template-columns: 24px minmax(0, 1fr) 24px;
+  }
+}
+
+@media (width >= 900px) {
+  .cta-signup.form-right {
+    grid-template-columns:
+      minmax(24px, 1fr)
+      minmax(0, 752px)
+      minmax(0, 480px)
+      minmax(24px, 1fr);
+    gap: 0;
+    padding: 80px 0;
+  }
+
+  .cta-signup.form-right .cta-signup-content,
+  .cta-signup.form-right .cta-signup-form-wrapper {
+    text-align: start;
+  }
+
+  .cta-signup.form-right .cta-signup-content {
+    grid-column: 2;
+    max-width: 600px;
+    margin-inline-end: 48px;
+  }
+
+  .cta-signup.form-right .cta-signup-form-wrapper {
+    grid-column: 3;
+  }
+
+  .cta-signup.form-right .cta-signup-content h2 {
+    font-size: 34px;
+  }
+
+  .cta-signup.form-right .cta-signup-form-content h3 {
+    font-size: 40px;
+  }
+
+  .cta-signup.form-right .cta-signup-form-content p,
+  .cta-signup.form-right .cta-signup-note p {
+    line-height: 1.7;
+  }
+
+  .cta-signup.form-right .cta-signup-input {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .cta-signup.form-right .cta-signup-content a:any-link,
+  .cta-signup.form-right .cta-signup-input,
+  .cta-signup.form-right .cta-signup-button.button {
+    transition: none;
+  }
+
+  main .cta-signup.form-right .cta-signup-content a:any-link:hover {
+    transform: none;
+  }
+}

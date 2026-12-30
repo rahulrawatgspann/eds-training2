@@ -1,0 +1,29 @@
+{
+  "variantName": "cards-location",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link"
+  },
+  "contentPattern": {
+    "rows": [
+      "one row per office: optional icon image | rich text with city heading, company, address, tel: link, Get Directions link"
+    ],
+    "cellsPerRow": "1-2"
+  },
+  "options": [
+    {
+      "class": "shadow",
+      "label": "Shadow"
+    }
+  ],
+  "memberVariantIds": [
+    "v_739b14c6b040"
+  ],
+  "usage": "Office location grid on the contact page; shadow variant shows icon + heading + bullet list cards.",
+  "reuseGuidance": "Use tel: links for phone numbers; map links open in a new tab."
+}

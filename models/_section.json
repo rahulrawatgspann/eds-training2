@@ -51,7 +51,24 @@
         "cards",
         "columns",
         "fragment",
-        "quote"
+        "quote",
+        "callout",
+        "cards-article",
+        "cards-certification",
+        "cards-icon",
+        "cards-industry",
+        "cards-location",
+        "cards-service-tile",
+        "cards-stats",
+        "columns-feature",
+        "cta-signup",
+        "filter-bar",
+        "hero-banner",
+        "hero-prompt",
+        "lead-form",
+        "logo-marquee",
+        "newsletter-signup",
+        "promo-banner"
       ]
     }
   ]

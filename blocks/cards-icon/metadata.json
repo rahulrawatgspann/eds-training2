@@ -1,0 +1,41 @@
+{
+  "variantName": "cards-icon",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text",
+    "purpose": "Grid of feature items, each a small icon beside (or above) a title, description and optional highlighted note"
+  },
+  "contentPattern": {
+    "rows": "one row per item",
+    "cells": [
+      "icon: a single small image (or :icon-name: span)",
+      "body: heading, description paragraph, optional trailing bold/link paragraph rendered as a highlighted note"
+    ]
+  },
+  "options": [
+    {
+      "class": "centered-boxed",
+      "label": "Centered Boxed"
+    },
+    {
+      "class": "boxed",
+      "label": "Boxed"
+    },
+    {
+      "class": "boxed-stacked",
+      "label": "Boxed Stacked"
+    }
+  ],
+  "memberVariantIds": [
+    "v_591714489d61",
+    "v_d007e57988c9",
+    "v_0c351b0dc70f"
+  ],
+  "usage": "Solution pages feature grids (icon left of title and description), About page value cards (centered-boxed), short icon checklist boxes (boxed).",
+  "reuseGuidance": "Use for any icon + title + text feature grid. centered-boxed stacks the icon above centered text in shadow cards; boxed puts icon and one-line text in bordered two-up boxes (pre-built from catalog variant v_9cd4f2c4f6ba). boxed-stacked puts a 64px light-blue icon tile above a left-aligned title and description in white bordered cards, four columns on desktop."
+}

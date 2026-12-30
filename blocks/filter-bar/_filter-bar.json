@@ -1,0 +1,88 @@
+{
+  "definitions": [
+    {
+      "title": "Filter Bar",
+      "id": "filter-bar",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Filter Bar",
+              "model": "filter-bar",
+              "filter": "filter-bar"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Filter Bar Item",
+      "id": "filter-bar-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Filter Bar Item",
+              "model": "filter-bar-item"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "filter-bar",
+      "fields": [
+        {
+          "component": "select",
+          "name": "classes",
+          "value": "",
+          "label": "Options",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-bar-item",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "label",
+          "value": "",
+          "label": "Label"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "param",
+          "value": "",
+          "label": "URL Parameter"
+        },
+        {
+          "component": "richtext",
+          "name": "options",
+          "value": "",
+          "label": "Choices (list)",
+          "valueType": "string"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "filter-bar",
+      "components": [
+        "filter-bar-item"
+      ]
+    }
+  ]
+}

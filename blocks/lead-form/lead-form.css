@@ -1,0 +1,258 @@
+/*
+ * lead-form: contact form card.
+ * Values come from the source capture (gspann.com/contact .contact-form): Inter type,
+ * 14px/500 labels, 8px-radius inputs with a 1px rgb(209 213 219) border, blue submit with a
+ * soft shadow, and 12px consent copy. Inter is not loaded globally, so the source stack's
+ * system fallbacks render locally.
+ */
+.lead-form {
+  --lead-form-text: rgb(26 26 46);
+  --lead-form-muted: rgb(90 90 110);
+  --lead-form-accent: rgb(0 93 255);
+  --lead-form-accent-hover: rgb(0 72 204);
+  --lead-form-border: rgb(209 213 219);
+  --lead-form-placeholder: rgb(140 140 150);
+  --lead-form-control-bg: #fff;
+  --lead-form-font: inter, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  border-color: currentcolor;
+  color: var(--lead-form-text);
+  font-family: var(--lead-form-font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.lead-form .lead-form-intro h1,
+.lead-form .lead-form-intro h2,
+.lead-form .lead-form-intro h3,
+.lead-form .lead-form-intro p {
+  margin: 0;
+}
+
+/* form grid: 12px between fields, the name/email row adds 16px below itself */
+.lead-form .lead-form-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 16px;
+  margin: 0;
+}
+
+.lead-form .lead-form-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lead-form .lead-form-field-half {
+  margin-bottom: 16px;
+}
+
+.lead-form .lead-form-label {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--lead-form-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22.4px;
+}
+
+.lead-form .lead-form-required {
+  color: inherit;
+}
+
+.lead-form .lead-form-control {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--lead-form-border);
+  border-radius: 8px;
+  outline: none;
+  background-color: var(--lead-form-control-bg);
+  color: var(--lead-form-text);
+  font-family: var(--lead-form-font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.lead-form .lead-form-control::placeholder {
+  color: var(--lead-form-placeholder);
+  opacity: 1;
+}
+
+.lead-form .lead-form-control:focus {
+  border-color: var(--lead-form-accent);
+  box-shadow: 0 0 0 3px rgb(0 93 255 / 10%);
+}
+
+.lead-form textarea.lead-form-control {
+  height: 120px;
+  min-height: 0;
+  resize: vertical;
+}
+
+/* checkbox + submit footer */
+.lead-form .lead-form-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 27px;
+  margin-top: 19px;
+}
+
+.lead-form .lead-form-field-checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: var(--lead-form-muted);
+}
+
+.lead-form .lead-form-field-checkbox .lead-form-control {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  outline: revert;
+  color: inherit;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.lead-form .lead-form-field-checkbox .lead-form-label {
+  margin: 0;
+  color: var(--lead-form-muted);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+main .lead-form button.lead-form-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  padding: 14px 32px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--lead-form-accent);
+  box-shadow: 0 4px 14px 0 rgb(0 93 255 / 25%);
+  color: #fff;
+  font-family: var(--lead-form-font);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+  cursor: pointer;
+}
+
+main .lead-form button.lead-form-button:hover {
+  background-color: var(--lead-form-accent-hover);
+  box-shadow: 0 6px 20px 0 rgb(0 93 255 / 35%);
+}
+
+main .lead-form button.lead-form-button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+/* consent copy: privacy text (with its link) is muted, the reCAPTCHA notice uses body text */
+.lead-form .lead-form-consent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lead-form .lead-form-consent p {
+  margin: 0;
+  color: var(--lead-form-text);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.lead-form .lead-form-consent p:has(a) {
+  color: var(--lead-form-muted);
+}
+
+.lead-form .lead-form-consent a:any-link,
+.lead-form .lead-form-consent a:hover {
+  color: var(--lead-form-accent);
+  font-size: 12px;
+  font-weight: 400;
+  text-decoration: underline;
+  border-color: currentcolor;
+}
+
+.lead-form .lead-form-status {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22.4px;
+}
+
+.lead-form .lead-form-status:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lead-form .lead-form-control {
+    transition: box-shadow 0.2s ease;
+  }
+
+  main .lead-form button.lead-form-button {
+    transition: all 0.3s ease;
+  }
+
+  main .lead-form button.lead-form-button:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (width >= 600px) {
+  .lead-form .lead-form-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lead-form .lead-form-field,
+  .lead-form .lead-form-actions {
+    grid-column: 1 / -1;
+  }
+
+  .lead-form .lead-form-field-half {
+    grid-column: auto;
+  }
+
+  .lead-form .lead-form-actions {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  main .lead-form button.lead-form-button {
+    width: auto;
+    margin-left: auto;
+  }
+}
+
+@media (width >= 900px) {
+  .lead-form .lead-form-control {
+    font-size: 15px;
+  }
+
+  .lead-form textarea.lead-form-control {
+    height: 99px;
+  }
+}

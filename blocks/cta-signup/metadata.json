@@ -1,0 +1,32 @@
+{
+  "variantName": "cta-signup",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text + field + button"
+  },
+  "contentPattern": {
+    "rows": [
+      "text: heading, intro, optional CTA link (left column in form-right)",
+      "formContent: optional heading/intro above the form",
+      "form: settings paragraphs - 1) email placeholder, 2) submit label (as a link whose href is the optional POST endpoint), 3+) optional small print (reCAPTCHA/privacy note)"
+    ],
+    "cellsPerRow": 1
+  },
+  "options": [
+    {
+      "class": "form-right",
+      "label": "Form Right"
+    }
+  ],
+  "memberVariantIds": [
+    "v_29b68e28eea2",
+    "v_29b68e28eea2-1"
+  ],
+  "usage": "Closing call-to-action band with an inline business-email form (default, centered on a dark gradient) or text + CTA on the left with a newsletter form card on the right (form-right).",
+  "reuseGuidance": "Use for single-field email capture CTAs. For multi-field gated forms use lead-form; for the footer-style email bar use newsletter-signup."
+}

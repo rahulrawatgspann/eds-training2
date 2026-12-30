@@ -1,0 +1,26 @@
+{
+  "variantName": "cards-stats",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "text",
+    "purpose": "Row of stat tiles, each a big number with unit and a caption, optionally a link"
+  },
+  "contentPattern": {
+    "rows": "one row per stat",
+    "cells": [
+      "stat: first paragraph is the value (e.g. 2500+, 98%, 2B USD; the trailing unit is split into its own span), following paragraphs are the caption, an optional final link-only paragraph renders as a text link (e.g. Read Case Study). Content may also be split across cells: value | caption | link"
+    ]
+  },
+  "options": [
+    { "class": "dark", "label": "Dark" },
+    { "class": "single-box-dividers", "label": "Single Box Dividers" }
+  ],
+  "memberVariantIds": ["v_6fa97fecec81", "v_eb59dd475f23"],
+  "usage": "About, industry and solution pages stat rows; homepage large stats with accent dash (dark); case-study stat tiles with Read Case Study links.",
+  "reuseGuidance": "Use for any row of number + caption metrics. dark adds an accent dash and larger numbers; single-box-dividers places the stats in one bordered box separated by vertical dividers (pre-built from catalog variant v_2fe7d5942297)."
+}

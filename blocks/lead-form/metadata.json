@@ -1,0 +1,27 @@
+{
+  "variantName": "lead-form",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "field + button + text + link"
+  },
+  "contentPattern": {
+    "rows": [
+      "text: optional intro",
+      "fields: list, each item \"Label* | Placeholder | type [half]\" (types: text, email, tel, url, textarea, checkbox)",
+      "form: settings paragraphs - 1) submit label (as a link whose href is the optional POST endpoint), 2) optional success message",
+      "consent: privacy/consent rich text with links"
+    ],
+    "cellsPerRow": 1
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_9ecda62d169b"
+  ],
+  "usage": "Contact and gated-download forms (name, email, company, message, opt-in checkbox, consent text).",
+  "reuseGuidance": "Reuse for any multi-field lead capture; define fields in the list row rather than forking the block."
+}

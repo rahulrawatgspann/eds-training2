@@ -1,0 +1,19 @@
+{
+  "variantName": "cards-certification",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + heading + text"
+  },
+  "contentPattern": "One row per certification. Cell 1: logo image. Cell 2: rich text with certification name heading and description paragraph(s). Centered content.",
+  "options": [],
+  "memberVariantIds": [
+    "v_23cd33fc9deb"
+  ],
+  "usage": "Certification/accreditation logo grid on about and service pages (4 columns on desktop).",
+  "reuseGuidance": "Use for any centered logo + title + description grid; logos are kept contained, not cropped."
+}

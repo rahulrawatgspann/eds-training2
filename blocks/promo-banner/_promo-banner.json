@@ -1,0 +1,55 @@
+{
+  "definitions": [
+    {
+      "title": "Promo Banner",
+      "id": "promo-banner",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Promo Banner",
+              "model": "promo-banner"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "promo-banner",
+      "fields": [
+        {
+          "component": "richtext",
+          "name": "text",
+          "value": "",
+          "label": "Text (eyebrow, heading, CTA link)",
+          "valueType": "string"
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Speaker Image",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "label": "Speaker Image Alt",
+          "value": ""
+        },
+        {
+          "component": "richtext",
+          "name": "speaker",
+          "value": "",
+          "label": "Speaker Details (name, role)",
+          "valueType": "string"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

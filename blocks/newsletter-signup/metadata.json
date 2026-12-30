@@ -1,0 +1,27 @@
+{
+  "variantName": "newsletter-signup",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "field + button"
+  },
+  "contentPattern": {
+    "rows": [
+      "placeholder",
+      "buttonLabel",
+      "action: optional POST endpoint link",
+      "successMessage"
+    ],
+    "cellsPerRow": 1
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_f3b4f478f6ca"
+  ],
+  "usage": "Site-wide email input with an attached Subscribe button.",
+  "reuseGuidance": "Place heading/intro as default content above the block; use cta-signup when the form sits inside a promotional band."
+}

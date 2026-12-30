@@ -1,0 +1,266 @@
+/*
+ * filter-bar: pill-shaped filter triggers (source: gspann.com/insights .insights-filters-row).
+ * Native <select>s are styled as the source triggers. Where customizable select is
+ * supported (appearance: base-select) the picker is also styled as the source menu panel;
+ * other browsers keep the native OS picker.
+ * Source breakpoints: <= 480px (8px gap), <= 768px (compact triggers, single-column menu).
+ */
+.filter-bar {
+  --filter-bar-font-family: inter, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
+  --filter-bar-text: rgb(26 26 46);
+  --filter-bar-trigger-text: rgb(15 18 46);
+  --filter-bar-border: rgb(229 231 235);
+  --filter-bar-accent: rgb(124 58 237);
+  --filter-bar-accent-start: rgb(147 51 234);
+  --filter-bar-hover-bg: rgb(124 58 237 / 6%);
+  --filter-bar-active-bg: rgb(124 58 237 / 8%);
+  --filter-bar-item-hover-bg: rgb(245 245 245);
+  --filter-bar-menu-bg: rgb(255 255 255);
+  --filter-bar-menu-shadow: rgb(0 0 0 / 12%) 0 8px 24px;
+  --filter-bar-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='%230f122e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --filter-bar-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8L6.5 11.5L13 4.5' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  margin: 0 0 32px;
+  color: var(--filter-bar-text);
+  font-family: var(--filter-bar-font-family);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.filter-bar .filter-bar-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-bar .filter-bar-item {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* trigger pill (mobile values first) */
+.filter-bar .filter-bar-select {
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 36px 10px 16px;
+  border: 2px solid var(--filter-bar-border);
+  border-radius: 10px;
+  background-color: transparent;
+  background-image: var(--filter-bar-chevron);
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px 12px;
+  color: var(--filter-bar-trigger-text);
+  font-family: var(--filter-bar-font-family);
+  font-size: 13.6px;
+  font-weight: 500;
+  line-height: 1.6;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  appearance: none;
+  field-sizing: content;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-bar .filter-bar-select:hover {
+  border-color: var(--filter-bar-accent);
+  background-color: var(--filter-bar-hover-bg);
+}
+
+.filter-bar .filter-bar-item-active .filter-bar-select {
+  border-color: var(--filter-bar-accent);
+  background-color: var(--filter-bar-active-bg);
+}
+
+.filter-bar .filter-bar-select:focus-visible {
+  outline: auto 1px;
+}
+
+/* native fallback picker options */
+.filter-bar .filter-bar-select option {
+  color: var(--filter-bar-trigger-text);
+  background-color: var(--filter-bar-menu-bg);
+  font-weight: 400;
+}
+
+.filter-bar .filter-bar-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* customizable select: trigger icon and menu panel matching the source dropdown */
+@supports (appearance: base-select) {
+  .filter-bar .filter-bar-select,
+  .filter-bar .filter-bar-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .filter-bar .filter-bar-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 16px;
+    background-image: none;
+  }
+
+  .filter-bar .filter-bar-select::picker-icon {
+    content: "";
+    display: block;
+    flex: 0 0 12px;
+    width: 12px;
+    height: 12px;
+    background: var(--filter-bar-chevron) center / 12px 12px no-repeat;
+  }
+
+  .filter-bar .filter-bar-select:open {
+    border-color: var(--filter-bar-accent);
+    background-color: var(--filter-bar-active-bg);
+  }
+
+  .filter-bar .filter-bar-select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  .filter-bar .filter-bar-select::picker(select) {
+    box-sizing: border-box;
+    width: auto;
+    min-width: 0;
+    max-width: calc(100vw - 32px);
+    max-height: 276px;
+    margin: 8px 0 0;
+    padding: 8px;
+    overflow-y: auto;
+    border: 1px solid var(--filter-bar-border);
+    border-radius: 12px;
+    background: var(--filter-bar-menu-bg);
+    box-shadow: var(--filter-bar-menu-shadow);
+    color: var(--filter-bar-text);
+    font-family: var(--filter-bar-font-family);
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-inline, flip-block;
+  }
+
+  .filter-bar .filter-bar-select:open::picker(select) {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .filter-bar .filter-bar-select option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--filter-bar-trigger-text);
+    font-size: 14.4px;
+    font-weight: 400;
+    line-height: 1.6;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .filter-bar .filter-bar-select option:hover,
+  .filter-bar .filter-bar-select option:focus-visible {
+    background: var(--filter-bar-item-hover-bg);
+  }
+
+  .filter-bar .filter-bar-select option:checked:not([value=""]) {
+    background: linear-gradient(135deg, var(--filter-bar-accent-start) 0%, var(--filter-bar-accent) 100%);
+    color: rgb(255 255 255);
+    font-weight: 500;
+  }
+
+  .filter-bar .filter-bar-select option::checkmark {
+    content: "";
+    order: 1;
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    background-color: currentcolor;
+    mask: var(--filter-bar-check) center / 16px 16px no-repeat;
+  }
+
+  .filter-bar .filter-bar-select option[value=""]::checkmark {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .filter-bar .filter-bar-select::picker-icon {
+      transition: rotate 0.2s ease;
+    }
+
+    .filter-bar .filter-bar-select:open::picker(select) {
+      animation: filter-bar-menu-in 0.15s ease;
+    }
+  }
+}
+
+@keyframes filter-bar-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (width > 480px) {
+  .filter-bar .filter-bar-filters {
+    gap: 12px;
+  }
+}
+
+@media (width > 768px) {
+  .filter-bar .filter-bar-select {
+    padding: 12px 40px 12px 20px;
+    background-position: right 20px center;
+    font-size: 14.4px;
+  }
+
+  @supports (appearance: base-select) {
+    .filter-bar .filter-bar-select {
+      padding-right: 20px;
+    }
+
+    .filter-bar .filter-bar-select::picker(select) {
+      width: min(90vw, 480px);
+      max-width: none;
+      max-height: 340px;
+    }
+
+    .filter-bar .filter-bar-select:open::picker(select) {
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+  }
+}
+
+/* Align with the cards-article (featured-badge) grid below, which uses the
+ * source's wider 1232px listing column. */
+main .section:has(.cards-article.featured-badge) > .filter-bar-wrapper {
+  max-width: 1280px;
+  padding: 0 12px;
+}
+
+@media (width >= 900px) {
+  main .section:has(.cards-article.featured-badge) > .filter-bar-wrapper {
+    padding: 0 24px;
+  }
+}

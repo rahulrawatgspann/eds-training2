@@ -1,0 +1,11 @@
+{
+  "type": "xwalk",
+  "sites": {
+    "eds-training2": {
+      "previewOrg": "rahulrawatgspann",
+      "previewSite": "eds-training2",
+      "contentHostUrl": "author-p24152-e1275188.adobeaemcloud.com",
+      "libraryUrl": "https://main--sta-xwalk-boilerplate--aemysites.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

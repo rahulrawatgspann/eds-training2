@@ -1,0 +1,105 @@
+/* Contain the scrolling track so it can never widen the page. */
+.logo-marquee-wrapper {
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.logo-marquee {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-color: currentcolor;
+  color: rgb(26 26 46);
+  text-align: center;
+}
+
+.logo-marquee .logo-marquee-viewport {
+  overflow: hidden;
+}
+
+.logo-marquee .logo-marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+/* Each list carries a trailing gap so translate(-50%) loops seamlessly. */
+.logo-marquee .logo-marquee-list {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 24px;
+  margin: 0;
+  padding: 0 24px 40px 0;
+  list-style: none;
+}
+
+.logo-marquee .logo-marquee-item {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+}
+
+.logo-marquee .logo-marquee-item picture {
+  display: contents;
+}
+
+.logo-marquee .logo-marquee-item img {
+  display: block;
+  width: auto;
+  max-width: 80px;
+  height: auto;
+  max-height: 32px;
+  object-fit: contain;
+}
+
+.logo-marquee.logo-marquee-animated .logo-marquee-track {
+  animation: scroll-logos 50s linear infinite;
+}
+
+.logo-marquee.logo-marquee-animated:hover .logo-marquee-track,
+.logo-marquee.logo-marquee-animated:focus-within .logo-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-logos {
+  0% {
+    transform: translate(0);
+  }
+
+  100% {
+    transform: translate(-50%);
+  }
+}
+
+@media (width >= 900px) {
+  .logo-marquee .logo-marquee-list {
+    gap: 60px;
+    padding-right: 60px;
+  }
+
+  .logo-marquee .logo-marquee-item img {
+    max-width: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee.logo-marquee-animated .logo-marquee-track {
+    width: auto;
+    animation: none;
+  }
+
+  .logo-marquee .logo-marquee-list {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 24px;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .logo-marquee .logo-marquee-list-clone {
+    display: none;
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "variantName": "filter-bar",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "button"
+  },
+  "contentPattern": {
+    "rows": [
+      "one row per filter: label | optional URL parameter | list of choices"
+    ],
+    "cellsPerRow": "2-3"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_446f2e7506c5",
+    "v_83363eb70a4e"
+  ],
+  "usage": "Taxonomy dropdown filters (Services, Industries, Capabilities, Partners, Solutions, Content Type) above the insights listing; filters cards-article cards on the same page and syncs the URL query.",
+  "reuseGuidance": "Listen for the bubbling filter-bar:change event to drive other listings; give cards a data-tags attribute for exact matching."
+}

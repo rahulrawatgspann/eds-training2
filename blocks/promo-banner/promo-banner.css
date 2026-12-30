@@ -1,0 +1,174 @@
+/* promo-banner: on-demand webinar strip (source: section.webinar-banner) */
+
+/* full-bleed band: the block carries the source section background */
+main .section > .promo-banner-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+.promo-banner {
+  --promo-banner-primary: #005dff;
+  --promo-banner-primary-dark: #0047cc;
+  --promo-banner-heading-color: #1e1b3a;
+  --promo-banner-text-color: #1a1a2e;
+  --promo-banner-muted-color: #5a5a6e;
+  --promo-banner-eyebrow-color: #a21caf;
+  --promo-banner-background: #ece9fc;
+  --promo-banner-photo-background: #e0d8f7;
+  --promo-banner-font: inter, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 32px 0 20px;
+  border: 0 solid currentcolor;
+  background-color: var(--promo-banner-background);
+  color: var(--promo-banner-text-color);
+  font-family: var(--promo-banner-font);
+  font-size: 16px;
+  line-height: 25.6px;
+}
+
+/* text column: eyebrow, heading, CTA */
+.promo-banner .promo-banner-content {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 36px 36px 0;
+  text-align: center;
+}
+
+.promo-banner .promo-banner-content p {
+  margin: 0;
+  font-family: var(--promo-banner-font);
+}
+
+/* eyebrow: the paragraph without a link */
+.promo-banner .promo-banner-content p:not(:has(a)) {
+  display: inline-block;
+  margin: 0 0 9.6px;
+  color: var(--promo-banner-eyebrow-color);
+  font-size: 12.48px;
+  font-weight: 700;
+  line-height: 19.968px;
+  letter-spacing: 1.248px;
+  text-transform: uppercase;
+}
+
+.promo-banner .promo-banner-content h2 {
+  margin: 0 0 13.6px;
+  color: var(--promo-banner-heading-color);
+  font-family: var(--promo-banner-font);
+  font-size: 25.6px;
+  font-weight: 800;
+  line-height: 30.208px;
+  letter-spacing: -0.256px;
+}
+
+/* CTA (plain authored link, or an auto-decorated button) */
+.promo-banner .promo-banner-content a:any-link,
+main .promo-banner a.button:any-link {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 12.8px 30.4px;
+  border: 0;
+  border-radius: 6px;
+  background-color: var(--promo-banner-primary);
+  color: #fff;
+  font-family: var(--promo-banner-font);
+  font-size: 15.2px;
+  font-weight: 600;
+  line-height: 24.32px;
+  text-decoration: none;
+  white-space: normal;
+  transition: background-color 0.2s ease;
+}
+
+.promo-banner .promo-banner-content a:any-link:hover,
+main .promo-banner a.button:any-link:hover {
+  background-color: var(--promo-banner-primary-dark);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* speaker column */
+.promo-banner .promo-banner-speaker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 36px 32px;
+  text-align: center;
+}
+
+.promo-banner .promo-banner-speaker-image picture {
+  display: block;
+}
+
+.promo-banner .promo-banner-speaker-image img {
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: 0 0 13.6px;
+  border-radius: 50%;
+  background-color: var(--promo-banner-photo-background);
+  object-fit: cover;
+}
+
+/* speaker role (default for details paragraphs) */
+.promo-banner .promo-banner-speaker .promo-banner-speaker-details p {
+  margin: 4px 0 0;
+  color: var(--promo-banner-muted-color);
+  font-family: var(--promo-banner-font);
+  font-size: 13.12px;
+  line-height: 19.024px;
+}
+
+/* speaker name: first details paragraph (published + editor twin) */
+.promo-banner .promo-banner-speaker-details > p:first-child,
+.promo-banner .promo-banner-speaker-details > .prosemirror-editor:first-child p {
+  margin: 0;
+  color: var(--promo-banner-heading-color);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 25.6px;
+}
+
+@media (width >= 900px) {
+  .promo-banner {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .promo-banner .promo-banner-content {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    margin-left: max(32px, calc((100% - 1232px) / 2));
+    padding: 0 0 0 20px;
+    border-left: 4px solid transparent;
+    border-image: linear-gradient(180deg, var(--promo-banner-primary), #7c3aed) 1;
+    text-align: start;
+  }
+
+  .promo-banner .promo-banner-content h2 {
+    font-size: 35.2px;
+    line-height: 41.536px;
+    letter-spacing: -0.352px;
+  }
+
+  .promo-banner .promo-banner-speaker {
+    flex: 0 0 210px;
+    width: 210px;
+    margin-right: max(32px, calc((100% - 1232px) / 2));
+    padding: 0;
+  }
+
+  .promo-banner .promo-banner-speaker-details > p:first-child,
+  .promo-banner .promo-banner-speaker-details > .prosemirror-editor:first-child p {
+    line-height: 27.2px;
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "definitions": [
+    {
+      "title": "Cta Signup",
+      "id": "cta-signup",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Cta Signup",
+              "model": "cta-signup"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "cta-signup",
+      "fields": [
+        {
+          "component": "richtext",
+          "name": "text",
+          "value": "",
+          "label": "Text",
+          "valueType": "string"
+        },
+        {
+          "component": "richtext",
+          "name": "formContent",
+          "value": "",
+          "label": "Form Heading and Intro",
+          "valueType": "string"
+        },
+        {
+          "component": "richtext",
+          "name": "form",
+          "value": "",
+          "label": "Form Settings (paragraphs: placeholder, button label as link to action URL, then optional small print)",
+          "valueType": "string"
+        },
+        {
+          "component": "select",
+          "name": "classes",
+          "value": "",
+          "label": "Options",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Form Right",
+              "value": "form-right"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

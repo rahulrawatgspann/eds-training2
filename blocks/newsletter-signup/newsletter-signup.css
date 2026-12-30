@@ -1,0 +1,170 @@
+/*
+ * newsletter-signup: email field joined to a "Get Started" button.
+ * Geometry, type and motion from the source capture (gspann.com #approach .cta-banner-form-wrapper).
+ * The source renders on a brand gradient (white field text, white button with navy text,
+ * translucent white field/form fills). The migrated section style (brand-gradient) is not
+ * defined globally, so the fallbacks below are a light-background treatment. A section style
+ * can restore the source look by setting the --newsletter-signup-* custom properties, e.g.
+ * text #fff, border rgb(255 255 255 / 20%), form-bg rgb(255 255 255 / 8%),
+ * form-bg-hover rgb(255 255 255 / 5%), input-bg rgb(255 255 255 / 5%),
+ * input-bg-focus rgb(255 255 255 / 8%), button-bg #fff, button-text rgb(15 18 46).
+ */
+.newsletter-signup {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--newsletter-signup-text, rgb(26 26 46));
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.newsletter-signup .newsletter-signup-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--newsletter-signup-border, rgb(20 27 65 / 20%));
+  border-radius: 8px;
+  background-color: var(--newsletter-signup-form-bg, #fff);
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.newsletter-signup .newsletter-signup-form:has(.newsletter-signup-button:hover) {
+  background-color: var(--newsletter-signup-form-bg-hover, #fff);
+}
+
+.newsletter-signup .newsletter-signup-form:has(.newsletter-signup-input:focus) {
+  border-color: var(--newsletter-signup-focus-border, #005dff);
+}
+
+.newsletter-signup .newsletter-signup-input {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background-color: var(--newsletter-signup-input-bg, #fff);
+  color: var(--newsletter-signup-input-text, rgb(26 26 46));
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: start;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.newsletter-signup .newsletter-signup-input::placeholder {
+  color: var(--newsletter-signup-placeholder, rgb(26 26 46 / 60%));
+  opacity: 1;
+}
+
+.newsletter-signup .newsletter-signup-input:focus {
+  background-color: var(--newsletter-signup-input-bg-focus, #fff);
+}
+
+/* the form clips overflow, so keyboard focus is drawn inside the field */
+.newsletter-signup .newsletter-signup-input:focus-visible {
+  outline: 2px solid var(--newsletter-signup-focus-border, #005dff);
+  outline-offset: -3px;
+}
+
+.newsletter-signup .newsletter-signup-button {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 0 0 8px 8px;
+  outline: 3px none var(--newsletter-signup-button-text, #fff);
+  background-color: var(--newsletter-signup-button-bg, #005dff);
+  color: var(--newsletter-signup-button-text, #fff);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    outline-color 0.3s ease;
+}
+
+.newsletter-signup .newsletter-signup-button:hover {
+  background-color: var(--newsletter-signup-button-bg-hover, #0048cc);
+}
+
+.newsletter-signup .newsletter-signup-button:focus-visible {
+  outline: 2px solid var(--newsletter-signup-focus-ring, #141b41);
+  outline-offset: -4px;
+}
+
+.newsletter-signup .newsletter-signup-button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.newsletter-signup .newsletter-signup-status {
+  margin: 12px 0 0;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.newsletter-signup .newsletter-signup-status-error {
+  font-weight: 600;
+}
+
+.newsletter-signup .newsletter-signup-status:empty {
+  display: none;
+}
+
+.newsletter-signup .newsletter-signup-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (width >= 600px) {
+  .newsletter-signup .newsletter-signup-form {
+    flex-direction: row;
+  }
+
+  .newsletter-signup .newsletter-signup-button {
+    border-radius: 0;
+  }
+}
+
+@media (width >= 900px) {
+  .newsletter-signup .newsletter-signup-input {
+    padding: 20px 24px;
+  }
+
+  .newsletter-signup .newsletter-signup-button {
+    padding: 20px 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsletter-signup .newsletter-signup-form,
+  .newsletter-signup .newsletter-signup-input,
+  .newsletter-signup .newsletter-signup-button {
+    transition: none;
+  }
+}

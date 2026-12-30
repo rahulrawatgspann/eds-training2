@@ -1,0 +1,402 @@
+/* cards-stats: shared structural layout (also the base for single-box-dividers) */
+.cards-stats .cards-stats-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cards-stats .cards-stats-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cards-stats .cards-stats-body p {
+  margin: 0;
+}
+
+.cards-stats .cards-stats-value {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.cards-stats .cards-stats-value .cards-stats-unit {
+  font-size: 0.6em;
+  margin-left: 0.1em;
+}
+
+.cards-stats .cards-stats-caption {
+  margin-top: 8px;
+}
+
+.cards-stats .cards-stats-link {
+  margin-top: 12px;
+}
+
+/* ---------------------------------------------------------------
+ * default look: source #impact .metrics-grid
+ * blue accent dash, large navy numbers, muted captions
+ * ------------------------------------------------------------- */
+.cards-stats:not(.dark, .single-box-dividers, .plain) {
+  --cards-stats-primary: #005dff;
+  --cards-stats-primary-dark: #0047cc;
+  --cards-stats-ink: rgb(15 18 46);
+
+  color: rgb(26 26 46);
+  font-family: Inter, var(--body-font-family);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-item {
+  border: 1px solid transparent;
+  padding: 8px 16px 24px;
+}
+
+.cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-item::before {
+  content: '';
+  display: block;
+  flex-shrink: 0;
+  width: 30px;
+  height: 3px;
+  margin-bottom: 13px;
+  background: var(--cards-stats-primary);
+}
+
+.cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  color: var(--cards-stats-ink);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-value .cards-stats-unit {
+  margin-left: 0;
+  font-size: 0.8em;
+  line-height: 1;
+}
+
+.cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-caption {
+  margin-top: 16px;
+  color: rgb(15 18 46 / 70%);
+  font-size: 12px;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+}
+
+.cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-link {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+main .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-link a:any-link {
+  color: var(--cards-stats-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* m-stats-entrance: fade / slide-up when scrolled into view.
+ * The hidden start state only applies once JS has armed the observer
+ * (.cards-stats-reveal) and the user has not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .cards-stats.cards-stats-reveal .cards-stats-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .cards-stats.cards-stats-reveal .cards-stats-item.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------
+ * dark: source .agentic-stats-grid (navy surface carried by the block)
+ * ------------------------------------------------------------- */
+.cards-stats.dark {
+  --cards-stats-surface: #141b41;
+  --cards-stats-link: #005dff;
+  --cards-stats-link-hover: #fff;
+
+  padding: 32px 24px;
+  background-color: var(--cards-stats-surface);
+  color: #fff;
+  font-family: Inter, var(--body-font-family);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.cards-stats.dark .cards-stats-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 24px;
+}
+
+.cards-stats.dark .cards-stats-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  color: #fff;
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.cards-stats.dark .cards-stats-value .cards-stats-unit {
+  margin-left: 0.08em;
+  font-size: 0.47em;
+  line-height: 1;
+}
+
+.cards-stats.dark .cards-stats-caption {
+  margin-top: 12px;
+  color: rgb(255 255 255 / 65%);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.cards-stats.dark .cards-stats-link {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+/* m-agentic-stat-link: #005dff -> #fff, 0.2s; the (0-width) border follows
+ * currentcolor as on the source, instead of the global preflight grey */
+main .cards-stats.dark .cards-stats-link a:any-link {
+  border-color: currentcolor;
+  color: var(--cards-stats-link);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+main .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-link a:any-link:hover,
+main .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-link a:any-link:focus-visible {
+  color: var(--cards-stats-primary-dark);
+}
+
+main .cards-stats.dark .cards-stats-link a:any-link:hover,
+main .cards-stats.dark .cards-stats-link a:any-link:focus-visible {
+  color: var(--cards-stats-link-hover);
+}
+
+main .cards-stats.dark .cards-stats-link a:any-link:focus-visible {
+  outline: 2px solid var(--cards-stats-link-hover);
+  outline-offset: 2px;
+}
+
+/* single-box-dividers: one bordered box, stats separated by vertical dividers */
+.cards-stats.single-box-dividers .cards-stats-list {
+  gap: 0;
+  padding: 16px;
+  border: 1px solid rgb(0 0 0 / 10%);
+  border-radius: 12px;
+}
+
+.cards-stats.single-box-dividers .cards-stats-item {
+  padding: 16px;
+}
+
+@media (width >= 600px) {
+  .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-list,
+  .cards-stats.dark .cards-stats-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  .cards-stats .cards-stats-list {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+  }
+
+  /* default look */
+  .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-item {
+    padding: 24px 20px 20px 0;
+  }
+
+  .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-value {
+    font-size: 56px;
+  }
+
+  .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-value .cards-stats-unit {
+    font-size: 34px;
+  }
+
+  .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-caption {
+    font-size: 14px;
+  }
+
+  /* dark */
+  .cards-stats.dark {
+    padding: 40px;
+  }
+
+  .cards-stats.dark .cards-stats-list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .cards-stats.dark .cards-stats-value {
+    font-size: 48px;
+    line-height: 48px;
+  }
+
+  .cards-stats.single-box-dividers .cards-stats-item + .cards-stats-item {
+    border-left: 1px solid rgb(0 0 0 / 10%);
+  }
+}
+
+@media (width >= 1200px) {
+  .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-value {
+    font-size: 79.2px;
+  }
+
+  .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-value .cards-stats-unit {
+    font-size: 48px;
+  }
+}
+
+/* ---------------------------------------------------------------
+ * plain: source about-page section.stats-bar .stats-grid -- a bare
+ * row of left-aligned stats (no surface, padding, radius or shadow)
+ * on a lavender band. The band, rgb(122 39 211 / 5%) over white,
+ * belongs to the source section; the `light` section renders #f8f8f8,
+ * so the block paints the band full-bleed across the section's
+ * 40px block padding (box-shadow spread clipped by clip-path).
+ * ------------------------------------------------------------- */
+.cards-stats.plain {
+  --cards-stats-band: rgb(122 39 211 / 5%);
+  --cards-stats-band-base: #fff;
+  --cards-stats-band-bleed: 40px;
+
+  background: linear-gradient(var(--cards-stats-band), var(--cards-stats-band)), var(--cards-stats-band-base);
+  box-shadow: 0 0 0 100vmax var(--cards-stats-band), 0 0 0 100vmax var(--cards-stats-band-base);
+  clip-path: inset(calc(-1 * var(--cards-stats-band-bleed)) -100vmax);
+  color: rgb(26 26 46);
+  font-family: Inter, var(--body-font-family);
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.cards-stats.plain .cards-stats-list {
+  gap: 32px 24px;
+}
+
+.cards-stats.plain .cards-stats-value {
+  color: rgb(26 26 46);
+  font-size: 48px;
+  line-height: 48px;
+  font-weight: 700;
+}
+
+/* keep the smaller suffix from growing the 48px line box */
+.cards-stats.plain .cards-stats-value .cards-stats-unit {
+  line-height: 1;
+}
+
+.cards-stats.plain .cards-stats-caption {
+  margin-top: 8px;
+  color: rgb(90 90 110);
+  font-size: 15.2px;
+  line-height: 24.32px;
+}
+
+@media (width >= 900px) {
+  .cards-stats.plain .cards-stats-list {
+    gap: 32px;
+  }
+}
+
+/* ---------------------------------------------------------------
+ * default look inside a `light` section: source industry pages
+ * #impact .impact-metrics-grid -- white rounded cards, centred blue
+ * value + suffix, short grey label. Keyed off the section context
+ * (every industry instance sits in a `light` section, the homepage
+ * #impact instance does not) because content cannot carry a variant.
+ * ------------------------------------------------------------- */
+.section.light .cards-stats:not(.dark, .single-box-dividers, .plain) {
+  margin-top: 32px;
+}
+
+.section.light .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-list {
+  gap: 32px;
+}
+
+.section.light .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-item {
+  border: 0;
+  border-radius: 16px;
+  padding: 32px;
+  background-color: #fff;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 5%);
+  text-align: center;
+}
+
+.section.light .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-item::before {
+  content: none;
+}
+
+.section.light .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-value {
+  justify-content: center;
+  gap: 4px;
+  color: var(--cards-stats-primary);
+  font-size: 40px;
+  line-height: 1;
+}
+
+.section.light .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-value .cards-stats-unit {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.section.light .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-caption {
+  margin-top: 16px;
+  color: rgb(85 85 85);
+  font-size: 12.8px;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+/* the industry source has no entrance reveal: keep these cards static */
+.section.light .cards-stats.cards-stats-reveal:not(.dark, .single-box-dividers, .plain) .cards-stats-item {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+@media (width >= 900px) {
+  .section.light .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-value {
+    font-size: 50.4px;
+  }
+
+  .section.light .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-value .cards-stats-unit {
+    font-size: 25.92px;
+  }
+
+  .section.light .cards-stats:not(.dark, .single-box-dividers, .plain) .cards-stats-caption {
+    font-size: 14.4px;
+  }
+}

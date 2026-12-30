@@ -1,0 +1,49 @@
+{
+  "variantName": "cards-article",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + heading + text"
+  },
+  "contentPattern": "One row per card. Cell 1: image (optional; omitted for accent-bar and top-border text cards). Cell 2: rich text body - optional eyebrow tag paragraph (e.g. BLOG, EVENT) before the heading, optional \"Featured\" paragraph (badge), heading, excerpt, optional list, and a final paragraph holding only the CTA link (Read More / Explore / Get In Touch).",
+  "options": [
+    {
+      "class": "carousel",
+      "label": "Carousel"
+    },
+    {
+      "class": "accent-bar",
+      "label": "Accent Bar"
+    },
+    {
+      "class": "image-link",
+      "label": "Image Link"
+    },
+    {
+      "class": "light",
+      "label": "Light"
+    },
+    {
+      "class": "featured-badge",
+      "label": "Featured Badge"
+    },
+    {
+      "class": "top-border",
+      "label": "Top Border"
+    }
+  ],
+  "memberVariantIds": [
+    "v_cefb1691f6ce",
+    "v_9cefd6c0bf7f",
+    "v_1744c137f7b0",
+    "v_b7a4df542fce",
+    "v_a257ef2d41bd",
+    "v_ce66e6516f22-1"
+  ],
+  "usage": "Article/insight teaser grids, related-content sliding rows (carousel), leadership cards (light), dark text capability cards (accent-bar), text cards with top border (top-border), image cards with an Explore link (image-link), and blog listings with featured badges.",
+  "reuseGuidance": "Combine carousel with any style option. Put the section heading (e.g. You May Also Like) in default content above the block. Add a paragraph reading Featured to a card to badge it; with featured-badge and no such paragraph the first card is badged."
+}

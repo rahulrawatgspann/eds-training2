@@ -1,0 +1,18 @@
+{
+  "variantName": "hero-prompt",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "large",
+    "structure": "image",
+    "purpose": "Homepage hero with a full-bleed background, headline, intro and an AI prompt input instead of a CTA"
+  },
+  "contentPattern": "Row 1: background image. Row 2: rich text with eyebrow, H1 heading, intro paragraph. Row 3: prompt placeholder text. Row 4: action link (href = submit target, text = submit button label). The decorator builds an accessible search form; submitting navigates to the action URL with ?q=<prompt>.",
+  "options": [],
+  "memberVariantIds": ["v_903b47a6ef8c"],
+  "usage": "Homepage opening hero.",
+  "reuseGuidance": "Use only where the primary call to action is a free-text prompt; use hero-banner for button CTAs."
+}

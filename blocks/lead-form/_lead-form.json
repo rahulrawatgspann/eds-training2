@@ -1,0 +1,55 @@
+{
+  "definitions": [
+    {
+      "title": "Lead Form",
+      "id": "lead-form",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Lead Form",
+              "model": "lead-form"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "lead-form",
+      "fields": [
+        {
+          "component": "richtext",
+          "name": "text",
+          "value": "",
+          "label": "Intro",
+          "valueType": "string"
+        },
+        {
+          "component": "richtext",
+          "name": "fields",
+          "value": "",
+          "label": "Fields (list: Label* | Placeholder | type [half])",
+          "valueType": "string"
+        },
+        {
+          "component": "richtext",
+          "name": "form",
+          "value": "",
+          "label": "Form Settings (paragraphs: button label as link to action URL, success message)",
+          "valueType": "string"
+        },
+        {
+          "component": "richtext",
+          "name": "consent",
+          "value": "",
+          "label": "Consent Text",
+          "valueType": "string"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

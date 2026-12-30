@@ -1,0 +1,21 @@
+{
+  "variantName": "hero-banner",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "large",
+    "structure": "image + heading + text + link",
+    "purpose": "Page-opening banner with a background photo, headline, intro and CTA buttons"
+  },
+  "contentPattern": "Row 1: background image (optional). Row 2: rich text with optional eyebrow, H1 heading, intro paragraph and one or more CTA links. Row 3: optional logo image shown on the right (logo-right).",
+  "options": [
+    { "class": "logo-right", "label": "Logo Right" },
+    { "class": "dark", "label": "Dark" }
+  ],
+  "memberVariantIds": ["v_19d2d28bacea"],
+  "usage": "First block on industry, service and solution pages.",
+  "reuseGuidance": "Use default for photo-backed page heroes; logo-right for product/solution heroes with a product logo and two buttons; dark for text-only heroes on a dark background."
+}

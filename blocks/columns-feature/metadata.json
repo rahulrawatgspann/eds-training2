@@ -1,0 +1,31 @@
+{
+  "variantName": "columns-feature",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + list + image",
+    "purpose": "Two-column feature split: heading, intro, capabilities list and optional metrics beside a large image, screenshot, code/terminal panel or diagram"
+  },
+  "contentPattern": {
+    "rows": "one or more rows, each with 2 columns",
+    "columns": [
+      "text column: optional short eyebrow paragraph, heading, paragraphs, bullet list of capabilities; an optional list whose items start with bold text (<strong>20+</strong> caption) renders as metrics",
+      "media column: a single image (default/image-left/media-text/purple/diagram-panel) or, for terminal-panel/code-panel, a header paragraph, a table or preformatted code, and a status footer paragraph"
+    ]
+  },
+  "options": [
+    { "class": "image-left", "label": "Image Left" },
+    { "class": "purple", "label": "Purple" },
+    { "class": "media-text", "label": "Media Text" },
+    { "class": "terminal-panel", "label": "Terminal Panel" },
+    { "class": "code-panel", "label": "Code Panel" },
+    { "class": "diagram-panel", "label": "Diagram Panel" }
+  ],
+  "memberVariantIds": ["v_aede89e07ad2", "v_5e995c8bbf1d", "v_9ed270552177"],
+  "usage": "Service and solution pages: capability split panels (text + image), About page CSR section (purple), solution pages showing hexagon integrations (media-text), terminal/code/diagram explainer panels.",
+  "reuseGuidance": "Use for any 2-column text-beside-media section. Pick image-left or media-text to put the image first, purple for dark CSR-style split, and the *-panel options when the right column is a terminal log, YAML/code sample or architecture diagram. Options terminal-panel, code-panel, diagram-panel and media-text were pre-built from catalog variants v_97ccd923b037, v_b08db04be8c6, v_b08db04be8c6-1, v_2934a86a8021."
+}

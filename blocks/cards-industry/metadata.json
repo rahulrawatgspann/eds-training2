@@ -1,0 +1,26 @@
+{
+  "variantName": "cards-industry",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + list"
+  },
+  "contentPattern": {
+    "rows": [
+      "one row per segment card: rich text with heading, intro, \"Challenges we solve\" label + list, \"Key solutions\" label + list (rendered as pills)"
+    ],
+    "cellsPerRow": 1
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_446f3dc861c6",
+    "v_446f3dc861c6-1",
+    "v_446f3dc861c6-2"
+  ],
+  "usage": "Industry segment cards with challenges and key solution pills on industry and solution pages.",
+  "reuseGuidance": "Keep the label paragraph directly before each list; the second list (or any all-link list) renders as pills."
+}

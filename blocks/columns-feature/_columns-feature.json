@@ -1,0 +1,65 @@
+{
+  "definitions": [
+    {
+      "title": "Columns Feature",
+      "id": "columns-feature",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/columns/v1/columns",
+            "template": {
+              "name": "Columns Feature",
+              "model": "columns-feature",
+              "columns": "2",
+              "rows": "1"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "columns-feature",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "number",
+          "name": "columns",
+          "value": "",
+          "label": "Columns"
+        },
+        {
+          "component": "text",
+          "valueType": "number",
+          "name": "rows",
+          "value": "",
+          "label": "Rows"
+        },
+        {
+          "component": "select",
+          "name": "classes",
+          "value": "",
+          "label": "Options",
+          "options": [
+            { "name": "Default", "value": "" },
+            { "name": "Image Left", "value": "image-left" },
+            { "name": "Purple", "value": "purple" },
+            { "name": "Media Text", "value": "media-text" },
+            { "name": "Terminal Panel", "value": "terminal-panel" },
+            { "name": "Code Panel", "value": "code-panel" },
+            { "name": "Diagram Panel", "value": "diagram-panel" }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "columns-feature",
+      "components": [
+        "column"
+      ]
+    }
+  ]
+}
