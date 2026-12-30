@@ -25,10 +25,6 @@
   margin-bottom: 1rem
 }
 
-.carousel-wrapper .mt-4 {
-  margin-top: 1rem
-}
-
 .carousel-wrapper .mt-auto {
   margin-top: auto
 }
@@ -55,6 +51,10 @@
 
 .carousel-wrapper .aspect-\[16\/9\] {
   aspect-ratio: 16/9
+}
+
+.carousel-wrapper .aspect-\[2\/1\] {
+  aspect-ratio: 2/1
 }
 
 .carousel-wrapper .h-10 {
@@ -85,8 +85,16 @@
   min-width: 0px
 }
 
-.carousel-wrapper .max-w-\[1200px\] {
-  max-width: 1200px
+.carousel-wrapper .max-w-\[1000px\] {
+  max-width: 1000px
+}
+
+.carousel-wrapper .max-w-\[1100px\] {
+  max-width: 1100px
+}
+
+.carousel-wrapper .max-w-\[900px\] {
+  max-width: 900px
 }
 
 .carousel-wrapper .flex-1 {
@@ -149,6 +157,10 @@
   gap: 0.625rem
 }
 
+.carousel-wrapper .gap-3 {
+  gap: 0.75rem
+}
+
 .carousel-wrapper .gap-4 {
   gap: 1rem
 }
@@ -181,10 +193,6 @@
   border-radius: 9999px
 }
 
-.carousel-wrapper .rounded-lg {
-  border-radius: 0.5rem
-}
-
 .carousel-wrapper .rounded-xl {
   border-radius: 0.75rem
 }
@@ -195,10 +203,6 @@
 
 .carousel-wrapper .border-0 {
   border-width: 0px
-}
-
-.carousel-wrapper .border-2 {
-  border-width: 2px
 }
 
 .carousel-wrapper .border-solid {
@@ -227,22 +231,17 @@
   background-color: var(--background-color)
 }
 
-.carousel-wrapper .bg-\[var\(--light-color\)\] {
-  background-color: var(--light-color)
-}
-
-.carousel-wrapper .bg-black {
-  --tw-bg-opacity: 1;
-  background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1))
-}
-
-.carousel-wrapper .object-contain {
-  -o-object-fit: contain;
-     object-fit: contain
+.carousel-wrapper .object-cover {
+  -o-object-fit: cover;
+     object-fit: cover
 }
 
 .carousel-wrapper .p-0 {
   padding: 0px
+}
+
+.carousel-wrapper .p-3 {
+  padding: 0.75rem
 }
 
 .carousel-wrapper .p-4 {
@@ -391,8 +390,47 @@
     bottom: 0px
   }
 
-  .carousel-wrapper .min-\[600px\]\:gap-6 {
-    gap: 1.5rem
+  .carousel-wrapper .min-\[600px\]\:bottom-3 {
+    bottom: 0.75rem
+  }
+
+  .carousel-wrapper .min-\[600px\]\:left-1\/2 {
+    left: 50%
+  }
+
+  .carousel-wrapper .min-\[600px\]\:left-3 {
+    left: 0.75rem
+  }
+
+  .carousel-wrapper .min-\[600px\]\:right-3 {
+    right: 0.75rem
+  }
+
+  .carousel-wrapper .min-\[600px\]\:top-1\/2 {
+    top: 50%
+  }
+
+  .carousel-wrapper .min-\[600px\]\:contents {
+    display: contents
+  }
+
+  .carousel-wrapper .min-\[600px\]\:-translate-x-1\/2 {
+    --tw-translate-x: -50%;
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+  }
+
+  .carousel-wrapper .min-\[600px\]\:-translate-y-1\/2 {
+    --tw-translate-y: -50%;
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+  }
+
+  .carousel-wrapper .min-\[600px\]\:border-white {
+    --tw-border-opacity: 1;
+    border-color: rgb(255 255 255 / var(--tw-border-opacity, 1))
+  }
+
+  .carousel-wrapper .min-\[600px\]\:bg-white\/60 {
+    background-color: rgb(255 255 255 / 0.6)
   }
 
   .carousel-wrapper .min-\[600px\]\:bg-gradient-to-t {
@@ -418,6 +456,15 @@
     padding: 1.25rem
   }
 
+  .carousel-wrapper .min-\[600px\]\:px-5 {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem
+  }
+
+  .carousel-wrapper .min-\[600px\]\:pb-10 {
+    padding-bottom: 2.5rem
+  }
+
   .carousel-wrapper .min-\[600px\]\:pt-16 {
     padding-top: 4rem
   }
@@ -425,5 +472,88 @@
   .carousel-wrapper .min-\[600px\]\:text-white {
     --tw-text-opacity: 1;
     color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+  }
+
+  .carousel-wrapper .min-\[600px\]\:hover\:bg-white:hover {
+    --tw-bg-opacity: 1;
+    background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1))
+  }
+
+  .carousel-wrapper .min-\[600px\]\:hover\:text-\[var\(--link-color\)\]:hover {
+    color: var(--link-color)
+  }
+}
+
+@media (min-width: 769px) {
+  .carousel-wrapper .min-\[769px\]\:absolute {
+    position: absolute
+  }
+
+  .carousel-wrapper .min-\[769px\]\:bottom-0 {
+    bottom: 0px
+  }
+
+  .carousel-wrapper .min-\[769px\]\:bottom-4 {
+    bottom: 1rem
+  }
+
+  .carousel-wrapper .min-\[769px\]\:right-0 {
+    right: 0px
+  }
+
+  .carousel-wrapper .min-\[769px\]\:right-4 {
+    right: 1rem
+  }
+
+  .carousel-wrapper .min-\[769px\]\:aspect-auto {
+    aspect-ratio: auto
+  }
+
+  .carousel-wrapper .min-\[769px\]\:h-full {
+    height: 100%
+  }
+
+  .carousel-wrapper .min-\[769px\]\:min-h-\[340px\] {
+    min-height: 340px
+  }
+
+  .carousel-wrapper .min-\[769px\]\:w-2\/5 {
+    width: 40%
+  }
+
+  .carousel-wrapper .min-\[769px\]\:w-3\/5 {
+    width: 60%
+  }
+
+  .carousel-wrapper .min-\[769px\]\:min-w-0 {
+    min-width: 0px
+  }
+
+  .carousel-wrapper .min-\[769px\]\:shrink-0 {
+    flex-shrink: 0
+  }
+
+  .carousel-wrapper .min-\[769px\]\:flex-row {
+    flex-direction: row
+  }
+
+  .carousel-wrapper .min-\[769px\]\:justify-start {
+    justify-content: flex-start
+  }
+
+  .carousel-wrapper .min-\[769px\]\:p-0 {
+    padding: 0px
+  }
+
+  .carousel-wrapper .min-\[769px\]\:p-6 {
+    padding: 1.5rem
+  }
+
+  .carousel-wrapper .min-\[769px\]\:pb-20 {
+    padding-bottom: 5rem
+  }
+
+  .carousel-wrapper .min-\[769px\]\:pr-56 {
+    padding-right: 14rem
   }
 }

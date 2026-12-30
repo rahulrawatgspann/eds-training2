@@ -224,6 +224,32 @@
     ]
   },
   {
+    "id": "carousel",
+    "fields": [
+      {
+        "component": "select",
+        "name": "classes",
+        "label": "Layout",
+        "valueType": "string",
+        "value": "layout-overlay",
+        "options": [
+          {
+            "name": "Controls on the image",
+            "value": "layout-overlay"
+          },
+          {
+            "name": "Split card (image beside text)",
+            "value": "layout-split"
+          },
+          {
+            "name": "Compact (image, then caption row)",
+            "value": "layout-compact"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "carousel-slide",
     "fields": [
       {
