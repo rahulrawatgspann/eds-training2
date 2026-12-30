@@ -1,5 +1,6 @@
 sitemaps:
   default:
+    origin: https://main--eds-training2--rahulrawatgspann.aem.live
     source: /query-index.json
     destination: /sitemap.xml
     lastmod: YYYY-MM-DD
