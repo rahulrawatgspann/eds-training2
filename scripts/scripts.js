@@ -169,15 +169,22 @@ export function decorateMain(main) {
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
+
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
+
   decorateTemplateAndTheme();
+
   const main = doc.querySelector('main');
 
   if (main) {
-    decorateProductLandingTemplate(main);
     buildAutoBlocks(main);
     decorateMain(main);
+
+    // Apply the selected page template after main decoration
+    if (document.body.classList.contains('product-landing-page')) {
+      decorateProductLandingTemplate(main);
+    }
 
     document.body.classList.add('appear');
 
@@ -209,6 +216,10 @@ async function loadLazy(doc) {
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
   if (hash && element) element.scrollIntoView();
+
+  if (document.body.classList.contains('product-landing-page')) {
+    loadCSS(`${window.hlx.codeBasePath}/templates/product-landing-page/template.css`);
+  }
 
   loadFooter(doc.querySelector('footer'));
 

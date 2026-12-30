@@ -1,80 +1,80 @@
-import { moveInstrumentation } from '../../scripts/scripts.js';
-
 export default function decorate(block) {
-  const row = block.querySelector(':scope > div');
-  if (!row) return;
+  if (!block) return;
 
-  const cells = [...row.children];
+  const rows = [...block.children];
+  if (!rows.length) return;
 
-  const image = cells[0]?.querySelector('picture');
-  const heading = cells[1]?.querySelector('h1, h2, h3')
-    || cells[1];
+  const hero = document.createElement('div');
+  hero.className = 'grid grid-cols-1 md:grid-cols-2 items-center gap-8 lg:gap-12 max-w-7xl mx-auto px-6 py-12 md:py-16';
 
-  const container = document.createElement('div');
+  const content = document.createElement('div');
+  content.className = 'flex flex-col items-start gap-4 md:gap-6';
 
-  container.className = [
-    'auto-hero-container',
-    'relative',
-    'grid',
-    'grid-cols-1',
-    'lg:grid-cols-2',
-    'items-center',
-    'gap-8',
-    'rounded-2xl',
-    'overflow-hidden',
-    'bg-slate-900',
-    'text-white',
-    'p-6',
-    'md:p-12',
-  ].join(' ');
+  const media = document.createElement('div');
+  media.className = 'w-full overflow-hidden rounded-xl';
 
-  if (image) {
-    const media = document.createElement('div');
-    media.className = 'auto-hero-media';
+  rows.forEach((row) => {
+    [...row.children].forEach((cell) => {
+      if (cell.querySelector('picture, img')) {
+        media.append(cell);
+      } else {
+        content.append(cell);
+      }
+    });
+  });
 
-    image.classList.add('w-full', 'h-full');
-
-    const img = image.querySelector('img');
-
-    if (img) {
-      img.classList.add(
-        'w-full',
-        'h-full',
-        'object-cover',
-        'rounded-xl',
-      );
-    }
-
-    media.append(image);
-    container.append(media);
-  }
-
-  if (heading) {
-    const content = document.createElement('div');
-    content.className = 'auto-hero-content';
-
-    const title = document.createElement('h1');
-
-    title.className = [
+  content.querySelectorAll('h1, h2').forEach((heading) => {
+    heading.classList.add(
       'text-3xl',
       'md:text-5xl',
       'font-bold',
       'leading-tight',
-      'mb-4',
-    ].join(' ');
+      'text-gray-900',
+    );
+  });
 
-    // Preserve heading content, including links and inline markup
-    while (heading.firstChild) {
-      title.append(heading.firstChild);
-    }
+  content.querySelectorAll('p').forEach((paragraph) => {
+    paragraph.classList.add(
+      'text-base',
+      'md:text-lg',
+      'leading-relaxed',
+      'text-gray-600',
+    );
+  });
 
-    moveInstrumentation(heading, title);
+  content.querySelectorAll('a').forEach((link) => {
+    link.classList.add(
+      'inline-flex',
+      'items-center',
+      'justify-center',
+      'rounded-lg',
+      'bg-blue-600',
+      'px-6',
+      'py-3',
+      'font-semibold',
+      'text-white',
+      'transition-colors',
+      'hover:bg-blue-700',
+    );
+  });
 
-    content.append(title);
-    container.append(content);
+  media.querySelectorAll('picture, img').forEach((image) => {
+    image.classList.add(
+      'block',
+      'w-full',
+      'h-full',
+      'object-cover',
+      'rounded-xl',
+    );
+  });
+
+  if (content.children.length) {
+    hero.append(content);
   }
 
-  moveInstrumentation(row, container);
+  if (media.children.length) {
+    hero.append(media);
+  }
 
-  block.replaceChildren(container);
+  block.replaceChildren(hero);
 }
