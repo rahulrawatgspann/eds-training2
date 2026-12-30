@@ -2,15 +2,13 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 
 export default function decorate(block) {
   const list = document.createElement('div');
-  list.className = 'blog-list grid grid-cols-1 gap-6 lg:grid-cols-12';
+  list.className = 'blog-list grid grid-cols-1 gap-6';
 
-  [...block.children].forEach((row, index) => {
+  [...block.children].forEach((row) => {
     const columns = [...row.children];
     const post = document.createElement('article');
     moveInstrumentation(row, post);
-    post.className = index === 0
-      ? 'blog-post blog-post-featured group flex flex-col lg:col-span-7'
-      : 'blog-post blog-post-secondary group flex flex-col lg:col-span-5';
+    post.className = 'blog-post blog-post-featured group flex flex-col';
 
     const title = columns[0]?.textContent.trim();
     const date = columns[1]?.textContent.trim();
