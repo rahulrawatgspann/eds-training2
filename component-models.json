@@ -20,6 +20,21 @@
         "name": "keywords",
         "multi": true,
         "label": "Keywords"
+      },{
+        "component": "select",
+        "name": "template",
+        "label": "Page Template",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Default",
+            "value": "default"
+          },
+          {
+            "name": "Product Landing Page",
+            "value": "product-landing-page"
+          }
+        ]
       }
     ]
   },
