@@ -181,7 +181,7 @@ async function loadEager(doc) {
     buildAutoBlocks(main);
     decorateMain(main);
     if (document.body.classList.contains('product-landing-page')) {
-      decorateProductLandingTemplate(main);
+      decorateProductLandingTemplate(doc);
     }
 
     document.body.classList.add('appear');

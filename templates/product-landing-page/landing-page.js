@@ -1,118 +1,45 @@
-export default function decorateProductLandingTemplate(main) {
+import { buildBlock } from '../../scripts/aem.js';
+
+export default function decorateTemplate(doc) {
+  const main = doc.querySelector('main');
   if (!main) return;
 
-  if (!document.body.classList.contains('product-landing-page')) {
-    return;
+  main.classList.add('product-landing-page-main');
+
+  // Automatically create Hero block
+  if (!main.querySelector('[data-template-auto-block="hero"]')) {
+    const section = document.createElement('div');
+
+    const hero = buildBlock('hero', '<p>Product Hero</p>');
+
+    hero.dataset.templateAutoBlock = 'hero';
+
+    section.append(hero);
+    main.prepend(section);
   }
 
-  const sections = [...main.children].filter((child) => (
-    child.classList.contains('section')
-  ));
+  // Automatically create Quote block
+  if (!main.querySelector('[data-template-auto-block="quote"]')) {
+    const section = document.createElement('div');
 
-  if (!sections.length) return;
+    const quote = buildBlock('quote', '<p>Product quote text</p>');
 
-  const heroSection = sections[0];
+    quote.dataset.templateAutoBlock = 'quote';
 
-  heroSection.classList.add(
-    'product-page-section',
-    'product-page-hero-section',
-  );
-
-  if (heroSection.dataset.heroDecorated === 'true') return;
-
-  const authoredComponents = [...heroSection.children];
-
-  const imageComponent = authoredComponents.find((component) => (
-    component.querySelector('picture, img')
-  ));
-
-  if (!imageComponent) {
-    heroSection.classList.add('product-page-hero-no-image');
-    return;
+    section.append(quote);
+    main.append(section);
   }
 
-  const contentComponents = authoredComponents.filter(
-    (component) => component !== imageComponent,
-  );
+  // Apply classes to existing sections
+  main.querySelector('.hero')
+    ?.closest('.section')
+    ?.classList.add('product-page-hero');
 
-  if (!contentComponents.length) return;
+  main.querySelector('.carousel')
+    ?.closest('.section')
+    ?.classList.add('product-page-carousel');
 
-  const layout = document.createElement('div');
-  layout.className = [
-    'product-hero-layout',
-    'grid',
-    'grid-cols-1',
-    'md:grid-cols-2',
-    'items-center',
-    'gap-8',
-    'lg:gap-12',
-    'max-w-7xl',
-    'mx-auto',
-    'px-6',
-    'py-12',
-    'md:py-16',
-  ].join(' ');
-
-  const content = document.createElement('div');
-  content.className = [
-    'product-hero-content',
-    'flex',
-    'flex-col',
-    'items-start',
-    'gap-5',
-  ].join(' ');
-
-  const media = document.createElement('div');
-  media.className = [
-    'product-hero-media',
-    'w-full',
-    'overflow-hidden',
-    'rounded-2xl',
-  ].join(' ');
-
-  contentComponents.forEach((component) => {
-    content.append(component);
-  });
-
-  media.append(imageComponent);
-
-  const heading = content.querySelector('h1, h2');
-
-  if (heading) {
-    heading.classList.add(
-      'text-3xl',
-      'md:text-5xl',
-      'font-bold',
-      'leading-tight',
-      'text-gray-900',
-    );
-  }
-
-  content.querySelectorAll('p').forEach((paragraph) => {
-    paragraph.classList.add(
-      'text-base',
-      'md:text-lg',
-      'leading-relaxed',
-      'text-gray-600',
-    );
-  });
-
-  media.querySelectorAll('img').forEach((image) => {
-    image.classList.add(
-      'block',
-      'w-full',
-      'h-full',
-      'object-cover',
-      'rounded-2xl',
-    );
-  });
-
-  layout.append(content, media);
-
-  heroSection.replaceChildren(layout);
-  heroSection.dataset.heroDecorated = 'true';
-
-  sections.slice(1).forEach((section) => {
-    section.classList.add('product-page-section');
-  });
+  main.querySelector('.article')
+    ?.closest('.section')
+    ?.classList.add('product-page-articles');
 }
