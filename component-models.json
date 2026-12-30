@@ -43,6 +43,76 @@
             "value": "news"
           }
         ]
+      },
+      {
+        "component": "select",
+        "name": "content-type",
+        "label": "Content Type",
+        "options": [
+          {
+            "name": "News & Events",
+            "value": "news-events"
+          },
+          {
+            "name": "Blog",
+            "value": "blog"
+          },
+          {
+            "name": "Article",
+            "value": "article"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "content-sub-type",
+        "label": "Content Sub Type",
+        "options": [
+          {
+            "name": "News",
+            "value": "news"
+          },
+          {
+            "name": "Event",
+            "value": "event"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "category",
+        "label": "Category"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "publish-date",
+        "label": "Publish Date"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "author",
+        "label": "Author"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "locale",
+        "label": "Locale"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "event-date",
+        "label": "Event Date"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "location",
+        "label": "Location"
       }
     ]
   },
@@ -323,6 +393,53 @@
         "name": "rows",
         "value": "",
         "label": "Rows"
+      }
+    ]
+  },
+  {
+    "id": "content-listing",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "source",
+        "label": "Query Index Source",
+        "value": "/query-index.json"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "contentTypes",
+        "label": "Content Types",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "number",
+        "name": "limit",
+        "label": "Items Per Page",
+        "value": "12"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "loadMore",
+        "label": "Load More",
+        "value": "true"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "locale",
+        "label": "Locale",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "emptyMessage",
+        "label": "Empty Message",
+        "value": "No content found."
       }
     ]
   },
