@@ -16,7 +16,8 @@
       "cards",
       "columns",
       "fragment",
-      "quote"
+      "quote",
+      "tab"
     ]
   },
   {
@@ -39,5 +40,9 @@
       "button",
       "title"
     ]
+  },
+  {
+    "id": "tab",
+    "components": []
   }
 ]
