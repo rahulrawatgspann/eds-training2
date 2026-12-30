@@ -180,8 +180,6 @@ async function loadEager(doc) {
   if (main) {
     buildAutoBlocks(main);
     decorateMain(main);
-
-    // Apply the selected page template after main decoration
     if (document.body.classList.contains('product-landing-page')) {
       decorateProductLandingTemplate(main);
     }
@@ -218,7 +216,9 @@ async function loadLazy(doc) {
   if (hash && element) element.scrollIntoView();
 
   if (document.body.classList.contains('product-landing-page')) {
-    loadCSS(`${window.hlx.codeBasePath}/templates/product-landing-page/template.css`);
+    loadCSS(
+      `${window.hlx.codeBasePath}/templates/product-landing-page/template.css`,
+    );
   }
 
   loadFooter(doc.querySelector('footer'));
