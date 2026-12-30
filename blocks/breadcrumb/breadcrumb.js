@@ -1,11 +1,6 @@
-function formatLabel(segment) {
-  return segment
-    .replace(/[-_]+/g, ' ')
-    .replace(/\b\w/g, (letter) => letter.toUpperCase());
-}
-
 export default function decorate(block) {
   const segments = window.location.pathname.split('/').filter(Boolean);
+  if (segments[0]?.toLowerCase() === 'index') segments.shift();
   const currentTitle = document.querySelector('main h1')?.textContent.trim();
   const items = [{
     label: 'Home',
@@ -16,32 +11,26 @@ export default function decorate(block) {
 
   segments.forEach((segment, index) => {
     path += `/${segment}`;
-    const current = index === segments.length - 1;
     items.push({
-      label: current && currentTitle ? currentTitle : formatLabel(segment),
+      label: index === segments.length - 1 && currentTitle
+        ? currentTitle
+        : segment.replace(/[-_]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()),
       href: `${path}/`,
-      current,
+      current: index === segments.length - 1,
     });
   });
 
   const nav = document.createElement('nav');
   nav.setAttribute('aria-label', 'Breadcrumb');
-
   const list = document.createElement('ol');
-  items.forEach((item) => {
-    const listItem = document.createElement('li');
-    if (item.current) {
-      const currentPage = document.createElement('span');
-      currentPage.setAttribute('aria-current', 'page');
-      currentPage.textContent = item.label;
-      listItem.append(currentPage);
-    } else {
-      const link = document.createElement('a');
-      link.href = item.href;
-      link.textContent = item.label;
-      listItem.append(link);
-    }
-    list.append(listItem);
+  items.forEach(({ label, href, current }) => {
+    const item = document.createElement('li');
+    const crumb = document.createElement(current ? 'span' : 'a');
+    if (current) crumb.setAttribute('aria-current', 'page');
+    else crumb.href = href;
+    crumb.textContent = label;
+    item.append(crumb);
+    list.append(item);
   });
 
   nav.append(list);
