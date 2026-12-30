@@ -21,6 +21,99 @@
           "name": "keywords",
           "multi": true,
           "label": "Keywords"
+        },
+        {
+          "component": "select",
+          "name": "template",
+          "label": "Template",
+          "options": [
+            {
+              "name": "None",
+              "value": ""
+            },
+            {
+              "name": "Blog",
+              "value": "blog"
+            },
+            {
+              "name": "Article",
+              "value": "article"
+            },
+            {
+              "name": "News",
+              "value": "news"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "content-type",
+          "label": "Content Type",
+          "options": [
+            {
+              "name": "News & Events",
+              "value": "news-events"
+            },
+            {
+              "name": "Blog",
+              "value": "blog"
+            },
+            {
+              "name": "Article",
+              "value": "article"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "content-sub-type",
+          "label": "Content Sub Type",
+          "options": [
+            {
+              "name": "News",
+              "value": "news"
+            },
+            {
+              "name": "Event",
+              "value": "event"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "category",
+          "label": "Category"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "publish-date",
+          "label": "Publish Date"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "author",
+          "label": "Author"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "locale",
+          "label": "Locale"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "event-date",
+          "label": "Event Date"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "location",
+          "label": "Location"
         }
       ]
     }

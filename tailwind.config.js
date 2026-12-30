@@ -4,10 +4,14 @@ const wrapper = process.env.IMPORTANT_WRAPPER && process.env.IMPORTANT_WRAPPER !
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   important: wrapper,
-  content: [
-    './scripts/*.js',
-    './404.html',
-  ],
+  content: process.env.TAILWIND_CONTENT
+    ? [process.env.TAILWIND_CONTENT]
+    : [
+      './scripts/**/*.js',
+      './blocks/**/*.js',
+      './templates/**/*.js',
+      './**/*.html',
+    ],
   theme: {
     extend: {
       fontFamily: {

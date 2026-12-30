@@ -20,6 +20,99 @@
         "name": "keywords",
         "multi": true,
         "label": "Keywords"
+      },
+      {
+        "component": "select",
+        "name": "template",
+        "label": "Template",
+        "options": [
+          {
+            "name": "None",
+            "value": ""
+          },
+          {
+            "name": "Blog",
+            "value": "blog"
+          },
+          {
+            "name": "Article",
+            "value": "article"
+          },
+          {
+            "name": "News",
+            "value": "news"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "content-type",
+        "label": "Content Type",
+        "options": [
+          {
+            "name": "News & Events",
+            "value": "news-events"
+          },
+          {
+            "name": "Blog",
+            "value": "blog"
+          },
+          {
+            "name": "Article",
+            "value": "article"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "content-sub-type",
+        "label": "Content Sub Type",
+        "options": [
+          {
+            "name": "News",
+            "value": "news"
+          },
+          {
+            "name": "Event",
+            "value": "event"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "category",
+        "label": "Category"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "publish-date",
+        "label": "Publish Date"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "author",
+        "label": "Author"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "locale",
+        "label": "Locale"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "event-date",
+        "label": "Event Date"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "location",
+        "label": "Location"
       }
     ]
   },
@@ -142,6 +235,105 @@
     ]
   },
   {
+    "id": "accordion-item",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Title"
+      },
+      {
+        "component": "richtext",
+        "name": "content",
+        "value": "",
+        "label": "Content",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "article-card",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Image",
+        "multi": false
+      },
+      {
+        "component": "richtext",
+        "name": "title",
+        "value": "",
+        "label": "Title",
+        "valueType": "string",
+        "description": "Enter a linked title to set the article URL."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "date",
+        "label": "Date"
+      },
+      {
+        "component": "richtext",
+        "name": "description",
+        "value": "",
+        "label": "Description",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkLabel",
+        "label": "Link Label"
+      },
+      {
+        "component": "text",
+        "valueType": "link",
+        "name": "linkPath",
+        "label": "Link Path"
+      }
+    ]
+  },
+  {
+    "id": "blog-post",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Title"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "date",
+        "label": "Date"
+      },
+      {
+        "component": "richtext",
+        "name": "description",
+        "value": "",
+        "label": "Description",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkLabel",
+        "label": "Link Label"
+      },
+      {
+        "component": "text",
+        "valueType": "link",
+        "name": "linkPath",
+        "label": "Link Path"
+      }
+    ]
+  },
+  {
     "id": "card",
     "fields": [
       {
@@ -156,6 +348,25 @@
         "valueType": "string",
         "name": "imageMimeType",
         "value": ""
+      },
+      {
+        "component": "richtext",
+        "name": "text",
+        "value": "",
+        "label": "Text",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "carousel-slide",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Image",
+        "multi": false
       },
       {
         "component": "richtext",
@@ -182,6 +393,53 @@
         "name": "rows",
         "value": "",
         "label": "Rows"
+      }
+    ]
+  },
+  {
+    "id": "content-listing",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "source",
+        "label": "Query Index Source",
+        "value": "/query-index.json"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "contentTypes",
+        "label": "Content Types",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "number",
+        "name": "limit",
+        "label": "Items Per Page",
+        "value": "12"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "loadMore",
+        "label": "Load More",
+        "value": "true"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "locale",
+        "label": "Locale",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "emptyMessage",
+        "label": "Empty Message",
+        "value": "No content found."
       }
     ]
   },
@@ -257,6 +515,24 @@
         "name": "test2",
         "label": "Test2",
         "value": ""
+      }
+    ]
+  },
+  {
+    "id": "tab",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Title"
+      },
+      {
+        "component": "richtext",
+        "name": "content",
+        "value": "",
+        "label": "Content",
+        "valueType": "string"
       }
     ]
   }

@@ -1,0 +1,71 @@
+.tabs-wrapper .tabs-tab[aria-selected="true"] {
+  border-bottom-color: #131313;
+}
+
+.tabs-wrapper .tabs-panel[hidden] {
+  display: none;
+}
+
+/* tailwind-generated:start */
+
+/* stylelint-disable */
+
+.tabs-wrapper .block {
+  display: block
+}
+
+.tabs-wrapper .flex {
+  display: flex
+}
+
+.tabs-wrapper .hidden {
+  display: none
+}
+
+.tabs-wrapper .flex-wrap {
+  flex-wrap: wrap
+}
+
+.tabs-wrapper .gap-2 {
+  gap: 0.5rem
+}
+
+.tabs-wrapper .border-0 {
+  border-width: 0px
+}
+
+.tabs-wrapper .border-b {
+  border-bottom-width: 1px
+}
+
+.tabs-wrapper .border-b-2 {
+  border-bottom-width: 2px
+}
+
+.tabs-wrapper .border-gray-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(229 231 235 / var(--tw-border-opacity, 1))
+}
+
+.tabs-wrapper .border-transparent {
+  border-color: transparent
+}
+
+.tabs-wrapper .px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem
+}
+
+.tabs-wrapper .py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem
+}
+
+.tabs-wrapper .py-6 {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem
+}
+
+.tabs-wrapper .font-semibold {
+  font-weight: 600
+}
