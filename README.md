@@ -29,3 +29,9 @@ npm i
 ```sh
 npm run lint
 ```
+
+## About Us template
+
+Select **About Us** in the page metadata to apply the template and add a
+breadcrumb above the page content. Its auto-blocking code is in
+`templates/about-us/about-us.js`.

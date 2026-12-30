@@ -10,6 +10,7 @@ import {
   loadSections,
   loadCSS,
 } from './aem.js';
+import buildAboutUsAutoBlocks from '../templates/about-us/about-us.js';
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -61,13 +62,11 @@ async function loadFonts() {
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
-function buildAutoBlocks() {
-  try {
-    // TODO: add auto block, if needed
-  } catch (error) {
-    // eslint-disable-next-line no-console
-    console.error('Auto Blocking failed', error);
-  }
+function buildAutoBlocks(main) {
+  const template = document.querySelector('meta[name="template"]')
+    ?.content.trim().toLowerCase();
+
+  if (template === 'about-us') buildAboutUsAutoBlocks(main);
 }
 
 /**
