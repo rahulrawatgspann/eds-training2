@@ -1,0 +1,102 @@
+/* stylelint-disable */
+
+.auto-hero-wrapper .relative {
+  position: relative
+}
+
+.auto-hero-wrapper .mb-4 {
+  margin-bottom: 1rem
+}
+
+.auto-hero-wrapper .block {
+  display: block
+}
+
+.auto-hero-wrapper .inline {
+  display: inline
+}
+
+.auto-hero-wrapper .grid {
+  display: grid
+}
+
+.auto-hero-wrapper .h-full {
+  height: 100%
+}
+
+.auto-hero-wrapper .w-full {
+  width: 100%
+}
+
+.auto-hero-wrapper .grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr))
+}
+
+.auto-hero-wrapper .items-center {
+  align-items: center
+}
+
+.auto-hero-wrapper .gap-8 {
+  gap: 2rem
+}
+
+.auto-hero-wrapper .overflow-hidden {
+  overflow: hidden
+}
+
+.auto-hero-wrapper .rounded-2xl {
+  border-radius: 1rem
+}
+
+.auto-hero-wrapper .rounded-xl {
+  border-radius: 0.75rem
+}
+
+.auto-hero-wrapper .bg-slate-900 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(15 23 42 / var(--tw-bg-opacity, 1))
+}
+
+.auto-hero-wrapper .object-cover {
+  -o-object-fit: cover;
+     object-fit: cover
+}
+
+.auto-hero-wrapper .p-6 {
+  padding: 1.5rem
+}
+
+.auto-hero-wrapper .text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem
+}
+
+.auto-hero-wrapper .font-bold {
+  font-weight: 700
+}
+
+.auto-hero-wrapper .leading-tight {
+  line-height: 1.25
+}
+
+.auto-hero-wrapper .text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+
+@media (min-width: 768px) {
+  .auto-hero-wrapper .md\:p-12 {
+    padding: 3rem
+  }
+
+  .auto-hero-wrapper .md\:text-5xl {
+    font-size: 3rem;
+    line-height: 1
+  }
+}
+
+@media (min-width: 1024px) {
+  .auto-hero-wrapper .lg\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+}
