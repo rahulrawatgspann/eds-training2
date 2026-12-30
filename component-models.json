@@ -187,6 +187,41 @@
     ]
   },
   {
+    "id": "article-content",
+    "fields": []
+  },
+  {
+    "id": "article-text",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "text",
+        "label": "Article Text",
+        "valueType": "string",
+        "value": ""
+      }
+    ]
+  },
+  {
+    "id": "article-image",
+    "fields": [
+      {
+        "component": "reference",
+        "name": "image",
+        "label": "Image",
+        "valueType": "string",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "name": "imageAlt",
+        "label": "Image Alt Text",
+        "valueType": "string",
+        "value": ""
+      }
+    ]
+  },
+  {
     "id": "blog-hero",
     "fields": [
       {

@@ -18,7 +18,15 @@
       "fragment",
       "quote",
       "breadcrumb",
-      "blog-hero"
+      "blog-hero",
+      "article-content"
+    ]
+  },
+  {
+    "id": "article-content",
+    "components": [
+      "article-text",
+      "article-image"
     ]
   },
   {

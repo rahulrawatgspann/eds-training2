@@ -107,6 +107,10 @@
   color: rgb(29 67 71 / var(--tw-text-opacity, 1))
 }
 
+.blog-hero .filter {
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
+}
+
 @media (min-width: 768px) {
   .blog-hero .md\:py-12 {
     padding-top: 3rem;

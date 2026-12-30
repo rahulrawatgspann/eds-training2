@@ -1,0 +1,92 @@
+/* stylelint-disable */
+
+.article-content .mx-auto {
+  margin-left: auto;
+  margin-right: auto
+}
+
+.article-content .my-8 {
+  margin-top: 2rem;
+  margin-bottom: 2rem
+}
+
+.article-content .mb-4 {
+  margin-bottom: 1rem
+}
+
+.article-content .mb-6 {
+  margin-bottom: 1.5rem
+}
+
+.article-content .mt-8 {
+  margin-top: 2rem
+}
+
+.article-content .block {
+  display: block
+}
+
+.article-content .h-auto {
+  height: auto
+}
+
+.article-content .w-full {
+  width: 100%
+}
+
+.article-content .max-w-\[720px\] {
+  max-width: 720px
+}
+
+.article-content .list-decimal {
+  list-style-type: decimal
+}
+
+.article-content .list-disc {
+  list-style-type: disc
+}
+
+.article-content .rounded-lg {
+  border-radius: 0.5rem
+}
+
+.article-content .object-cover {
+  -o-object-fit: cover;
+     object-fit: cover
+}
+
+.article-content .pl-6 {
+  padding-left: 1.5rem
+}
+
+.article-content .text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem
+}
+
+.article-content .text-base {
+  font-size: 1rem;
+  line-height: 1.5rem
+}
+
+.article-content .font-semibold {
+  font-weight: 600
+}
+
+.article-content .leading-7 {
+  line-height: 1.75rem
+}
+
+.article-content .leading-tight {
+  line-height: 1.25
+}
+
+.article-content .text-blue-80 {
+  --tw-text-opacity: 1;
+  color: rgb(29 67 71 / var(--tw-text-opacity, 1))
+}
+
+.article-content .text-grey-dark {
+  --tw-text-opacity: 1;
+  color: rgb(7 17 18 / var(--tw-text-opacity, 1))
+}

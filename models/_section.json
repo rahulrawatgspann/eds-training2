@@ -53,7 +53,8 @@
         "fragment",
         "quote",
         "breadcrumb",
-        "blog-hero"
+        "blog-hero",
+        "article-content"
       ]
     }
   ]
