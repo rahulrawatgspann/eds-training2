@@ -1,0 +1,36 @@
+
+.blog-listing {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 24px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    background: #fff;
+  }
+  
+  .blog-listing picture {
+    display: block;
+    width: 100%;
+  }
+  
+  .blog-listing .blog-image {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  
+  .blog-listing .blog-description {
+    margin: 20px 0;
+    font-size: 25px;
+    line-height: 1.7;
+    color: red;
+  }
+  
+  .blog-listing .published-date {
+    display: inline-block;
+    margin-right: 24px;
+    font-size: 14px;
+    color: #666;
+  }
