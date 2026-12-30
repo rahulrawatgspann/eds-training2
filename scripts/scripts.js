@@ -1,4 +1,5 @@
 import {
+  buildBlock,
   loadHeader,
   loadFooter,
   decorateIcons,
@@ -9,7 +10,10 @@ import {
   loadSection,
   loadSections,
   loadCSS,
+  getMetadata,
 } from './aem.js';
+
+const isInsideBlock = (el) => !!el.closest('main > div > div');
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -28,6 +32,28 @@ export function moveAttributes(from, to, attributes) {
       from.removeAttribute(attr);
     }
   });
+}
+
+function buildHeroBlock(main) {
+  const h1 = main.querySelector('h1');
+  const picture = main.querySelector('picture');
+  if (!h1 || !picture || isInsideBlock(h1) || isInsideBlock(picture)) return;
+  // eslint-disable-next-line no-bitwise
+  if (!(h1.compareDocumentPosition(picture) & Node.DOCUMENT_POSITION_PRECEDING)) return;
+  const section = document.createElement('div');
+  // Move (don't clone) the nodes so their data-aue-* attributes stay intact in UE.
+  section.append(buildBlock('hero', { elems: [picture, h1] }));
+  main.prepend(section);
+}
+
+function buildEmbedBlocks(main) {
+  main.querySelectorAll('a[href*="youtube.com/watch"], a[href*="youtu.be/"], a[href*="vimeo.com/"]')
+    .forEach((a) => {
+      const p = a.closest('p');
+      if (!p || isInsideBlock(p)) return;
+      if (p.textContent.trim() !== a.textContent.trim()) return; // link is part of a sentence
+      p.replaceWith(buildBlock('embed', { elems: [a] }));
+    });
 }
 
 /**
@@ -61,9 +87,35 @@ async function loadFonts() {
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
-function buildAutoBlocks() {
+/**
+ * Adds an author box at the bottom of blog pages.
+ * @param {Element} main The container element
+ */
+function buildAuthorBox(main) {
+  const author = getMetadata('author');
+  if (!author) return;
+
+  const p = document.createElement('p');
+  p.textContent = `Written by ${author}`;
+  const section = document.createElement('div');
+  section.append(buildBlock('author-box', { elems: [p] }));
+  main.append(section);
+}
+
+/**
+ * Builds all synthetic blocks in a container element.
+ * @param {Element} main The container element
+ */
+function buildAutoBlocks(main) {
   try {
-    // TODO: add auto block, if needed
+    buildHeroBlock(main);
+    buildEmbedBlocks(main);
+    const template = getMetadata('template').toLowerCase();
+
+    // only the page itself, not header, footer or fragments
+    if (template === 'blog' && main === document.querySelector('main')) {
+      buildAuthorBox(main);
+    }
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
