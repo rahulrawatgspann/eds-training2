@@ -21,6 +21,54 @@
           "name": "keywords",
           "multi": true,
           "label": "Keywords"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "content-type",
+          "label": "Content Type",
+          "options": [
+            {
+              "name": "News",
+              "value": "news"
+            },
+            {
+              "name": "Event",
+              "value": "event"
+            },
+            {
+              "name": "Blog",
+              "value": "blog"
+            },
+            {
+              "name": "Article",
+              "value": "article"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "publication-date",
+          "label": "Publication Date (YYYY-MM-DD)"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "event-date",
+          "label": "Event Date (YYYY-MM-DD)"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "category",
+          "label": "Category"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "image-alt",
+          "label": "Image Alt Text"
         }
       ]
     }

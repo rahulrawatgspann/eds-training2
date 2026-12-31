@@ -20,6 +20,54 @@
         "name": "keywords",
         "multi": true,
         "label": "Keywords"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "content-type",
+        "label": "Content Type",
+        "options": [
+          {
+            "name": "News",
+            "value": "news"
+          },
+          {
+            "name": "Event",
+            "value": "event"
+          },
+          {
+            "name": "Blog",
+            "value": "blog"
+          },
+          {
+            "name": "Article",
+            "value": "article"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "publication-date",
+        "label": "Publication Date (YYYY-MM-DD)"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "event-date",
+        "label": "Event Date (YYYY-MM-DD)"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "category",
+        "label": "Category"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "image-alt",
+        "label": "Image Alt Text"
       }
     ]
   },
@@ -266,6 +314,57 @@
         "name": "rows",
         "value": "",
         "label": "Rows"
+      }
+    ]
+  },
+  {
+    "id": "content-listing",
+    "fields": [
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "pageSize",
+        "label": "Cards per page",
+        "value": "6",
+        "options": [
+          {
+            "name": "6",
+            "value": "6"
+          },
+          {
+            "name": "9",
+            "value": "9"
+          },
+          {
+            "name": "12",
+            "value": "12"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "initialFilter",
+        "label": "Initial Content Filter",
+        "value": "all",
+        "options": [
+          {
+            "name": "All",
+            "value": "all"
+          },
+          {
+            "name": "News & Events",
+            "value": "news-events"
+          },
+          {
+            "name": "Blogs",
+            "value": "blogs"
+          },
+          {
+            "name": "Articles",
+            "value": "articles"
+          }
+        ]
       }
     ]
   },

@@ -1,0 +1,109 @@
+.content-listing .content-listing-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.content-listing .content-listing-filter,
+.content-listing .content-listing-load-more {
+  appearance: none;
+  border: 1px solid var(--link-color);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--link-color);
+  cursor: pointer;
+  font: inherit;
+  padding: 0.6rem 1rem;
+}
+
+.content-listing .content-listing-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.content-listing .content-listing-card {
+  height: 100%;
+  border: 1px solid #dadada;
+  background: var(--background-color);
+  overflow: hidden;
+}
+
+.content-listing .content-listing-card-image {
+  display: block;
+  line-height: 0;
+}
+
+.content-listing .content-listing-card-image img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.content-listing .content-listing-card-body {
+  padding: 1rem;
+}
+
+.content-listing .content-listing-card-category {
+  color: var(--link-color);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  text-transform: capitalize;
+}
+
+.content-listing .content-listing-card-title {
+  margin: 0 0 0.75rem;
+}
+
+.content-listing .content-listing-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.content-listing .content-listing-card-title a:hover {
+  color: var(--link-color);
+  text-decoration: underline;
+}
+
+.content-listing .content-listing-card-date {
+  color: var(--text-color);
+  display: block;
+  font-size: 0.875rem;
+  margin-bottom: 0.75rem;
+}
+
+.content-listing .content-listing-card-description {
+  margin-bottom: 0;
+}
+
+.content-listing .content-listing-status {
+  margin: 1rem 0;
+}
+
+.content-listing .content-listing-load-more {
+  display: block;
+  margin: 1.5rem auto 0;
+}
+
+.content-listing .content-listing-load-more[hidden] {
+  display: none;
+}
+
+.content-listing .content-listing-filter[aria-pressed='true'],
+.content-listing .content-listing-filter:hover,
+.content-listing .content-listing-load-more:hover {
+  background: var(--link-color);
+  color: var(--background-color);
+}
+
+.content-listing .content-listing-filter:focus-visible,
+.content-listing .content-listing-load-more:focus-visible,
+.content-listing .content-listing-card a:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 3px;
+}
