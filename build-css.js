@@ -35,6 +35,11 @@ const fileMappings = [
     output: './blocks/page-tabs/page-tabs.css',
     wrapper: 'page-tabs-wrapper',
   },
+  {
+    content: ['./blocks/list/list.js'],
+    output: './blocks/list/list.css',
+    wrapper: 'list-wrapper',
+  },
 ];
 const watch = process.argv[2];
 // Loop through each file mapping and run Tailwind CSS CLI
