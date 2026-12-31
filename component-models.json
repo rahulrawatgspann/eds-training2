@@ -15,6 +15,23 @@
         "label": "Description"
       },
       {
+        "component": "select",
+        "valueType": "string",
+        "name": "template",
+        "label": "Template",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Blog Page",
+            "value": "blog-page"
+          }
+        ]
+      },
+      {
         "component": "text",
         "valueType": "string",
         "name": "keywords",

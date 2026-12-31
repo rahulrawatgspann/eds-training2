@@ -5,6 +5,8 @@ import {
   decorateSections,
   decorateBlocks,
   decorateTemplateAndTheme,
+  getMetadata,
+  toClassName,
   waitForFirstImage,
   loadSection,
   loadSections,
@@ -57,13 +59,34 @@ async function loadFonts() {
   }
 }
 
+// templates with code in /templates/{name}/, selected by the page's "template" metadata
+const TEMPLATES = ['blog-page'];
+let templateModule;
+
+/**
+ * Loads the JS and CSS of the page's template, if it has one.
+ * The JS module can export buildAutoBlocks(main), which buildAutoBlocks() below calls.
+ */
+async function loadTemplate() {
+  const template = toClassName(getMetadata('template'));
+  if (!TEMPLATES.includes(template)) return;
+  try {
+    const cssLoaded = loadCSS(`${window.hlx.codeBasePath}/templates/${template}/${template}.css`);
+    templateModule = await import(`../templates/${template}/${template}.js`);
+    await cssLoaded;
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.error(`Failed to load template ${template}`, error);
+  }
+}
+
 /**
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
-function buildAutoBlocks() {
+function buildAutoBlocks(main) {
   try {
-    // TODO: add auto block, if needed
+    templateModule?.buildAutoBlocks?.(main);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
@@ -129,6 +152,7 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  await loadTemplate();
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
