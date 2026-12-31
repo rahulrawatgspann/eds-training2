@@ -1,7 +1,7 @@
 import { buildBlock } from '../../scripts/aem.js';
 import { p } from '../../scripts/dom-builder.js';
 
-const DUMMY_QUOTE = 'This is a sample quote added automatically by the blog page template. Replace it with a real quote from your article.';
+const DUMMY_QUOTE = 'This is a sample quote added automatically by the blog page template.';
 
 /**
  * Builds the quote block for blog pages.
