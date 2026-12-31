@@ -9,8 +9,9 @@ import {
   loadSection,
   loadSections,
   loadCSS,
+  buildBlock,
 } from './aem.js';
-
+import decorateProductLandingTemplate from '../templates/product-landing-page/landing-page.js';
 /**
  * Moves all the attributes from a given elmenet to another given element.
  * @param {Element} from the element to copy attributes from
@@ -61,15 +62,56 @@ async function loadFonts() {
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
-function buildAutoBlocks() {
+function buildAutoBlocks(main) {
   try {
-    // TODO: add auto block, if needed
+    if (!main) return;
+
+    // Check whether this is the Product Landing Page template
+    const template = document
+      .querySelector('meta[name="template"]')
+      ?.getAttribute('content')
+      ?.trim()
+      .toLowerCase();
+
+    if (template !== 'product-landing-page') return;
+
+    // Prevent duplicate Hero blocks
+    if (main.querySelector('.auto-hero')) return;
+
+    // Find the first H1
+    const heading = main.querySelector('h1');
+    if (!heading) return;
+
+    // Find the section containing the heading
+    const section = heading.closest('.section') || main;
+
+    // Find an image appearing before the heading
+    const elements = [
+      ...section.querySelectorAll('picture, h1'),
+    ];
+
+    const headingIndex = elements.indexOf(heading);
+
+    if (headingIndex === -1) return;
+
+    const picture = elements
+      .slice(0, headingIndex)
+      .find((element) => element.matches('picture'));
+
+    if (!picture) return;
+
+    // Create automatic Hero block
+    const heroBlock = buildBlock('auto-hero', [
+      [picture, heading],
+    ]);
+
+    // Insert generated block
+    section.prepend(heroBlock);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
   }
 }
-
 /**
  * Decorates formatted links to style them as buttons.
  * @param {HTMLElement} main The main container element
@@ -121,23 +163,34 @@ export function decorateMain(main) {
   decorateBlocks(main);
   decorateButtons(main);
 }
-
 /**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
+
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
+
   decorateTemplateAndTheme();
+
   const main = doc.querySelector('main');
+
   if (main) {
+    buildAutoBlocks(main);
     decorateMain(main);
+    if (document.body.classList.contains('product-landing-page')) {
+      decorateProductLandingTemplate(doc);
+    }
+
     document.body.classList.add('appear');
-    await loadSection(main.querySelector('.section'), waitForFirstImage);
+
+    await loadSection(
+      main.querySelector('.section'),
+      waitForFirstImage,
+    );
   }
 
   try {
-    /* if desktop (proxy for fast connection) or fonts already loaded, load fonts.css */
     if (window.innerWidth >= 900 || sessionStorage.getItem('fonts-loaded')) {
       loadFonts();
     }
@@ -159,6 +212,12 @@ async function loadLazy(doc) {
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
   if (hash && element) element.scrollIntoView();
+
+  if (document.body.classList.contains('product-landing-page')) {
+    loadCSS(
+      `${window.hlx.codeBasePath}/templates/product-landing-page/template.css`,
+    );
+  }
 
   loadFooter(doc.querySelector('footer'));
 

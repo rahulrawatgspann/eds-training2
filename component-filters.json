@@ -16,13 +16,27 @@
       "cards",
       "columns",
       "fragment",
-      "quote"
+      "quote",
+      "article",
+      "carousel"
+    ]
+  },
+  {
+    "id": "article",
+    "components": [
+      "article-item"
     ]
   },
   {
     "id": "cards",
     "components": [
       "card"
+    ]
+  },
+  {
+    "id": "carousel",
+    "components": [
+      "carousel-item"
     ]
   },
   {
