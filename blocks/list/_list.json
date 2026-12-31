@@ -1,0 +1,40 @@
+{
+  "definitions": [
+    {
+      "title": "List",
+      "id": "list",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "List",
+              "model": "list"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "list",
+      "fields": [
+        {
+          "component": "richtext",
+          "name": "heading",
+          "label": "Section Heading",
+          "valueType": "string",
+          "required": true
+        },
+        {
+          "component": "richtext",
+          "name": "description",
+          "label": "Section Description",
+          "valueType": "string"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

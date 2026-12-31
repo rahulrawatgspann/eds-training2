@@ -1,0 +1,117 @@
+/* stylelint-disable */
+
+.article-wrapper .m-0 {
+  margin: 0px
+}
+
+.article-wrapper .mb-4 {
+  margin-bottom: 1rem
+}
+
+.article-wrapper .block {
+  display: block
+}
+
+.article-wrapper .inline-block {
+  display: inline-block
+}
+
+.article-wrapper .flex {
+  display: flex
+}
+
+.article-wrapper .grid {
+  display: grid
+}
+
+.article-wrapper .aspect-video {
+  aspect-ratio: 16 / 9
+}
+
+.article-wrapper .w-full {
+  width: 100%
+}
+
+.article-wrapper .list-none {
+  list-style-type: none
+}
+
+.article-wrapper .grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr))
+}
+
+.article-wrapper .flex-col {
+  flex-direction: column
+}
+
+.article-wrapper .gap-6 {
+  gap: 1.5rem
+}
+
+.article-wrapper .overflow-hidden {
+  overflow: hidden
+}
+
+.article-wrapper .rounded-lg {
+  border-radius: 0.5rem
+}
+
+.article-wrapper .border {
+  border-width: 1px
+}
+
+.article-wrapper .border-solid {
+  border-style: solid
+}
+
+.article-wrapper .border-\[\#dadada\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(218 218 218 / var(--tw-border-opacity, 1))
+}
+
+.article-wrapper .object-cover {
+  -o-object-fit: cover;
+     object-fit: cover
+}
+
+.article-wrapper .p-0 {
+  padding: 0px
+}
+
+.article-wrapper .px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem
+}
+
+.article-wrapper .font-semibold {
+  font-weight: 600
+}
+
+.article-wrapper .text-\[var\(--link-color\)\] {
+  color: var(--link-color)
+}
+
+@media (min-width: 600px) {
+  .article-wrapper .min-\[600px\]\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+}
+
+@media (min-width: 900px) {
+  .article-wrapper .min-\[900px\]\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+  }
+}
+
+.article-wrapper :is(.\[\&_h3\]\:mb-2 h3) {
+  margin-bottom: 0.5rem
+}
+
+.article-wrapper :is(.\[\&_h3\]\:mt-4 h3) {
+  margin-top: 1rem
+}
+
+.article-wrapper :is(.\[\&_p\]\:my-2 p) {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem
+}

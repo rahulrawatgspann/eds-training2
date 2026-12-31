@@ -1,0 +1,14 @@
+.blog-page-main {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.blog-page-hero,
+.blog-page-related {
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+
+.blog-page-related .cards > ul {
+  gap: 32px;
+}

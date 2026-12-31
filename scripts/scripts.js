@@ -5,10 +5,12 @@ import {
   decorateSections,
   decorateBlocks,
   decorateTemplateAndTheme,
+  getMetadata,
   waitForFirstImage,
   loadSection,
   loadSections,
   loadCSS,
+  toClassName,
 } from './aem.js';
 
 /**
@@ -57,13 +59,65 @@ async function loadFonts() {
   }
 }
 
+/* ---------- Auto block: tabbed page navigation ---------- */
+
+// TODO: replace with your real paths.
+const SUPPLIER_BASE_PATH = '/index/vishal/training-page';
+const SUPPLIER_TABS = [
+  { label: 'Moderna supplier page', url: '/index/vishal/training-page' },
+  { label: 'Supplier FAQ', url: '/index/vishal/training-page/faq' },
+  { label: 'AEM things', url: '/index/vishal/training-page/aem' },
+];
+
+/**
+ * Builds the tabbed-page-navigation block with the same structure
+ * that getTabEntries() reads: label div, link div, <hr> between tabs.
+ */
+function buildTabsBlock() {
+  const block = document.createElement('div');
+  block.className = 'page-tabs';
+
+  // row 0 > cell > [label, link, hr, label, link, ...]
+  const row = document.createElement('div');
+  const cell = document.createElement('div');
+
+  SUPPLIER_TABS.forEach((tab, index) => {
+    if (index > 0) cell.append(document.createElement('hr'));
+
+    const labelEl = document.createElement('div');
+    labelEl.textContent = tab.label;
+
+    const linkEl = document.createElement('div');
+    const a = document.createElement('a');
+    a.href = tab.url;
+    a.textContent = tab.url;
+    linkEl.append(a);
+
+    cell.append(labelEl, linkEl);
+  });
+
+  row.append(cell);
+  block.append(row);
+  return block;
+}
+
 /**
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
-function buildAutoBlocks() {
+function buildAutoBlocks(main) {
   try {
-    // TODO: add auto block, if needed
+    // Skip header/footer fragments: only the page's own <main>.
+    if (!main.isConnected) return;
+
+    const isSupplierPage = window.location.pathname.startsWith(SUPPLIER_BASE_PATH);
+    const alreadyAuthored = main.querySelector('.page-tabs');
+
+    if (isSupplierPage && !alreadyAuthored) {
+      const section = document.createElement('div');
+      section.append(buildTabsBlock());
+      main.prepend(section);
+    }
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
@@ -129,9 +183,26 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  const template = getMetadata('template');
+  if (template) {
+    const templateName = toClassName(template);
+    await loadCSS(`${window.hlx.codeBasePath}/templates/${templateName}/${templateName}.css`);
+  }
+  let templateModule;
+  if (template) {
+    const templateName = toClassName(template);
+    try {
+      templateModule = await import(`${window.hlx.codeBasePath}/templates/${templateName}/${templateName}.js`);
+      templateModule.default?.(doc);
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error(`Unable to load template "${templateName}".`, error);
+    }
+  }
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
+    templateModule?.default?.(doc);
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }

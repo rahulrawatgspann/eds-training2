@@ -1,0 +1,229 @@
+/* stylelint-disable */
+
+.list-wrapper .mx-auto {
+  margin-left: auto;
+  margin-right: auto
+}
+
+.list-wrapper .mb-2 {
+  margin-bottom: 0.5rem
+}
+
+.list-wrapper .mb-3 {
+  margin-bottom: 0.75rem
+}
+
+.list-wrapper .mb-4 {
+  margin-bottom: 1rem
+}
+
+.list-wrapper .mb-8 {
+  margin-bottom: 2rem
+}
+
+.list-wrapper .mt-4 {
+  margin-top: 1rem
+}
+
+.list-wrapper .mt-auto {
+  margin-top: auto
+}
+
+.list-wrapper .box-border {
+  box-sizing: border-box
+}
+
+.list-wrapper .line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3
+}
+
+.list-wrapper .block {
+  display: block
+}
+
+.list-wrapper .inline-block {
+  display: inline-block
+}
+
+.list-wrapper .flex {
+  display: flex
+}
+
+.list-wrapper .grid {
+  display: grid
+}
+
+.list-wrapper .aspect-video {
+  aspect-ratio: 16 / 9
+}
+
+.list-wrapper .h-full {
+  height: 100%
+}
+
+.list-wrapper .w-full {
+  width: 100%
+}
+
+.list-wrapper .max-w-\[1200px\] {
+  max-width: 1200px
+}
+
+.list-wrapper .flex-1 {
+  flex: 1 1 0%
+}
+
+.list-wrapper .grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr))
+}
+
+.list-wrapper .flex-col {
+  flex-direction: column
+}
+
+.list-wrapper .items-start {
+  align-items: flex-start
+}
+
+.list-wrapper .gap-6 {
+  gap: 1.5rem
+}
+
+.list-wrapper .overflow-hidden {
+  overflow: hidden
+}
+
+.list-wrapper .rounded-xl {
+  border-radius: 0.75rem
+}
+
+.list-wrapper .border {
+  border-width: 1px
+}
+
+.list-wrapper .border-solid {
+  border-style: solid
+}
+
+.list-wrapper .border-gray-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(229 231 235 / var(--tw-border-opacity, 1))
+}
+
+.list-wrapper .bg-gray-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1))
+}
+
+.list-wrapper .bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1))
+}
+
+.list-wrapper .object-cover {
+  -o-object-fit: cover;
+     object-fit: cover
+}
+
+.list-wrapper .p-5 {
+  padding: 1.25rem
+}
+
+.list-wrapper .px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem
+}
+
+.list-wrapper .py-8 {
+  padding-top: 2rem;
+  padding-bottom: 2rem
+}
+
+.list-wrapper .text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem
+}
+
+.list-wrapper .text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem
+}
+
+.list-wrapper .text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem
+}
+
+.list-wrapper .font-bold {
+  font-weight: 700
+}
+
+.list-wrapper .uppercase {
+  text-transform: uppercase
+}
+
+.list-wrapper .leading-relaxed {
+  line-height: 1.625
+}
+
+.list-wrapper .leading-snug {
+  line-height: 1.375
+}
+
+.list-wrapper .text-\[\#164c70\] {
+  --tw-text-opacity: 1;
+  color: rgb(22 76 112 / var(--tw-text-opacity, 1))
+}
+
+.list-wrapper .text-\[\#536774\] {
+  --tw-text-opacity: 1;
+  color: rgb(83 103 116 / var(--tw-text-opacity, 1))
+}
+
+.list-wrapper .text-\[\#c43d50\] {
+  --tw-text-opacity: 1;
+  color: rgb(196 61 80 / var(--tw-text-opacity, 1))
+}
+
+.list-wrapper .text-gray-500 {
+  --tw-text-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-text-opacity, 1))
+}
+
+.list-wrapper .text-red-600 {
+  --tw-text-opacity: 1;
+  color: rgb(220 38 38 / var(--tw-text-opacity, 1))
+}
+
+.list-wrapper .no-underline {
+  text-decoration-line: none
+}
+
+.list-wrapper .hover\:underline:hover {
+  text-decoration-line: underline
+}
+
+@media (min-width: 768px) {
+  .list-wrapper .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  .list-wrapper .md\:px-6 {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem
+  }
+
+  .list-wrapper .md\:py-12 {
+    padding-top: 3rem;
+    padding-bottom: 3rem
+  }
+}
+
+@media (min-width: 1024px) {
+  .list-wrapper .lg\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+  }
+}
