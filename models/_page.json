@@ -48,6 +48,84 @@
         "name": "related-tag",
         "label": "Related articles tag",
         "valueType": "string"
+      },
+      {
+        "component": "select",
+        "name": "content-type",
+        "label": "Content type",
+        "valueType": "string",
+        "description": "Used by the Content Listing block. If empty, the type is guessed from the page path.",
+        "options": [
+          {
+            "name": "News",
+            "value": "news"
+          },
+          {
+            "name": "Event",
+            "value": "event"
+          },
+          {
+            "name": "Blog",
+            "value": "blog"
+          },
+          {
+            "name": "Article",
+            "value": "article"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "category",
+        "label": "Category",
+        "description": "One or more, comma-separated"
+      },
+      {
+        "component": "date-time",
+        "valueType": "date-time",
+        "name": "event-date",
+        "label": "Event start date",
+        "displayFormat": "YYYY-MM-DD",
+        "valueFormat": "YYYY-MM-DD",
+        "condition": {
+          "===": [
+            {
+              "var": "content-type"
+            },
+            "event"
+          ]
+        }
+      },
+      {
+        "component": "date-time",
+        "valueType": "date-time",
+        "name": "event-end-date",
+        "label": "Event end date",
+        "displayFormat": "YYYY-MM-DD",
+        "valueFormat": "YYYY-MM-DD",
+        "condition": {
+          "===": [
+            {
+              "var": "content-type"
+            },
+            "event"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "location",
+        "label": "Event location",
+        "condition": {
+          "===": [
+            {
+              "var": "content-type"
+            },
+            "event"
+          ]
+        }
       }
       ]
     }

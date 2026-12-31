@@ -53,6 +53,84 @@
         "name": "related-tag",
         "label": "Related articles tag",
         "valueType": "string"
+      },
+      {
+        "component": "select",
+        "name": "content-type",
+        "label": "Content type",
+        "valueType": "string",
+        "description": "Used by the Content Listing block. If empty, the type is guessed from the page path.",
+        "options": [
+          {
+            "name": "News",
+            "value": "news"
+          },
+          {
+            "name": "Event",
+            "value": "event"
+          },
+          {
+            "name": "Blog",
+            "value": "blog"
+          },
+          {
+            "name": "Article",
+            "value": "article"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "category",
+        "label": "Category",
+        "description": "One or more, comma-separated"
+      },
+      {
+        "component": "date-time",
+        "valueType": "date-time",
+        "name": "event-date",
+        "label": "Event start date",
+        "displayFormat": "YYYY-MM-DD",
+        "valueFormat": "YYYY-MM-DD",
+        "condition": {
+          "===": [
+            {
+              "var": "content-type"
+            },
+            "event"
+          ]
+        }
+      },
+      {
+        "component": "date-time",
+        "valueType": "date-time",
+        "name": "event-end-date",
+        "label": "Event end date",
+        "displayFormat": "YYYY-MM-DD",
+        "valueFormat": "YYYY-MM-DD",
+        "condition": {
+          "===": [
+            {
+              "var": "content-type"
+            },
+            "event"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "location",
+        "label": "Event location",
+        "condition": {
+          "===": [
+            {
+              "var": "content-type"
+            },
+            "event"
+          ]
+        }
       }
     ]
   },
@@ -304,6 +382,191 @@
         "name": "rows",
         "value": "",
         "label": "Rows"
+      }
+    ]
+  },
+  {
+    "id": "content-listing",
+    "fields": [
+      {
+        "component": "multiselect",
+        "name": "contentTypes",
+        "label": "Content types",
+        "description": "Leave empty to show all types",
+        "options": [
+          {
+            "name": "News",
+            "value": "news"
+          },
+          {
+            "name": "Events",
+            "value": "event"
+          },
+          {
+            "name": "Blogs",
+            "value": "blog"
+          },
+          {
+            "name": "Articles",
+            "value": "article"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "pathPrefix",
+        "label": "Limit to folder",
+        "description": "Only list pages under this path, e.g. /en/news"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "category",
+        "label": "Preset category",
+        "description": "Optional. Comma-separated categories to always filter by (hides the category dropdown)"
+      },
+      {
+        "component": "select",
+        "name": "sortOrder",
+        "label": "Default sort",
+        "valueType": "string",
+        "value": "date-desc",
+        "options": [
+          {
+            "name": "Newest first",
+            "value": "date-desc"
+          },
+          {
+            "name": "Oldest first",
+            "value": "date-asc"
+          },
+          {
+            "name": "Title A–Z",
+            "value": "title-asc"
+          },
+          {
+            "name": "Title Z–A",
+            "value": "title-desc"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "eventScope",
+        "label": "Events to show",
+        "valueType": "string",
+        "value": "all",
+        "options": [
+          {
+            "name": "All events",
+            "value": "all"
+          },
+          {
+            "name": "Upcoming only",
+            "value": "upcoming"
+          },
+          {
+            "name": "Past only",
+            "value": "past"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "layout",
+        "label": "Layout",
+        "valueType": "string",
+        "value": "grid",
+        "options": [
+          {
+            "name": "Grid",
+            "value": "grid"
+          },
+          {
+            "name": "List",
+            "value": "list"
+          },
+          {
+            "name": "Featured (first item large)",
+            "value": "featured"
+          }
+        ]
+      },
+      {
+        "component": "number",
+        "name": "pageSize",
+        "label": "Items per page",
+        "valueType": "number",
+        "value": 9,
+        "validation": {
+          "numberMin": 1,
+          "numberMax": 60
+        }
+      },
+      {
+        "component": "select",
+        "name": "pagination",
+        "label": "Pagination",
+        "valueType": "string",
+        "value": "pages",
+        "options": [
+          {
+            "name": "Numbered pages",
+            "value": "pages"
+          },
+          {
+            "name": "Load more button",
+            "value": "load-more"
+          },
+          {
+            "name": "None (show first page only)",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "component": "boolean",
+        "name": "showFilters",
+        "label": "Show type & category filters",
+        "valueType": "boolean",
+        "value": true
+      },
+      {
+        "component": "boolean",
+        "name": "showSearch",
+        "label": "Show search box",
+        "valueType": "boolean",
+        "value": true
+      },
+      {
+        "component": "boolean",
+        "name": "showSort",
+        "label": "Show sort dropdown",
+        "valueType": "boolean",
+        "value": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "readMoreLabel",
+        "label": "Read more label",
+        "value": "Read more"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "emptyMessage",
+        "label": "No results message",
+        "value": "No content found. Try changing your filters."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "indexPath",
+        "label": "Query index path",
+        "description": "Advanced. Defaults to /query-index.json",
+        "value": "/query-index.json"
       }
     ]
   },

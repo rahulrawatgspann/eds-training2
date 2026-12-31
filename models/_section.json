@@ -45,6 +45,7 @@
       "components": [
         "accordion",
         "article",
+        "content-listing",
         "text",
         "image",
         "button",

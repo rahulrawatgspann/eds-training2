@@ -1,16 +1,69 @@
 version: 1
 
+# Index of all News, Events, Blogs and Articles.
+# Published to /query-index.json and consumed by the content-listing block.
+# Meta tag names come from page metadata (Universal Editor page properties):
+# a field named "event-date" renders as <meta name="event-date" content="...">.
 indices:
-  pages:
+  content:
     include:
-      - '/**'
+      - '/news/**'
+      - '/events/**'
+      - '/blog/**'
+      - '/blogs/**'
+      - '/articles/**'
+      # Language-rooted sites, e.g. /en/news/...
+      - '/*/news/**'
+      - '/*/events/**'
+      - '/*/blog/**'
+      - '/*/articles/**'
     exclude:
-      - '/**.json'
+      - '/**/drafts/**'
+      - '/**/fragments/**'
+      - '/**/nav'
+      - '/**/footer'
     target: /query-index.json
     properties:
-      lastModified:
-        select: none
-        value: parseTimestamp(headers["last-modified"], "ddd, DD MMM YYYY hh:mm:ss GMT")
+      title:
+        select: head > meta[property="og:title"]
+        value: attribute(el, "content")
+      description:
+        select: head > meta[name="description"]
+        value: attribute(el, "content")
+      image:
+        select: head > meta[property="og:image"]
+        value: match(attribute(el, "content"), "https:\/\/[^/]+(\/.*)")
+      imagealt:
+        select: head > meta[property="og:image:alt"]
+        value: attribute(el, "content")
+      type:
+        select: head > meta[name="content-type"]
+        value: attribute(el, "content")
+      category:
+        select: head > meta[name="category"]
+        value: attribute(el, "content")
+      tags:
+        select: head > meta[property="article:tag"]
+        values: attribute(el, "content")
+      author:
+        select: head > meta[name="author"]
+        value: attribute(el, "content")
+      date:
+        select: head > meta[name="publication-date"]
+        value: attribute(el, "content")
+      eventdate:
+        select: head > meta[name="event-date"]
+        value: attribute(el, "content")
+      eventenddate:
+        select: head > meta[name="event-end-date"]
+        value: attribute(el, "content")
+      location:
+        select: head > meta[name="location"]
+        value: attribute(el, "content")
       robots:
         select: head > meta[name="robots"]
         value: attribute(el, "content")
+      lastModified:
+        select: none
+        value: parseTimestamp(headers["last-modified"], "ddd, DD MMM YYYY hh:mm:ss GMT")
+        
