@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://www.nrg.com/en/about/about-us",
+  "path": "en/about/about-us-standard",
+  "timestamp": "2026-12-30T14:15:04.585Z",
+  "title": "About Us | NRG Energy",
+  "template": "landing-page",
+  "blocks": [
+    "hero",
+    "columns",
+    "columns",
+    "columns",
+    "columns",
+    "columns",
+    "cards",
+    "cards",
+    "cards"
+  ],
+  "importScript": "811aaf15ad3e"
+}
