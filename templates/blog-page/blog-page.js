@@ -12,6 +12,10 @@ const DUMMY_QUOTE = 'This is a sample quote added automatically by the blog page
  */
 // eslint-disable-next-line import/prefer-default-export
 export function buildAutoBlocks(main) {
+  // decorateMain() also runs on fragments (header nav, footer, fragment blocks), which are
+  // built in a detached <main>; only the page's own content area gets the quote
+  if (!main.matches('body > main')) return;
+
   // an authored quote block takes precedence over the template's default one
   if (main.querySelector('.quote')) return;
 
