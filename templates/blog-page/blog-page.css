@@ -1,0 +1,8 @@
+/* blog page template: loaded only on pages with the "blog-page" template metadata */
+body.blog-page main > .section > div {
+  max-width: 800px;
+}
+
+body.blog-page main .quote-wrapper {
+  margin: 2rem 0;
+}
