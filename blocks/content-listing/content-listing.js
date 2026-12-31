@@ -30,6 +30,46 @@ function parseConfig(block) {
       const value = readCell(row.children[1]);
       if (key && value) config[key] = value;
     });
+  } else if (
+    rows.length === 6
+    && rows.every((row) => row.children.length === 1)
+  ) {
+    const values = rows.map(readCell);
+    [
+      config.source,
+      config.contentTypes,
+      config.limit,
+      config.loadMore,
+      config.locale,
+      config.emptyMessage,
+    ] = values;
+  } else if (
+    rows.length === 8
+    && rows.every((row) => row.children.length === 1)
+  ) {
+    const values = rows.map(readCell);
+    [
+      config.source,
+      config.contentTypes,
+      config.tabLabels,
+      config.defaultTab,
+      config.limit,
+      config.loadMore,
+      config.locale,
+      config.emptyMessage,
+    ] = values;
+  } else if (rows.length === 1 && rows[0].children.length >= 8) {
+    const columns = [...rows[0].children].map(readCell);
+    [
+      config.source,
+      config.contentTypes,
+      config.tabLabels,
+      config.defaultTab,
+      config.limit,
+      config.loadMore,
+      config.locale,
+      config.emptyMessage,
+    ] = columns;
   } else if (rows.length === 1 && rows[0].children.length >= 6) {
     const columns = [...rows[0].children].map(readCell);
     [
