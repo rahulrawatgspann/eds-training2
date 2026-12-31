@@ -12,8 +12,6 @@ import {
   buildBlock,
 } from './aem.js';
 import decorateProductLandingTemplate from '../templates/product-landing-page/landing-page.js';
-import '../templates/product-landing-page/landing-page.css';
-
 /**
  * Moves all the attributes from a given elmenet to another given element.
  * @param {Element} from the element to copy attributes from
